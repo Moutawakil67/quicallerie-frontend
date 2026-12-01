@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary": "#ffffff", "on-secondary-fixed-variant": "#7f2b00", "outline-variant": "#c6c6cd", "primary-container": "#131b2e", "on-tertiary-container": "#497cff", "surface-container-highest": "#d3e4fe", "tertiary-fixed": "#dbe1ff", "on-error": "#ffffff", "surface-container": "#e5eeff", "secondary-fixed": "#ffdbce", "tertiary-container": "#00174b", "primary": "#000000", "on-error-container": "#93000a", "surface-container-lowest": "#ffffff", "inverse-primary": "#bec6e0", "on-primary-fixed": "#131b2e", "primary-fixed": "#dae2fd", "inverse-surface": "#213145", "primary-fixed-dim": "#bec6e0", "on-tertiary-fixed": "#00174b", "on-primary-fixed-variant": "#3f465c", "on-surface-variant": "#45464d", "surface-variant": "#d3e4fe", "inverse-on-surface": "#eaf1ff", "surface-container-low": "#eff4ff", "surface-dim": "#cbdbf5", "on-tertiary-fixed-variant": "#003ea8", "error": "#ba1a1a", "on-secondary-container": "#571a00", "secondary": "#a73a00", "on-primary": "#ffffff", "secondary-container": "#fd651e", "tertiary-fixed-dim": "#b4c5ff", "surface": "#f8f9ff", "surface-container-high": "#dce9ff", "on-background": "#0b1c30", "on-primary-container": "#7c839b", "tertiary": "#000000", "surface-bright": "#f8f9ff", "on-surface": "#0b1c30", "error-container": "#ffdad6", "background": "#f8f9ff", "on-tertiary": "#ffffff", "outline": "#76777d", "secondary-fixed-dim": "#ffb599", "surface-tint": "#565e74", "on-secondary-fixed": "#370e00" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-lg": "1rem", "gutter": "1rem", "margin": "1.5rem", "margin-mobile": "1rem", "space-xl": "1.5rem", "gutter-mobile": "0.75rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-md": "0.75rem" }, "fontFamily": { "label-md": ["Inter"], "body-lg": ["Inter"], "label-sm": ["Inter"], "headline-xl": ["Inter"], "headline-md": ["Inter"], "amount-display": ["Inter"], "amount-card": ["Inter"], "body-sm": ["Inter"], "headline-xl-mobile": ["Inter"], "body-md": ["Inter"], "headline-lg": ["Inter"] }, "fontSize": { "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "700" }], "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "800" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "amount-display": ["32px", { "lineHeight": "38px", "fontWeight": "800" }], "amount-card": ["20px", { "lineHeight": "24px", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }] } } } };</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs min-w-0 flex-1"><button aria-label="Retour" class="w-11 h-11 flex items-center justify-center text-on-surface rounded-full hover:bg-surface-container active:bg-surface-container-high transition-colors shrink-0" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><div class="flex flex-col min-w-0 pr-space-xs"><span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider truncate">Quincaillerie BTP</span><h1 class="font-headline-md text-headline-md text-on-surface truncate">Aperçu Facture Normalisée A4</h1></div></div><div class="flex items-center gap-1 shrink-0"><button aria-label="Imprimer le document" class="w-11 h-11 flex items-center justify-center text-on-surface rounded-full hover:bg-surface-container active:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[22px]">print</span></button><button aria-label="Partager par WhatsApp" class="w-11 h-11 flex items-center justify-center text-[#16A34A] rounded-full hover:bg-[#DCFCE7] active:bg-[#BBF7D0] transition-colors"><span class="material-symbols-outlined text-[22px]">share</span></button><button aria-label="Télécharger PDF" class="w-11 h-11 flex items-center justify-center text-secondary rounded-full hover:bg-secondary-fixed active:bg-secondary-fixed-dim transition-colors"><span class="material-symbols-outlined text-[22px]">download</span></button><div class="w-8 h-8 ml-1 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe px-margin-mobile bg-surface"><div class="flex flex-col w-full pb-10">
+<!-- Network & Compliance Badge Bar -->
+<div class="w-full flex items-center justify-between bg-surface-container py-2 px-3 rounded-lg mb-3 shadow-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#16A34A] animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Connecté DGI / e-MECeF • Temps réel</span>
+</div>
+<div class="flex items-center gap-1.5 bg-[#DCFCE7] text-[#15803D] px-2 py-0.5 rounded text-[11px] font-bold">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Certifié DGI Bénin</span>
+</div>
+</div>
+<!-- Quick Action & Format Control Bar -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-3 shadow-sm mb-4 flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center bg-surface-container-low p-1 rounded-lg">
+<button class="px-3 py-1.5 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm flex items-center gap-1 transition-all" id="btnA4" onclick="switchView('a4')">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span>A4 Portrait</span>
+</button>
+<button class="px-3 py-1.5 rounded text-on-surface-variant font-label-sm text-label-sm hover:text-on-surface flex items-center gap-1 transition-all" id="btnReceipt" onclick="switchView('compact')">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+<span>Ticket 80mm</span>
+</button>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-1 rounded">Zoom: 100%</span>
+</div>
+</div>
+<!-- Primary action buttons (mobile-optimized 48-52px heights) -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+<button class="h-12 w-full bg-secondary-container text-on-secondary rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-[0_2px_0_0_#9a3412]" onclick="triggerToast('Téléchargement du PDF haute résolution lancé')">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+<span>Télécharger PDF A4</span>
+</button>
+<button class="h-12 w-full bg-[#16A34A] text-white rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-[0_2px_0_0_#14532d]" onclick="triggerToast('Ouverture de WhatsApp avec lien de quittance DGI')">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span>WhatsApp Client</span>
+</button>
+<button class="h-12 w-full bg-primary text-on-primary rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-[0_2px_0_0_#213145]" onclick="window.print()">
+<span class="material-symbols-outlined text-[20px]">print</span>
+<span>Imprimer A4 Réseau</span>
+</button>
+</div>
+</div>
+<!-- A4 Document Sheet Wrapper (Realistic Paper Presentation) -->
+<div class="w-full bg-surface-container-low rounded-xl p-2 sm:p-4 mb-4 shadow-inner overflow-x-auto">
+<!-- Paper Sheet Canvas -->
+<div class="w-full min-w-[340px] max-w-[820px] mx-auto bg-surface-container-lowest rounded-sm p-4 sm:p-8 shadow-md relative text-on-surface font-body-md text-body-md select-text" id="invoiceSheet">
+<!-- Paid Stamp Watermark (Absolute) -->
+<div class="absolute right-4 top-28 sm:right-12 sm:top-24 rotate-[-12deg] pointer-events-none opacity-90 z-20">
+<div class="bg-[#DCFCE7] text-[#15803D] px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg shadow-sm flex flex-col items-center">
+<span class="font-headline-md text-headline-md leading-none tracking-widest text-[#15803D]">ACQUITTÉ</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase text-[#166534]">CAISSE AKPAKPA #01</span>
+<span class="text-[10px] font-bold text-[#166534]">24/02/2026 • 11:42</span>
+</div>
+</div>
+<!-- Header Section: Republic & Enterprise Identity -->
+<div class="flex flex-col sm:flex-row items-start justify-between gap-4 pb-4 mb-4 bg-surface-container-low/40 p-3 rounded-lg">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-14 h-14 bg-secondary rounded-lg flex items-center justify-center text-on-secondary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[32px]">hardware</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-bold tracking-wider uppercase bg-[#FEF3C7] text-[#92400E] px-1.5 py-0.5 rounded">Rép. du Bénin</span>
+<span class="text-[10px] font-bold text-on-surface-variant">Fraternité - Justice - Travail</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface leading-tight mt-0.5 truncate">QUINCAILLERIE PRO BÉNIN SARL</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Société au capital de 10 000 000 FCFA</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Zone Commerciale Akpakpa, Bd du Centenaire, Cotonou</p>
+<div class="flex flex-wrap gap-x-3 gap-y-0.5 mt-1 font-label-sm text-label-sm text-on-surface">
+<span><strong>IFU:</strong> 3201948291034</span>
+<span><strong>RCCM:</strong> RB/COT/21 B 14920</span>
+<span><strong>Régime:</strong> Réel Normal</span>
+</div>
+<p class="font-label-sm text-label-sm text-secondary mt-0.5">Tél : +229 21 36 00 12 / 97 11 22 33 • contact@quincailleriepro-benin.bj</p>
+</div>
+</div>
+<div class="w-full sm:w-auto flex sm:flex-col items-end justify-between sm:justify-start gap-1 shrink-0 bg-surface-container-lowest p-2 rounded-lg shadow-sm">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest font-bold">Document Fiscal</span>
+<span class="font-headline-md text-headline-md text-secondary">DGI e-MECeF</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Format A4 Normalisé</span>
+</div>
+</div>
+<!-- Invoice Title & Document References Banner -->
+<div class="bg-primary text-on-primary p-3 rounded-lg mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+<div>
+<span class="font-label-sm text-label-sm text-secondary-fixed uppercase tracking-wider block">Titre officiel</span>
+<h3 class="font-headline-md text-headline-md tracking-tight">FACTURE NORMALISÉE DGI N° FA-2026-001284</h3>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-body-sm text-body-sm text-inverse-on-surface">
+<div><span class="opacity-75">Date d'émission :</span> <strong>24 Fév 2026</strong></div>
+<div><span class="opacity-75">Échéance :</span> <strong>Comptant</strong></div>
+<div><span class="opacity-75">Commande client :</span> <strong>BC-SOGLO-78</strong></div>
+</div>
+</div>
+<!-- Bilateral Info Cards: Émetteur / Destinataire -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+<!-- Client / Acheteur Box -->
+<div class="bg-surface-container-low p-3 rounded-lg flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wide">Client / Facturé à</span>
+<span class="bg-surface-container-lowest text-on-surface px-1.5 py-0.5 rounded text-[11px] font-bold">Compte Pro #BTP-411</span>
+</div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-bold">ENTREPRISE BTP SOGLO &amp; FILS SARL</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Quartier Haie Vive, Rue 340, Immeuble Soglo, Cotonou</p>
+<div class="mt-2 space-y-0.5 font-label-sm text-label-sm">
+<p><span class="text-on-surface-variant">IFU Client :</span> <span class="font-bold text-on-surface">32019482910</span></p>
+<p><span class="text-on-surface-variant">Téléphone :</span> <span class="text-on-surface">+229 97 12 34 56</span></p>
+</div>
+</div>
+<div class="mt-2.5 pt-2 bg-surface-container-lowest p-2 rounded">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[15px]">location_on</span>
+              Chantier de livraison :
+            </span>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold truncate">Chantier R+2 Fidjrossé Plage (Pavés Calvaire)</p>
+</div>
+</div>
+<!-- Vente Context & Dispatch Meta -->
+<div class="bg-surface-container-low p-3 rounded-lg flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wide">Détails Enlèvement &amp; Vente</span>
+<span class="bg-[#DCFCE7] text-[#15803D] px-1.5 py-0.5 rounded text-[11px] font-bold">Sortie Validée</span>
+</div>
+<div class="space-y-1 font-body-sm text-body-sm">
+<div class="flex justify-between"><span class="text-on-surface-variant">Réf Vente Caisse :</span> <span class="font-bold text-on-surface">V-2026-000512</span></div>
+<div class="flex justify-between"><span class="text-on-surface-variant">Dépôt Expéditeur :</span> <span class="text-on-surface font-semibold">Magasin Central Akpakpa Hangar 3</span></div>
+<div class="flex justify-between"><span class="text-on-surface-variant">Opérateur Caisse :</span> <span class="text-on-surface">K. Dossou (Matricule OP-84)</span></div>
+<div class="flex justify-between"><span class="text-on-surface-variant">Chauffeur Benne :</span> <span class="text-on-surface">M. Tossou (Camion BENIN-0294-AG)</span></div>
+</div>
+</div>
+<div class="mt-2.5 bg-[#FEF3C7] text-[#92400E] p-2 rounded text-[11px] font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Contrôle pesée &amp; comptage de fer effectué au pont bascule.</span>
+</div>
+</div>
+</div>
+<!-- Materials & Services Table (BTP Style) -->
+<div class="w-full overflow-x-auto rounded-lg bg-surface-container-low mb-4 shadow-sm">
+<table class="w-full text-left font-body-sm text-body-sm border-collapse">
+<thead>
+<tr class="bg-primary-container text-on-primary">
+<th class="py-2.5 px-2.5 font-label-sm text-label-sm text-left">Réf</th>
+<th class="py-2.5 px-2 font-label-sm text-label-sm">Désignation des Matériaux</th>
+<th class="py-2.5 px-2 font-label-sm text-label-sm text-center">U</th>
+<th class="py-2.5 px-2 font-label-sm text-label-sm text-right">Qté</th>
+<th class="py-2.5 px-2 font-label-sm text-label-sm text-right">P.U HT</th>
+<th class="py-2.5 px-1.5 font-label-sm text-label-sm text-center">TVA</th>
+<th class="py-2.5 px-2.5 font-label-sm text-label-sm text-right">Total HT FCFA</th>
+</tr>
+</thead>
+<tbody class="bg-surface-container-lowest">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2.5 px-2.5 font-label-sm text-label-sm text-secondary font-mono">CIM-CPJ-42</td>
+<td class="py-2.5 px-2">
+<span class="font-bold text-on-surface block">Ciment Portland CPJ 42.5</span>
+<span class="text-[11px] text-on-surface-variant">Marque Nocibé / Cimbenin sac 50kg</span>
+</td>
+<td class="py-2.5 px-2 text-center text-on-surface-variant font-medium">Sac</td>
+<td class="py-2.5 px-2 text-right font-bold text-on-surface">80</td>
+<td class="py-2.5 px-2 text-right font-mono">3 813.56</td>
+<td class="py-2.5 px-1.5 text-center"><span class="bg-surface-container px-1 py-0.5 rounded text-[10px] font-bold">B 18%</span></td>
+<td class="py-2.5 px-2.5 text-right font-bold text-on-surface font-mono">305 085</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low/20 hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2.5 px-2.5 font-label-sm text-label-sm text-secondary font-mono">FER-HA-12</td>
+<td class="py-2.5 px-2">
+<span class="font-bold text-on-surface block">Fer à béton toronné HA Ø12mm</span>
+<span class="text-[11px] text-on-surface-variant">Barre standard 12 mètres FeE500</span>
+</td>
+<td class="py-2.5 px-2 text-center text-on-surface-variant font-medium">Barre</td>
+<td class="py-2.5 px-2 text-right font-bold text-on-surface">15</td>
+<td class="py-2.5 px-2 text-right font-mono">4 406.78</td>
+<td class="py-2.5 px-1.5 text-center"><span class="bg-surface-container px-1 py-0.5 rounded text-[10px] font-bold">B 18%</span></td>
+<td class="py-2.5 px-2.5 text-right font-bold text-on-surface font-mono">66 102</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2.5 px-2.5 font-label-sm text-label-sm text-secondary font-mono">FIL-REC-25</td>
+<td class="py-2.5 px-2">
+<span class="font-bold text-on-surface block">Fil d'attache recuit noir 25kg</span>
+<span class="text-[11px] text-on-surface-variant">Bobine chantier ligatures ferraillage</span>
+</td>
+<td class="py-2.5 px-2 text-center text-on-surface-variant font-medium">Rlx</td>
+<td class="py-2.5 px-2 text-right font-bold text-on-surface">1</td>
+<td class="py-2.5 px-2 text-right font-mono">15 254.24</td>
+<td class="py-2.5 px-1.5 text-center"><span class="bg-surface-container px-1 py-0.5 rounded text-[10px] font-bold">B 18%</span></td>
+<td class="py-2.5 px-2.5 text-right font-bold text-on-surface font-mono">15 254</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low/20 hover:bg-surface-container-low/50 transition-colors">
+<td class="py-2.5 px-2.5 font-label-sm text-label-sm text-secondary font-mono">TRSP-FIDJ</td>
+<td class="py-2.5 px-2">
+<span class="font-bold text-on-surface block">Prestation Transport Camion Benne 10T</span>
+<span class="text-[11px] text-on-surface-variant">Trajet Akpakpa -&gt; Fidjrossé Plage avec déchargement</span>
+</td>
+<td class="py-2.5 px-2 text-center text-on-surface-variant font-medium">Forfait</td>
+<td class="py-2.5 px-2 text-right font-bold text-on-surface">1</td>
+<td class="py-2.5 px-2 text-right font-mono">29 661.02</td>
+<td class="py-2.5 px-1.5 text-center"><span class="bg-surface-container px-1 py-0.5 rounded text-[10px] font-bold">B 18%</span></td>
+<td class="py-2.5 px-2.5 text-right font-bold text-on-surface font-mono">29 661</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Financial Totals & Legal DGI Breakdown -->
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-4">
+<!-- Amount in Letters & Payment Split -->
+<div class="sm:col-span-7 flex flex-col justify-between gap-2 bg-surface-container-low p-3 rounded-lg shadow-sm">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold">Montant arrêté en toutes lettres :</span>
+<p class="font-body-md text-body-md text-on-surface font-bold mt-1 bg-surface-container-lowest p-2 rounded leading-snug">
+              « Arrêtée la présente facture à la somme de : Quatre cent soixante-seize mille deux cent soixante-dix Francs CFA TTC. »
+            </p>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded">
+<span class="font-label-sm text-label-sm text-on-surface block font-bold mb-1">Règlement Effectué (Mode Mixte) :</span>
+<div class="space-y-1 font-body-sm text-body-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-[#EAB308]">smartphone</span>
+                  MTN Mobile Money :
+                </span>
+<span class="font-bold text-on-surface font-mono">276 270 FCFA</span>
+</div>
+<p class="text-[10px] text-on-surface-variant pl-5">Réf Trans: MTN-BJ-20260224-8841 (Reçu confirmé)</p>
+<div class="flex items-center justify-between pt-1">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-[#16A34A]">payments</span>
+                  Espèces caisse :
+                </span>
+<span class="font-bold text-on-surface font-mono">200 000 FCFA</span>
+</div>
+<div class="flex items-center justify-between pt-1.5 text-[#15803D] font-bold">
+<span>Reste à payer :</span>
+<span class="font-mono">0 FCFA (Soldé)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Totals Column -->
+<div class="sm:col-span-5 bg-surface-container-low p-3 rounded-lg flex flex-col justify-between shadow-sm">
+<div class="space-y-1.5 font-body-sm text-body-sm">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Total Brut HT :</span>
+<span class="font-bold text-on-surface font-mono">416 102 FCFA</span>
+</div>
+<div class="flex justify-between text-[#B91C1C]">
+<span>Remise Commerciale (3%) :</span>
+<span class="font-bold font-mono">-12 483 FCFA</span>
+</div>
+<div class="flex justify-between pt-1">
+<span class="text-on-surface font-semibold">Total Net HT :</span>
+<span class="font-bold text-on-surface font-mono">403 619 FCFA</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>TVA Collectée Groupe B (18%) :</span>
+<span class="font-bold text-on-surface font-mono">+72 651 FCFA</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>AIB / Prélèvement spécifique :</span>
+<span class="font-mono text-on-surface">0 FCFA</span>
+</div>
+</div>
+<div class="mt-2 pt-2 bg-secondary text-on-secondary p-2.5 rounded-md flex items-center justify-between shadow-sm">
+<div>
+<span class="text-[10px] font-bold tracking-wider uppercase block text-secondary-fixed">Net à Payer</span>
+<span class="font-headline-md text-headline-md tracking-tight">TOTAL TTC</span>
+</div>
+<span class="font-headline-md text-headline-md font-mono">476 270 <span class="text-sm font-normal">FCFA</span></span>
+</div>
+</div>
+</div>
+<!-- Official e-MECeF / DGI Security & Verification Section -->
+<div class="bg-surface-container p-3 sm:p-4 rounded-xl mb-4 shadow-sm">
+<div class="flex flex-col sm:flex-row items-center gap-4">
+<!-- Visual DGI Scannable QR Code -->
+<div class="w-32 h-32 bg-surface-container-lowest p-2 rounded-lg shrink-0 flex flex-col items-center justify-center shadow-sm">
+<!-- Simulated QR SVG with high visual fidelity -->
+<svg class="w-24 h-24 text-on-surface" fill="currentColor" viewbox="0 0 100 100">
+<!-- Top-left positioning square -->
+<rect height="28" rx="2" width="28" x="5" y="5"></rect>
+<rect fill="white" height="20" width="20" x="9" y="9"></rect>
+<rect height="12" width="12" x="13" y="13"></rect>
+<!-- Top-right positioning square -->
+<rect height="28" rx="2" width="28" x="67" y="5"></rect>
+<rect fill="white" height="20" width="20" x="71" y="9"></rect>
+<rect height="12" width="12" x="75" y="13"></rect>
+<!-- Bottom-left positioning square -->
+<rect height="28" rx="2" width="28" x="5" y="67"></rect>
+<rect fill="white" height="20" width="20" x="9" y="71"></rect>
+<rect height="12" width="12" x="13" y="75"></rect>
+<!-- Micro data matrix dots -->
+<rect height="6" width="6" x="38" y="10"></rect>
+<rect height="6" width="6" x="48" y="10"></rect>
+<rect height="6" width="4" x="58" y="10"></rect>
+<rect height="6" width="6" x="38" y="22"></rect>
+<rect height="4" width="8" x="50" y="22"></rect>
+<rect height="8" width="8" x="40" y="38"></rect>
+<rect height="6" width="6" x="54" y="38"></rect>
+<rect height="6" width="8" x="68" y="38"></rect>
+<rect height="8" width="8" x="82" y="38"></rect>
+<rect height="8" width="6" x="10" y="44"></rect>
+<rect height="6" width="8" x="22" y="42"></rect>
+<rect height="6" width="6" x="12" y="56"></rect>
+<rect height="6" width="6" x="24" y="54"></rect>
+<rect height="12" width="6" x="38" y="52"></rect>
+<rect height="6" width="14" x="50" y="50"></rect>
+<rect height="8" width="6" x="70" y="52"></rect>
+<rect height="6" width="6" x="84" y="54"></rect>
+<rect height="8" width="8" x="42" y="70"></rect>
+<rect height="6" width="6" x="56" y="68"></rect>
+<rect height="8" width="8" x="70" y="68"></rect>
+<rect height="14" width="6" x="84" y="70"></rect>
+<rect height="6" width="12" x="40" y="84"></rect>
+<rect height="8" width="8" x="58" y="82"></rect>
+<rect height="8" width="6" x="72" y="82"></rect>
+</svg>
+<span class="text-[9px] font-bold text-on-surface-variant mt-1 uppercase tracking-wider">Scanner Vérif DGI</span>
+</div>
+<!-- Official Security Codes & NIM -->
+<div class="flex-1 w-full space-y-1">
+<div class="flex items-center gap-2">
+<span class="bg-secondary text-on-secondary px-2 py-0.5 rounded font-label-sm text-label-sm font-bold uppercase">
+                Normalisation e-MECeF
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Direction Générale des Impôts</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 font-body-sm text-body-sm pt-1">
+<div>
+<span class="text-on-surface-variant text-[11px] block">NIM (Numéro d'Identification Machine) :</span>
+<span class="font-mono font-bold text-on-surface">MC0049281-01</span>
+</div>
+<div>
+<span class="text-on-surface-variant text-[11px] block">Compteur e-MECeF :</span>
+<span class="font-mono font-bold text-on-surface">1284 / 3850 (Année 2026)</span>
+</div>
+<div class="sm:col-span-2">
+<span class="text-on-surface-variant text-[11px] block">Code MECeF DGI :</span>
+<span class="font-mono font-bold text-secondary text-[13px] break-all">MECeF-BJ-20260224-FA-001284-938201</span>
+</div>
+<div class="sm:col-span-2">
+<span class="text-on-surface-variant text-[11px] block">Signature Cryptographique DGI :</span>
+<span class="font-mono text-on-surface-variant text-[12px] tracking-widest break-all">a8f9-c432-881e-990a-eec4</span>
+</div>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-snug pt-1">
+              Facture normalisée délivrée conformément aux dispositions du Code Général des Impôts de la République du Bénin. Validité opposable aux tiers et déductible fiscalement.
+            </p>
+</div>
+</div>
+</div>
+<!-- Formal Signatures & Receipt Acknowledgment -->
+<div class="grid grid-cols-2 gap-4 pt-2">
+<div class="bg-surface-container-low p-3 rounded-lg flex flex-col justify-between h-28 shadow-sm">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface font-bold block">Visa Vendeur &amp; Caissier</span>
+<span class="text-[10px] text-on-surface-variant">Quincaillerie Pro Bénin - Akpakpa</span>
+</div>
+<div class="flex items-center justify-between text-secondary">
+<span class="font-mono text-[11px]">K. Dossou / Caisse 1</span>
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg flex flex-col justify-between h-28 shadow-sm">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface font-bold block">Décharge Client / Réception</span>
+<span class="text-[10px] text-on-surface-variant">Nom, Signature et Date de livraison</span>
+</div>
+<div class="flex items-end justify-between text-on-surface-variant">
+<span class="text-[10px] italic">Mention manuscrite "Bon pour réception"</span>
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</div>
+</div>
+</div>
+<!-- Sheet Footer Legal Reminder -->
+<div class="mt-4 pt-3 text-center font-label-sm text-label-sm text-on-surface-variant">
+<span>Merci de votre confiance. Pour toute réclamation sous 48h, conservez ce justificatif fiscal original.</span>
+</div>
+</div>
+</div>
+<!-- Document Export & Distribution Configuration Controls -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-3 sm:p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">tune</span>
+<h4 class="font-headline-md text-headline-md text-on-surface">Options d'export et diffusion</h4>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed px-2 py-0.5 rounded">e-MECeF V2</span>
+</div>
+<!-- Toggle pills -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+<!-- Option 1 -->
+<label class="flex items-center justify-between bg-surface-container-low p-2.5 rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Ventilation détaillée TVA</span>
+<input checked="" class="w-4 h-4 accent-[#A73A00] rounded" type="checkbox"/>
+</label>
+<!-- Option 2 -->
+<label class="flex items-center justify-between bg-surface-container-low p-2.5 rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Mention « Duplicata Client »</span>
+<input class="w-4 h-4 accent-[#A73A00] rounded" type="checkbox"/>
+</label>
+<!-- Option 3 -->
+<label class="flex items-center justify-between bg-surface-container-low p-2.5 rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Copie Souche Comptabilité</span>
+<input checked="" class="w-4 h-4 accent-[#A73A00] rounded" type="checkbox"/>
+</label>
+</div>
+<!-- Email Quick Dispatch Field -->
+<div class="flex flex-col sm:flex-row items-center gap-2 pt-1">
+<div class="w-full sm:flex-1 relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-3.5">email</span>
+<input class="w-full h-12 bg-surface-container-low text-on-surface font-body-md text-body-md pl-9 pr-3 rounded-lg focus:outline-none focus:bg-surface-container-lowest" placeholder="Email comptable client" type="email" value="direction@btpsoglo.bj"/>
+</div>
+<button class="h-12 w-full sm:w-auto px-5 bg-primary text-on-primary rounded-lg font-label-md text-label-md flex items-center justify-center gap-1.5 shrink-0 active:scale-95 transition-transform shadow-[0_2px_0_0_#213145]" onclick="triggerToast('Facture DGI transmise par email à direction@btpsoglo.bj')">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Envoyer par Email</span>
+</button>
+</div>
+</div>
+<!-- Toast Notification Capsule (Client Feedback Micro-interaction) -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full font-label-md text-label-md flex items-center gap-2 shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50" id="toastNotification">
+<span class="material-symbols-outlined text-[20px] text-[#22C55E]">check_circle</span>
+<span id="toastMessage">Action effectuée</span>
+</div>
+</div>
+<script>
+  function triggerToast(message) {
+    const toast = document.getElementById('toastNotification');
+    const label = document.getElementById('toastMessage');
+    if (toast && label) {
+      label.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 3000);
+    }
+  }
+
+  function switchView(type) {
+    const btnA4 = document.getElementById('btnA4');
+    const btnReceipt = document.getElementById('btnReceipt');
+    const sheet = document.getElementById('invoiceSheet');
+    
+    if (type === 'compact') {
+      btnReceipt.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+      btnReceipt.classList.remove('text-on-surface-variant');
+      btnA4.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+      btnA4.classList.add('text-on-surface-variant');
+      if (sheet) {
+        sheet.style.maxWidth = '420px';
+      }
+      triggerToast('Aperçu adapté au format ticket de caisse BTP (80mm)');
+    } else {
+      btnA4.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+      btnA4.classList.remove('text-on-surface-variant');
+      btnReceipt.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+      btnReceipt.classList.add('text-on-surface-variant');
+      if (sheet) {
+        sheet.style.maxWidth = '820px';
+      }
+      triggerToast('Format officiel Facture Normalisée A4 activé');
+    }
+  }
+</script></main></body></html>

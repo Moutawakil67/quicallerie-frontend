@@ -1,0 +1,290 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/draft-spec.json",
+  "name": "Quincaillerie Pro Benin Tokens",
+  "version": "3.0.0",
+  "description": "Design tokens standardisés W3C / DTCG pour le projet Quincaillerie Pro Bénin, prêts à être consommés par l'agent Antigravity pour la génération de composants frontend et de thèmes.",
+  "color": {
+    "brand": {
+      "primary": {
+        "value": "#0f172a",
+        "type": "color",
+        "description": "Bleu Nuit Sidérurgique profond pour en-têtes, navigation et typographie d'autorité"
+      },
+      "secondary": {
+        "value": "#1e293b",
+        "type": "color",
+        "description": "Ardoise quai, surfaces secondaires et barres d'état logistiques"
+      },
+      "accent": {
+        "value": "#ea580c",
+        "type": "color",
+        "description": "Orange Sécurité Chantier BTP vif pour boutons d'action (CTA) et validations principales"
+      },
+      "accentHover": {
+        "value": "#c2410c",
+        "type": "color",
+        "description": "État survol pour les boutons d'action"
+      },
+      "accentLight": {
+        "value": "#ffedd5",
+        "type": "color",
+        "description": "Fond clair teinté orange pour badges et états actifs"
+      }
+    },
+    "surface": {
+      "default": {
+        "value": "#f8f9ff",
+        "type": "color",
+        "description": "Fond général d'application à haute luminosité pour lisibilité extérieur / plein soleil"
+      },
+      "dim": {
+        "value": "#cbdbf5",
+        "type": "color",
+        "description": "Nuance de surface assombrie pour séparateurs et contrastes légers"
+      },
+      "bright": {
+        "value": "#f8f9ff",
+        "type": "color",
+        "description": "Surface haute brillance"
+      },
+      "containerLowest": {
+        "value": "#ffffff",
+        "type": "color",
+        "description": "Blanc pur pour fonds de cartes, cartes de données et formulaires de saisie"
+      },
+      "containerLow": {
+        "value": "#eff4ff",
+        "type": "color",
+        "description": "Fond de conteneur doux pour listes et éléments imbriqués"
+      },
+      "container": {
+        "value": "#e3ebfc",
+        "type": "color",
+        "description": "Conteneur neutre intermédiaire pour champs de formulaire et blocs d'information"
+      },
+      "containerHigh": {
+        "value": "#d6e2f8",
+        "type": "color",
+        "description": "Conteneur accentué pour bordures et sélections actives"
+      },
+      "containerHighest": {
+        "value": "#cbdbf5",
+        "type": "color",
+        "description": "Conteneur le plus marqué pour séparateurs et états inactifs distincts"
+      }
+    },
+    "btp": {
+      "danger": {
+        "value": "#dc2626",
+        "type": "color",
+        "description": "Rouge alerte pour reste dû critique, ruptures de stock et erreurs bloquantes"
+      },
+      "dangerDark": {
+        "value": "#991b1b",
+        "type": "color",
+        "description": "Rouge foncé pour texte d'alerte sur fond clair"
+      },
+      "dangerLight": {
+        "value": "#fee2e2",
+        "type": "color",
+        "description": "Fond clair rouge pour bannières d'alerte et badges reste dû"
+      },
+      "dangerBorder": {
+        "value": "#fca5a5",
+        "type": "color",
+        "description": "Bordure rouge pour conteneurs d'erreur et alertes de stock"
+      },
+      "success": {
+        "value": "#16a34a",
+        "type": "color",
+        "description": "Vert pour certification fiscale DGI e-MECeF, vente encaissée et stock conforme"
+      },
+      "successDark": {
+        "value": "#15803d",
+        "type": "color",
+        "description": "Vert foncé pour texte de validation et tampon comptable"
+      },
+      "successLight": {
+        "value": "#dcfce7",
+        "type": "color",
+        "description": "Fond clair vert pour badges validés et conformité"
+      },
+      "successBorder": {
+        "value": "#86efac",
+        "type": "color",
+        "description": "Bordure verte pour cartes de succès"
+      },
+      "warning": {
+        "value": "#d97706",
+        "type": "color",
+        "description": "Orange ambré pour remises en attente d'approbation (R10) et stock bas (R7)"
+      },
+      "warningDark": {
+        "value": "#b45309",
+        "type": "color",
+        "description": "Texte ambré pour avertissements et notifications"
+      },
+      "warningLight": {
+        "value": "#fef3c7",
+        "type": "color",
+        "description": "Fond clair ambré pour bannières d'avertissement"
+      },
+      "info": {
+        "value": "#2563eb",
+        "type": "color",
+        "description": "Bleu pour transferts en cours de route et indicateurs système"
+      },
+      "infoLight": {
+        "value": "#dbeafe",
+        "type": "color",
+        "description": "Fond clair bleu pour informations logistiques"
+      },
+      "mtn": {
+        "value": "#ffcc00",
+        "type": "color",
+        "description": "Jaune officiel MTN Mobile Money Bénin"
+      },
+      "moov": {
+        "value": "#005ba9",
+        "type": "color",
+        "description": "Bleu officiel Moov Flooz Bénin"
+      },
+      "celtiis": {
+        "value": "#008751",
+        "type": "color",
+        "description": "Vert officiel Celtiis Cash Bénin"
+      }
+    },
+    "receipt": {
+      "bg": {
+        "value": "#fafafa",
+        "type": "color",
+        "description": "Fond d'aperçu d'impression thermique"
+      },
+      "paper": {
+        "value": "#ffffff",
+        "type": "color",
+        "description": "Fond blanc papier rouleau 80mm ou feuille A4"
+      },
+      "ink": {
+        "value": "#000000",
+        "type": "color",
+        "description": "Encre thermique noire pure haute densité"
+      },
+      "tax": {
+        "value": "#059669",
+        "type": "color",
+        "description": "Vert fiscal pour mention de certification e-MECeF"
+      },
+      "stamp": {
+        "value": "#15803d",
+        "type": "color",
+        "description": "Tampon officiel ACQUITTÉ"
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": {
+        "value": "Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        "type": "fontFamily",
+        "description": "Typographie principale pour l'application"
+      },
+      "mono": {
+        "value": "'JetBrains Mono', 'Courier New', Consolas, monospace",
+        "type": "fontFamily",
+        "description": "Typographie à chasse fixe pour reçus thermiques 80mm ESC-POS et codes fiscaux DGI"
+      }
+    },
+    "fontSize": {
+      "xs": { "value": "12px", "type": "dimension" },
+      "sm": { "value": "14px", "type": "dimension" },
+      "base": { "value": "16px", "type": "dimension" },
+      "lg": { "value": "18px", "type": "dimension" },
+      "xl": { "value": "20px", "type": "dimension" },
+      "2xl": { "value": "24px", "type": "dimension" },
+      "3xl": { "value": "30px", "type": "dimension" },
+      "4xl": { "value": "36px", "type": "dimension" }
+    },
+    "fontWeight": {
+      "normal": { "value": "400", "type": "fontWeight" },
+      "medium": { "value": "500", "type": "fontWeight" },
+      "semibold": { "value": "600", "type": "fontWeight" },
+      "bold": { "value": "700", "type": "fontWeight" },
+      "extrabold": { "value": "800", "type": "fontWeight" }
+    },
+    "lineHeight": {
+      "tight": { "value": "1.25", "type": "lineHeight" },
+      "snug": { "value": "1.375", "type": "lineHeight" },
+      "normal": { "value": "1.5", "type": "lineHeight" },
+      "relaxed": { "value": "1.625", "type": "lineHeight" }
+    }
+  },
+  "spacing": {
+    "touchTarget": {
+      "value": "44px",
+      "type": "dimension",
+      "description": "Dimension minimale d'interaction tactile plein soleil (norme R1-R20)"
+    },
+    "0": { "value": "0px", "type": "dimension" },
+    "1": { "value": "4px", "type": "dimension" },
+    "2": { "value": "8px", "type": "dimension" },
+    "3": { "value": "12px", "type": "dimension" },
+    "4": { "value": "16px", "type": "dimension" },
+    "5": { "value": "20px", "type": "dimension" },
+    "6": { "value": "24px", "type": "dimension" },
+    "8": { "value": "32px", "type": "dimension" },
+    "10": { "value": "40px", "type": "dimension" },
+    "12": { "value": "48px", "type": "dimension" }
+  },
+  "borderRadius": {
+    "xs": { "value": "4px", "type": "dimension" },
+    "sm": { "value": "6px", "type": "dimension" },
+    "default": { "value": "8px", "type": "dimension" },
+    "md": { "value": "10px", "type": "dimension" },
+    "lg": { "value": "12px", "type": "dimension" },
+    "xl": { "value": "16px", "type": "dimension" },
+    "2xl": { "value": "20px", "type": "dimension" },
+    "3xl": { "value": "24px", "type": "dimension" },
+    "full": { "value": "9999px", "type": "dimension" }
+  },
+  "boxShadow": {
+    "card": {
+      "value": "0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.06)",
+      "type": "boxShadow"
+    },
+    "elevated": {
+      "value": "0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.08)",
+      "type": "boxShadow"
+    },
+    "modal": {
+      "value": "0 20px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1)",
+      "type": "boxShadow"
+    },
+    "thermal": {
+      "value": "0 4px 20px rgba(0, 0, 0, 0.08)",
+      "type": "boxShadow"
+    }
+  },
+  "businessRules": {
+    "currency": {
+      "code": "XOF",
+      "symbol": "FCFA",
+      "format": "85 000 FCFA",
+      "thousandSeparator": " "
+    },
+    "dateFormat": "DD/MM/YYYY",
+    "country": "Bénin",
+    "offlineSync": {
+      "supported": true,
+      "storageKey": "quincaillerie_offline_queue"
+    },
+    "discounts": {
+      "cashierMaxPercent": 3,
+      "managerMaxPercent": 8,
+      "directorMaxPercent": 12
+    },
+    "reservationDurationDays": 7,
+    "invoiceStandard": "e-MECeF / DGI Bénin"
+  }
+}

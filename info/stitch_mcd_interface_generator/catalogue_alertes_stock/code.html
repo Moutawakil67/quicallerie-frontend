@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f8f9ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface-variant": "#45464d", "surface": "#f8f9ff", "on-primary": "#ffffff", "on-primary-fixed-variant": "#3f465c", "primary": "#000000", "secondary-container": "#fd651e", "on-tertiary": "#ffffff", "inverse-primary": "#bec6e0", "surface-container-high": "#dce9ff", "on-secondary-fixed-variant": "#7f2b00", "tertiary-container": "#00174b", "secondary-fixed-dim": "#ffb599", "primary-container": "#131b2e", "on-error": "#ffffff", "on-secondary-container": "#571a00", "surface-bright": "#f8f9ff", "on-surface": "#0b1c30", "on-tertiary-container": "#497cff", "outline": "#76777d", "tertiary-fixed-dim": "#b4c5ff", "on-tertiary-fixed": "#00174b", "tertiary-fixed": "#dbe1ff", "on-error-container": "#93000a", "inverse-surface": "#213145", "on-secondary": "#ffffff", "secondary-fixed": "#ffdbce", "on-primary-fixed": "#131b2e", "surface-container-lowest": "#ffffff", "surface-container": "#e5eeff", "inverse-on-surface": "#eaf1ff", "error": "#ba1a1a", "surface-container-low": "eff4ff", "on-tertiary-fixed-variant": "#003ea8", "surface-tint": "#565e74", "surface-variant": "#d3e4fe", "background": "#f8f9ff", "primary-fixed": "#dae2fd", "surface-dim": "#cbdbf5", "on-primary-container": "#7c839b", "on-secondary-fixed": "#370e00", "error-container": "#ffdad6", "tertiary": "#000000", "outline-variant": "#c6c6cd", "on-background": "#0b1c30", "primary-fixed-dim": "#bec6e0", "secondary": "#a73a00", "surface-container-highest": "#d3e4fe" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter-mobile": "0.75rem", "space-sm": "0.5rem", "gutter": "1rem", "margin-mobile": "1rem", "space-xl": "1.5rem", "space-md": "0.75rem", "space-xs": "0.25rem", "margin": "1.5rem", "space-lg": "1rem" }, "fontFamily": { "headline-xl-mobile": ["Inter"], "headline-md": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "label-md": ["Inter"], "headline-xl": ["Inter"], "amount-card": ["Inter"], "body-lg": ["Inter"], "amount-display": ["Inter"] }, "fontSize": { "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "700" }], "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "700" }], "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "800" }], "amount-card": ["20px", { "lineHeight": "24px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "amount-display": ["32px", { "lineHeight": "38px", "fontWeight": "800" }] } } } }</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex flex-col min-w-0 flex-1"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] animate-pulse shrink-0"></span><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-bold">En ligne</span><span class="text-outline-variant font-label-sm text-label-sm">•</span><span class="font-label-sm text-label-sm text-secondary truncate font-bold">Akpakpa</span></div><div class="flex items-center gap-space-xs"><h1 class="font-headline-md text-headline-md text-on-surface truncate">Stock</h1></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Notifications" class="w-12 h-12 flex items-center justify-center relative rounded-lg text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 bg-error rounded-full ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full bg-surface pt-16 pb-24"><div class="flex flex-col w-full pb-20">
+<!-- SÉLECTEUR D'AGENCE & CONTRÔLE CONTEXTUEL -->
+<div class="px-margin-mobile pt-space-sm pb-space-xs">
+<div class="bg-surface-container-high rounded-xl p-space-sm flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-xs min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[22px]">storefront</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide">Dépôt actif</span>
+<span class="font-headline-md text-headline-md text-on-surface truncate">Agence Akpakpa (Cotonou)</span>
+</div>
+</div>
+<button aria-label="Changer d'agence" class="h-10 px-space-sm bg-surface-container rounded-lg flex items-center gap-space-xs text-on-surface font-label-md text-label-md shrink-0 active:scale-95 transition-transform">
+<span>Changer</span>
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+</div>
+</div>
+<!-- ONGLETS DE FILTRAGE ÉTAT DE STOCK -->
+<div class="w-full overflow-x-auto px-margin-mobile py-space-xs flex gap-space-xs no-scrollbar">
+<button class="px-space-md py-space-xs h-11 rounded-lg bg-primary text-on-primary font-label-md text-label-md whitespace-nowrap shadow-sm flex items-center gap-space-xs shrink-0">
+<span>Tous</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm">142</span>
+</button>
+<button class="px-space-md py-space-xs h-11 rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md whitespace-nowrap shadow-sm flex items-center gap-space-xs shrink-0 active:scale-95 transition-transform">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Stock Bas</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-lowest text-secondary font-label-sm text-label-sm font-bold">5</span>
+</button>
+<button class="px-space-md py-space-xs h-11 rounded-lg bg-error-container text-on-error-container font-label-md text-label-md whitespace-nowrap shadow-sm flex items-center gap-space-xs shrink-0 active:scale-95 transition-transform">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Ruptures</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-lowest text-error font-label-sm text-label-sm font-bold">2</span>
+</button>
+<button class="px-space-md py-space-xs h-11 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md whitespace-nowrap flex items-center gap-space-xs shrink-0">
+<span>Réservés</span>
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">8</span>
+</button>
+</div>
+<!-- RECHERCHE RAPIDE & CHIPS CATÉGORIES -->
+<div class="px-margin-mobile pt-space-xs pb-space-sm flex flex-col gap-space-xs">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-3.5 text-on-surface-variant text-[22px]">search</span>
+<input class="w-full h-12 pl-11 pr-11 bg-surface-container-lowest rounded-xl font-body-lg text-body-lg text-on-surface placeholder:text-on-surface-variant/70 shadow-sm focus:outline-none focus:bg-surface-container-low transition-colors" placeholder="Rechercher désignation, référence ou code..." type="text"/>
+<button aria-label="Scanner code-barres" class="absolute right-2 top-2 w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">barcode_scanner</span>
+</button>
+</div>
+<!-- Catégories Quincaillerie BTP Bénin -->
+<div class="flex items-center gap-space-xs overflow-x-auto py-space-xs no-scrollbar">
+<button class="h-9 px-space-md rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap">Tout BTP</button>
+<button class="h-9 px-space-md rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md whitespace-nowrap shadow-sm hover:text-on-surface">Ciment &amp; Liants</button>
+<button class="h-9 px-space-md rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md whitespace-nowrap shadow-sm hover:text-on-surface">Fers &amp; Aciers</button>
+<button class="h-9 px-space-md rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md whitespace-nowrap shadow-sm hover:text-on-surface">Plomberie PVC</button>
+<button class="h-9 px-space-md rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md whitespace-nowrap shadow-sm hover:text-on-surface">Peinture</button>
+<button class="h-9 px-space-md rounded-full bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md whitespace-nowrap shadow-sm hover:text-on-surface">Outillage</button>
+</div>
+</div>
+<!-- BANNIÈRE SYNTHÈSE D'ÉTAT LOGISTIQUE -->
+<div class="px-margin-mobile mb-space-sm">
+<div class="bg-error-container text-on-error-container p-space-md rounded-xl shadow-sm flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest text-error flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">fmd_bad</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold uppercase tracking-wider text-error">Alerte Disponibilité Réseau</span>
+<span class="font-label-sm text-label-sm text-error bg-surface-container-lowest px-1.5 py-0.5 rounded font-bold">2 ruptures</span>
+</div>
+<p class="font-body-md text-body-md mt-0.5">2 produits en rupture totale dans cette agence — Stock disponible dans d'autres agences (Cadjehoun, Parakou).</p>
+</div>
+</div>
+</div>
+<!-- LISTE DES ARTICLES EN STOCK -->
+<div class="px-margin-mobile flex flex-col gap-space-md">
+<!-- ARTICLE 1 : RUPTURE TOTALE (ROUGE) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-2 bg-error"></div>
+<div class="flex items-start justify-between gap-space-sm pl-space-xs">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Peinture &amp; Finition</span>
+<h2 class="font-headline-md text-headline-md text-on-surface truncate">Peinture Laque Brillante Blanche 4L</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Marque : Seigneurie • Réf : SEI-LB-40</span>
+</div>
+<div class="px-space-sm py-1 bg-error-container rounded-lg shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-error text-[16px]">do_not_disturb_on</span>
+<span class="font-label-md text-label-md text-error uppercase">Rupture</span>
+</div>
+</div>
+<!-- Données chiffrées & stocks -->
+<div class="grid grid-cols-2 gap-space-xs bg-surface-container-low p-space-sm rounded-lg pl-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Stock Akpakpa</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-amount-card text-amount-card text-error">0 pot</span>
+<span class="font-body-sm text-body-sm text-error">(Min: 10)</span>
+</div>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Prix de vente</span>
+<span class="font-amount-card text-amount-card text-on-surface">18 500 FCFA</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Gros : 17 000 FCFA</span>
+</div>
+</div>
+<!-- Disponibilité multi-agences -->
+<div class="bg-surface-container rounded-lg p-space-sm flex items-center gap-space-xs pl-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0">share_location</span>
+<div class="font-body-md text-body-md text-on-surface min-w-0">
+<span class="font-bold">Disponible en réseau :</span> 8 à Cadjehoun, 14 à Parakou
+        </div>
+</div>
+<!-- Actions immédiates -->
+<div class="grid grid-cols-2 gap-space-xs pt-space-xs">
+<button class="h-12 bg-secondary-container text-on-secondary font-label-md text-label-md rounded-lg flex items-center justify-center gap-space-xs shadow-sm active:scale-95 transition-transform" onclick="triggerStockAction('Demande de transfert initiée')">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span class="truncate">Demander transfert</span>
+</button>
+<button class="h-12 bg-surface-container-high text-on-surface font-label-md text-label-md rounded-lg flex items-center justify-center gap-space-xs active:scale-95 transition-transform" onclick="triggerStockAction('Bon de commande fournisseur généré')">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span class="truncate">Commander frn.</span>
+</button>
+</div>
+</div>
+<!-- ARTICLE 2 : STOCK BAS / ALERTE SEUIL (ORANGE/SECONDAIRE) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-2 bg-secondary"></div>
+<div class="flex items-start justify-between gap-space-sm pl-space-xs">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Ciment &amp; Liants</span>
+<h2 class="font-headline-md text-headline-md text-on-surface truncate">Ciment Portland Dangote 42.5</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sac 50kg • Norme Bénin BTP</span>
+</div>
+<div class="px-space-sm py-1 bg-secondary-fixed text-on-secondary-fixed rounded-lg shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-[16px]">warning</span>
+<span class="font-label-md text-label-md text-secondary uppercase">Stock Bas</span>
+</div>
+</div>
+<!-- Données chiffrées & stocks -->
+<div class="grid grid-cols-2 gap-space-xs bg-surface-container-low p-space-sm rounded-lg pl-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Stock physique Akpakpa</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-amount-card text-amount-card text-secondary">14 sacs</span>
+<span class="font-body-sm text-body-sm text-secondary font-bold">(Min: 50)</span>
+</div>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Tarif unitaire</span>
+<span class="font-amount-card text-amount-card text-on-surface">4 800 FCFA</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Gros : 4 500 FCFA</span>
+</div>
+</div>
+<!-- Détail critique des réservations client -->
+<div class="bg-surface-container-high rounded-lg p-space-sm flex items-center justify-between pl-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">lock_clock</span>
+<span class="font-body-md text-body-md text-on-surface">10 sacs réservés en cours</span>
+</div>
+<div class="bg-surface-container-lowest px-space-sm py-0.5 rounded font-label-md text-label-md text-on-surface font-bold">
+          Dispo vente : <span class="text-secondary font-extrabold">4 sacs</span>
+</div>
+</div>
+<!-- Actions rapides -->
+<div class="grid grid-cols-2 gap-space-xs pt-space-xs">
+<button class="h-12 bg-secondary-container text-on-secondary font-label-md text-label-md rounded-lg flex items-center justify-center gap-space-xs shadow-sm active:scale-95 transition-transform" onclick="triggerStockAction('Formulaire Réception Dangote prêt')">
+<span class="material-symbols-outlined text-[18px]">move_to_inbox</span>
+<span class="truncate">Réceptionner sac</span>
+</button>
+<button class="h-12 bg-surface-container-high text-on-surface font-label-md text-label-md rounded-lg flex items-center justify-center gap-space-xs active:scale-95 transition-transform" onclick="triggerStockAction('Ajustement inventaire ouvert')">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+<span class="truncate">Ajuster stock</span>
+</button>
+</div>
+</div>
+<!-- ARTICLE 3 : STOCK CONFORME / SAIN (VERT / OUTLINE NEUTRE) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-2 bg-[#16a34a]"></div>
+<div class="flex items-start justify-between gap-space-sm pl-space-xs">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Fers &amp; Aciers</span>
+<h2 class="font-headline-md text-headline-md text-on-surface truncate">Fer Haute Adhérence Ø 12mm</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Barre de 12m • FE E400</span>
+</div>
+<div class="px-space-sm py-1 bg-[#dcfce7] rounded-lg shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-[#15803d] text-[16px]">check_circle</span>
+<span class="font-label-md text-label-md text-[#15803d] uppercase font-bold">Conforme</span>
+</div>
+</div>
+<!-- Données chiffrées -->
+<div class="grid grid-cols-2 gap-space-xs bg-surface-container-low p-space-sm rounded-lg pl-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Stock Akpakpa</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-amount-card text-amount-card text-on-surface">320 barres</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(Min: 100)</span>
+</div>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Prix barre</span>
+<span class="font-amount-card text-amount-card text-on-surface">5 200 FCFA</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Gros : 4 950 FCFA</span>
+</div>
+</div>
+<!-- Réservation chiffrée -->
+<div class="bg-surface-container rounded-lg p-space-sm flex items-center justify-between pl-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Réservé devis client :</span>
+<span class="font-body-md text-body-md font-bold text-on-surface">40 barres (Devis N° DEV-89)</span>
+</div>
+<!-- Boutons standards -->
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="h-11 flex-1 bg-surface-container-high text-on-surface font-label-md text-label-md rounded-lg flex items-center justify-center gap-space-xs active:scale-95 transition-transform" onclick="triggerStockAction('Détails fer 12mm')">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span>Mouvements</span>
+</button>
+<button class="h-11 px-space-md bg-primary text-on-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-space-xs active:scale-95 transition-transform" onclick="triggerStockAction('Ajout fer au panier de vente')">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Vendre</span>
+</button>
+</div>
+</div>
+<!-- ARTICLE 4 : PLOMBERIE CONFORME -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-2 bg-[#16a34a]"></div>
+<div class="flex items-start justify-between gap-space-sm pl-space-xs">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Plomberie &amp; Évacuation</span>
+<h2 class="font-headline-md text-headline-md text-on-surface truncate">Tube PVC Pression Ø 40mm</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Longueur 4 mètres • Épaisseur 3.2mm</span>
+</div>
+<div class="px-space-sm py-1 bg-[#dcfce7] rounded-lg shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-[#15803d] text-[16px]">check_circle</span>
+<span class="font-label-md text-label-md text-[#15803d] uppercase font-bold">En stock</span>
+</div>
+</div>
+<!-- Données prix et quantité -->
+<div class="grid grid-cols-2 gap-space-xs bg-surface-container-low p-space-sm rounded-lg pl-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Stock Akpakpa</span>
+<div class="flex items-baseline gap-1 mt-0.5">
+<span class="font-amount-card text-amount-card text-on-surface">85 tubes</span>
+<span class="font-body-sm text-body-sm text-[#16a34a] font-bold">Stock optimal</span>
+</div>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Prix public</span>
+<span class="font-amount-card text-amount-card text-on-surface">3 200 FCFA</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Gros : 2 900 FCFA</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-xs pt-space-xs">
+<button class="h-11 px-space-md bg-surface-container text-on-surface font-label-md text-label-md rounded-lg flex items-center gap-space-xs" onclick="triggerStockAction('Fiche technique PVC 40')">
+<span class="material-symbols-outlined text-[18px]">info</span>
+<span>Fiche</span>
+</button>
+<button class="h-11 px-space-lg bg-primary text-on-primary font-label-md text-label-md rounded-lg flex items-center gap-space-xs active:scale-95 transition-transform" onclick="triggerStockAction('Ajout PVC au panier')">
+<span class="material-symbols-outlined text-[18px]">point_of_sale</span>
+<span>Encaisser direct</span>
+</button>
+</div>
+</div>
+</div>
+<!-- TOAST NOTIFICATION DYNAMIQUE -->
+<div class="fixed bottom-24 left-4 right-4 z-40 bg-inverse-surface text-inverse-on-surface p-space-md rounded-xl shadow-xl flex items-center justify-between opacity-0 pointer-events-none transition-all duration-300 transform translate-y-3" id="toastNotification">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary-container text-[22px]">check_circle</span>
+<span class="font-body-md text-body-md" id="toastMsg">Action exécutée avec succès</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider font-bold">Quincaillerie</span>
+</div>
+<!-- BOUTON FLOTTANT D'ACTION RAPIDE (FAB) -->
+<div class="fixed right-4 bottom-20 z-40">
+<button class="h-14 px-space-lg rounded-full bg-secondary-container text-on-secondary font-headline-md text-headline-md flex items-center gap-space-xs shadow-xl active:scale-95 transition-transform" onclick="triggerStockAction('Nouveau bordereau Entrée / Sortie ouvert')">
+<span class="material-symbols-outlined text-[24px]">sync_alt</span>
+<span class="font-label-md text-label-md uppercase tracking-wider font-extrabold">+ Nouveau Mouvement</span>
+</button>
+</div>
+</div>
+<script>
+  function triggerStockAction(msg) {
+    const toast = document.getElementById('toastNotification');
+    const toastText = document.getElementById('toastMsg');
+    if (!toast || !toastText) return;
+    
+    toastText.textContent = msg;
+    toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    
+    setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+    }, 2800);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)]" data-active-classes="text-secondary bg-surface-container font-bold"><div class="h-16 px-space-xs flex items-center justify-around"><a class="flex flex-col items-center justify-center min-w-[64px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="caisse" href="#"><span class="material-symbols-outlined text-[24px]">point_of_sale</span><span class="font-label-sm text-label-sm mt-0.5">Caisse</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[64px] h-12 px-space-xs rounded-lg transition-all text-secondary bg-surface-container font-bold" data-path="stock" href="#"><span class="material-symbols-outlined text-[24px]">inventory_2</span><span class="font-label-sm text-label-sm mt-0.5">Stock</span></a><a class="flex flex-col items-center justify-center min-w-[64px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="dettes-clients" href="#"><span class="material-symbols-outlined text-[24px]">menu_book</span><span class="font-label-sm text-label-sm mt-0.5">Dettes</span></a><a class="flex flex-col items-center justify-center min-w-[64px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="tableau-de-bord" href="#"><span class="material-symbols-outlined text-[24px]">insights</span><span class="font-label-sm text-label-sm mt-0.5">Bilan</span></a></div></nav></body></html>

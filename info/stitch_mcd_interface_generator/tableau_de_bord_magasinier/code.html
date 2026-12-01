@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f8f9ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface-variant": "#45464d", "surface": "#f8f9ff", "on-primary": "#ffffff", "on-primary-fixed-variant": "#3f465c", "primary": "#000000", "secondary-container": "#fd651e", "on-tertiary": "#ffffff", "inverse-primary": "#bec6e0", "surface-container-high": "#dce9ff", "on-secondary-fixed-variant": "#7f2b00", "tertiary-container": "#00174b", "secondary-fixed-dim": "#ffb599", "primary-container": "#131b2e", "on-error": "#ffffff", "on-secondary-container": "#571a00", "surface-bright": "#f8f9ff", "on-surface": "#0b1c30", "on-tertiary-container": "#497cff", "outline": "#76777d", "tertiary-fixed-dim": "#b4c5ff", "on-tertiary-fixed": "#00174b", "tertiary-fixed": "#dbe1ff", "on-error-container": "#93000a", "inverse-surface": "#213145", "on-secondary": "#ffffff", "secondary-fixed": "#ffdbce", "on-primary-fixed": "#131b2e", "surface-container-lowest": "#ffffff", "surface-container": "#e5eeff", "inverse-on-surface": "#eaf1ff", "error": "#ba1a1a", "surface-container-low": "#eff4ff", "on-tertiary-fixed-variant": "#003ea8", "surface-tint": "#565e74", "surface-variant": "#d3e4fe", "background": "#f8f9ff", "primary-fixed": "#dae2fd", "surface-dim": "#cbdbf5", "on-primary-container": "#7c839b", "on-secondary-fixed": "#370e00", "error-container": "#ffdad6", "tertiary": "#000000", "outline-variant": "#c6c6cd", "on-background": "#0b1c30", "primary-fixed-dim": "#bec6e0", "secondary": "#a73a00", "surface-container-highest": "#d3e4fe" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter-mobile": "0.75rem", "space-sm": "0.5rem", "gutter": "1rem", "margin-mobile": "1rem", "space-xl": "1.5rem", "space-md": "0.75rem", "space-xs": "0.25rem", "margin": "1.5rem", "space-lg": "1rem" }, "fontFamily": { "headline-xl-mobile": ["Inter"], "headline-md": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "label-md": ["Inter"], "headline-xl": ["Inter"], "amount-card": ["Inter"], "body-lg": ["Inter"], "amount-display": ["Inter"] }, "fontSize": { "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "700" }], "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "700" }], "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "800" }], "amount-card": ["20px", { "lineHeight": "24px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "amount-display": ["32px", { "lineHeight": "38px", "fontWeight": "800" }] } } } }</script><style>body { min-height: max(884px, 100dvh); }</style></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex flex-col min-w-0 flex-1"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] animate-pulse shrink-0"></span><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-bold">En ligne</span><span class="text-outline-variant font-label-sm text-label-sm">•</span><span class="font-label-sm text-label-sm text-secondary truncate font-bold">Akpakpa</span></div><div class="flex items-center gap-space-xs"><h1 class="font-headline-md text-headline-md text-on-surface truncate">Dashboard Magasinier</h1></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center relative rounded-lg text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 bg-error rounded-full ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full bg-surface pt-16 pb-24"><div class="flex flex-col w-full">
+<!-- Profile & Quai Operational Header Banner -->
+<section class="px-margin-mobile pt-space-md pb-space-xs">
+<div class="bg-primary-container text-on-primary rounded-xl p-space-md shadow-md">
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="min-w-0">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-label-sm text-label-sm uppercase tracking-wide">
+              Magasinier Dépôt
+            </span>
+<span class="text-on-primary-container font-label-sm text-label-sm">• Issa Touré</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-primary truncate">Dépôt Central Akpakpa</h2>
+<p class="font-body-sm text-body-sm text-on-primary-container truncate">Cotonou, Bénin</p>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high/15 flex items-center justify-center shrink-0 text-secondary-fixed">
+<span class="material-symbols-outlined text-[28px]">warehouse</span>
+</div>
+</div>
+<div class="bg-surface/10 rounded-lg p-space-sm flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] shrink-0 animate-pulse"></span>
+<p class="font-body-sm text-body-sm text-on-primary truncate">
+          Zone de déchargement opérationnelle • <span class="font-bold text-secondary-fixed">142</span> références
+        </p>
+</div>
+</div>
+</section>
+<!-- Big Quick Touch Actions (Optimized for glove usage / harsh sun) -->
+<section class="px-margin-mobile py-space-sm">
+<div class="grid grid-cols-1 gap-space-xs">
+<!-- Action 1: Déclarer mouvement -->
+<button class="w-full min-h-[54px] bg-secondary-container text-on-secondary-container active:scale-[0.98] transition-transform rounded-xl px-space-md py-space-sm flex items-center justify-between shadow-md" type="button">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-on-secondary-container/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">swap_vert</span>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-[17px] leading-tight font-extrabold uppercase">Déclarer un Mouvement</span>
+<span class="block font-body-sm text-body-sm opacity-90">Entrée manuelle, sortie chantier ou casse</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[24px] shrink-0">add_circle</span>
+</button>
+<!-- Grid for 2 secondary quai actions -->
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="min-h-[52px] bg-surface-container-high text-on-surface active:scale-[0.98] transition-transform rounded-xl p-space-sm flex flex-col justify-between shadow-sm" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="material-symbols-outlined text-secondary text-[24px]">input</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed px-1.5 py-0.5 rounded font-label-sm text-[10px] uppercase">Quai</span>
+</div>
+<div class="text-left mt-1">
+<span class="block font-label-md text-label-md leading-tight text-on-surface">Réceptionner Fournisseur</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Contrôle pesée &amp; sacs</span>
+</div>
+</button>
+<button class="min-h-[52px] bg-surface-container-high text-on-surface active:scale-[0.98] transition-transform rounded-xl p-space-sm flex flex-col justify-between shadow-sm" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="material-symbols-outlined text-on-surface text-[24px]">local_shipping</span>
+<span class="bg-surface-variant text-on-surface-variant px-1.5 py-0.5 rounded font-label-sm text-[10px] uppercase">Inter-agences</span>
+</div>
+<div class="text-left mt-1">
+<span class="block font-label-md text-label-md leading-tight text-on-surface">Créer Bon Transfert</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Émission vers agences</span>
+</div>
+</button>
+</div>
+</div>
+</section>
+<!-- Physical KPI Cards Grid -->
+<section class="px-margin-mobile py-space-xs">
+<div class="flex items-center justify-between mb-space-xs">
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Statistiques Opérationnelles Quai</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Aujourd'hui 24/02/2026</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- 1. Alertes Stock Bas & Ruptures (Urgent / Red) -->
+<div class="bg-error-container text-on-error-container rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded-lg bg-error/15 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</span>
+<span class="bg-error text-on-error font-label-sm text-[10px] px-1.5 py-0.5 rounded-full uppercase font-bold">Alerte</span>
+</div>
+<div class="mt-space-sm">
+<div class="font-amount-card text-amount-card font-extrabold text-error">4 articles</div>
+<p class="font-body-sm text-body-sm font-bold text-on-error-container">Stock Bas &amp; Ruptures</p>
+<p class="font-label-sm text-[11px] text-on-error-container/80 mt-0.5 truncate">Ciment CPJ, Pantex...</p>
+</div>
+</div>
+<!-- 2. Livraisons Fournisseurs -->
+<div class="bg-surface-container-lowest text-on-surface rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">conveyor_belt</span>
+</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">1 en cours</span>
+</div>
+<div class="mt-space-sm">
+<div class="font-amount-card text-amount-card font-extrabold text-on-surface">2 camions</div>
+<p class="font-body-sm text-body-sm font-bold text-on-surface">Réceptions du Jour</p>
+<p class="font-label-sm text-[11px] text-on-surface-variant mt-0.5 truncate">CIMBENIN &amp; Aciérie</p>
+</div>
+</div>
+<!-- 3. Transferts de stock émis -->
+<div class="bg-surface-container-lowest text-on-surface rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">sync_alt</span>
+</span>
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-[10px] px-1.5 py-0.5 rounded uppercase font-bold">Attente</span>
+</div>
+<div class="mt-space-sm">
+<div class="font-amount-card text-amount-card font-extrabold text-on-surface">3 bons</div>
+<p class="font-body-sm text-body-sm font-bold text-on-surface">Transferts Émis</p>
+<p class="font-label-sm text-[11px] text-on-surface-variant mt-0.5 truncate">Cadjèhoun &amp; Parakou</p>
+</div>
+</div>
+<!-- 4. Mouvements déclarés aujourd'hui -->
+<div class="bg-surface-container-lowest text-on-surface rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-[#16a34a]">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+</span>
+<span class="font-label-sm text-label-sm text-[#16a34a] font-bold">Valides</span>
+</div>
+<div class="mt-space-sm">
+<div class="font-amount-card text-amount-card font-extrabold text-on-surface">18 écritures</div>
+<p class="font-body-sm text-body-sm font-bold text-on-surface">Mouvements Quai</p>
+<p class="font-label-sm text-[11px] text-on-surface-variant mt-0.5 truncate">Chantiers &amp; casses</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Network Suggestion / Stock Tension Alert (Phase 3 CDC) -->
+<section class="px-margin-mobile py-space-sm">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm overflow-hidden relative">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-error-container text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">crisis_alert</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="bg-error text-on-error font-label-sm text-[10px] px-1.5 py-0.2 rounded font-bold uppercase">Rupture Réseau</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Cadjèhoun</span>
+</div>
+<h4 class="font-headline-md text-[16px] leading-tight font-bold text-on-surface mt-1">
+            Aciers Toronnés Ø12 (Fer à béton)
+          </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Rupture totale à l'Agence Cadjèhoun. Suggestion automatique : transférer <span class="text-on-surface font-bold">30 barres</span> depuis votre stock disponible Akpakpa (<span class="text-[#16a34a] font-bold">120 barres dispos</span>).
+          </p>
+<div class="mt-space-sm flex items-center gap-space-sm">
+<button class="min-h-[44px] bg-secondary text-on-secondary px-space-md py-space-xs rounded-lg font-label-md text-label-md active:scale-95 transition-transform flex items-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">forward</span>
+<span>Initier le transfert</span>
+</button>
+<button class="min-h-[44px] bg-surface-container text-on-surface px-space-sm rounded-lg font-label-md text-label-md" type="button">
+              Ignorer
+            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Supplier Arrivals of the Day (Réceptions Fournisseurs) -->
+<section class="px-margin-mobile py-space-sm">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">local_shipping</span>
+<h3 class="font-headline-md text-[17px] font-bold text-on-surface">Réceptions Fournisseurs</h3>
+</div>
+<span class="bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">2 prévues</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- Reception 1: CIMBENIN In Progress -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-extrabold text-on-surface">CIMBENIN S.A.</span>
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-[10px] px-1.5 py-0.2 rounded font-bold">BC-2026-0082</span>
+</div>
+<p class="font-body-md text-body-md font-bold text-on-surface mt-0.5">400 sacs • Ciment CPJ 35 (50kg)</p>
+</div>
+<span class="bg-[#dcfce7] text-[#15803d] font-label-sm text-[11px] px-2 py-1 rounded-md font-bold uppercase shrink-0">
+            Au quai
+          </span>
+</div>
+<div class="mt-space-sm bg-surface-container-low rounded-lg p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping shrink-0"></span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Camion au quai n°2 • Pesée &amp; contrôle en cours</span>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-end gap-space-xs">
+<button class="min-h-[44px] w-full bg-secondary-container text-on-secondary-container rounded-lg font-label-md text-label-md font-bold flex items-center justify-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Finaliser la réception au quai</span>
+</button>
+</div>
+</div>
+<!-- Reception 2: Société Béninoise de Tréfilerie Upcoming -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-extrabold text-on-surface">Sté Béninoise de Tréfilerie</span>
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-[10px] px-1.5 py-0.2 rounded font-bold">BC-2026-0084</span>
+</div>
+<p class="font-body-md text-body-md font-bold text-on-surface mt-0.5">8 tonnes • Fer FE500 Haute Adhérence</p>
+</div>
+<span class="bg-surface-container text-on-surface-variant font-label-sm text-[11px] px-2 py-1 rounded-md font-bold uppercase shrink-0">
+            En route
+          </span>
+</div>
+<div class="mt-space-sm bg-surface-container-low rounded-lg p-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[18px]">schedule</span>
+<span class="font-body-sm text-body-sm text-on-surface">Arrivée estimée à 15h30</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Camion Plateau</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Stock Alerts Detail Strip (Articles critiques) -->
+<section class="px-margin-mobile py-space-sm">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-error text-[20px]">notification_important</span>
+<h3 class="font-headline-md text-[17px] font-bold text-on-surface">Articles en Alerte Critique</h3>
+</div>
+<a class="font-label-sm text-label-sm text-secondary font-bold" href="#">Voir les 4</a>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- Item 1: Ciment CPJ -->
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<span class="bg-error text-on-error font-label-sm text-[10px] px-1.5 py-0.2 rounded font-bold uppercase">Rupture imminente</span>
+<h4 class="font-headline-md text-[14px] leading-snug font-bold text-on-surface mt-1">Ciment CPJ 42.5 (Nocibé)</h4>
+<p class="font-body-sm text-body-sm text-error font-bold mt-1">Reste : 12 sacs</p>
+</div>
+<p class="font-label-sm text-[11px] text-on-surface-variant mt-2">Seuil min. : 100 sacs</p>
+</div>
+<!-- Item 2: Peinture Pantex -->
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<span class="bg-error text-on-error font-label-sm text-[10px] px-1.5 py-0.2 rounded font-bold uppercase">Rupture totale</span>
+<h4 class="font-headline-md text-[14px] leading-snug font-bold text-on-surface mt-1">Peinture Pantex Blanche 20L</h4>
+<p class="font-body-sm text-body-sm text-error font-bold mt-1">Reste : 0 pot</p>
+</div>
+<p class="font-label-sm text-[11px] text-on-surface-variant mt-2">Seuil min. : 15 pots</p>
+</div>
+</div>
+</section>
+<!-- Recent Dock Movements (Derniers Mouvements Quai) -->
+<section class="px-margin-mobile pt-space-sm pb-space-lg">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface text-[20px]">history</span>
+<h3 class="font-headline-md text-[17px] font-bold text-on-surface">Derniers Mouvements Physiques</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Signé Issa Touré</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Movement 1: Sortie Bon Livraison Chantier -->
+<div class="p-space-md flex items-center justify-between gap-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[22px]">outbox</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">BL-2026-0419 • Soglo BTP</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">50 barres Fer Ø10 + 20 sacs Ciment</p>
+<p class="font-label-sm text-[11px] text-outline">24/02/2026 à 11h15 • Sortie de chantier</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-amount-card text-[15px] font-bold text-on-surface">-70 art.</span>
+<span class="block font-label-sm text-[10px] text-[#16a34a] font-bold">Validé</span>
+</div>
+</div>
+<!-- Movement 2: Casse au déchargement -->
+<div class="p-space-md flex items-center justify-between gap-space-sm bg-surface-container-low/40">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-xl bg-error-container flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined text-[22px]">broken_image</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-error truncate">Casse au déchargement quai</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">3 sacs Ciment CPJ 35 éventrés (pluie quai)</p>
+<p class="font-label-sm text-[11px] text-outline">24/02/2026 à 09h40 • Perte déclarée</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-amount-card text-[15px] font-bold text-error">-3 sacs</span>
+<span class="block font-label-sm text-[10px] text-error font-bold">Perte</span>
+</div>
+</div>
+<!-- Movement 3: Transfert émis vers Cadjèhoun -->
+<div class="p-space-md flex items-center justify-between gap-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[22px]">forklift</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">BT-2026-0012 • Cadjèhoun</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">20 rouleaux Treillis Soudé 2.4x1.2</p>
+<p class="font-label-sm text-[11px] text-outline">24/02/2026 à 08h20 • En cours de trajet</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-amount-card text-[15px] font-bold text-on-surface">-20 rlx</span>
+<span class="block font-label-sm text-[10px] text-secondary font-bold">En transit</span>
+</div>
+</div>
+</div>
+<!-- Quick History Footer Button -->
+<div class="mt-space-sm">
+<button class="w-full min-h-[48px] bg-surface-container-high text-on-surface rounded-xl font-label-md text-label-md flex items-center justify-center gap-space-xs active:bg-surface-variant transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>Consulter l'ensemble du registre quai (18 opérations)</span>
+</button>
+</div>
+</section>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)]" data-active-classes="text-secondary bg-surface-container font-bold"><div class="h-16 px-space-xs flex items-center justify-around"><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="dashboard-caissier" href="#"><span class="material-symbols-outlined text-[22px]">point_of_sale</span><span class="font-label-sm text-[11px] mt-0.5">Caisse</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg transition-all text-secondary bg-surface-container font-bold" data-path="dashboard-magasinier" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-sm text-[11px] mt-0.5">Stock</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="appro" href="#"><span class="material-symbols-outlined text-[22px]">local_shipping</span><span class="font-label-sm text-[11px] mt-0.5">Appro</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="admin" href="#"><span class="material-symbols-outlined text-[22px]">manage_accounts</span><span class="font-label-sm text-[11px] mt-0.5">Admin</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="bilan" href="#"><span class="material-symbols-outlined text-[22px]">insights</span><span class="font-label-sm text-[11px] mt-0.5">Bilan</span></a></div></nav></body></html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f8f9ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface-variant": "#45464d", "surface": "#f8f9ff", "on-primary": "#ffffff", "on-primary-fixed-variant": "#3f465c", "primary": "#000000", "secondary-container": "#fd651e", "on-tertiary": "#ffffff", "inverse-primary": "#bec6e0", "surface-container-high": "#dce9ff", "on-secondary-fixed-variant": "#7f2b00", "tertiary-container": "#00174b", "secondary-fixed-dim": "#ffb599", "primary-container": "#131b2e", "on-error": "#ffffff", "on-secondary-container": "#571a00", "surface-bright": "#f8f9ff", "on-surface": "#0b1c30", "on-tertiary-container": "#497cff", "outline": "#76777d", "tertiary-fixed-dim": "#b4c5ff", "on-tertiary-fixed": "#00174b", "tertiary-fixed": "#dbe1ff", "on-error-container": "#93000a", "inverse-surface": "#213145", "on-secondary": "#ffffff", "secondary-fixed": "#ffdbce", "on-primary-fixed": "#131b2e", "surface-container-lowest": "#ffffff", "surface-container": "#e5eeff", "inverse-on-surface": "#eaf1ff", "error": "#ba1a1a", "surface-container-low": "#eff4ff", "on-tertiary-fixed-variant": "#003ea8", "surface-tint": "#565e74", "surface-variant": "#d3e4fe", "background": "#f8f9ff", "primary-fixed": "#dae2fd", "surface-dim": "#cbdbf5", "on-primary-container": "#7c839b", "on-secondary-fixed": "#370e00", "error-container": "#ffdad6", "tertiary": "#000000", "outline-variant": "#c6c6cd", "on-background": "#0b1c30", "primary-fixed-dim": "#bec6e0", "secondary": "#a73a00", "surface-container-highest": "#d3e4fe" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter-mobile": "0.75rem", "space-xs": "0.25rem", "space-lg": "1rem", "space-sm": "0.5rem", "space-xl": "1.5rem", "gutter": "1rem", "margin": "1.5rem", "margin-mobile": "1rem", "space-md": "0.75rem" }, "fontFamily": { "headline-xl-mobile": ["Inter"], "headline-md": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "label-md": ["Inter"], "headline-xl": ["Inter"], "amount-card": ["Inter"], "body-lg": ["Inter"], "amount-display": ["Inter"] }, "fontSize": { "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "700" }], "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "700" }], "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "800" }], "amount-card": ["20px", { "lineHeight": "24px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "amount-display": ["32px", { "lineHeight": "38px", "fontWeight": "800" }] } } } }</script><style>body { min-height: max(884px, 100dvh); }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0 flex-1"><button aria-label="Retour" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container transition-colors shrink-0" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-[#16a34a] animate-pulse shrink-0"></span><span class="font-label-sm text-[10px] uppercase tracking-wider text-secondary font-bold truncate">Akpakpa • Stock</span></div><h1 class="font-headline-md text-headline-md text-on-surface truncate">Déclaration Mouvements Stock</h1></div></div><div class="flex items-center gap-space-xs shrink-0"><div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">inventory_2</span></div></div></div></header><main class="flex flex-col relative w-full bg-surface pt-16 pb-8"><div class="flex flex-col w-full px-margin-mobile pb-space-xl gap-space-lg">
+<!-- Bannière de Sécurité & Contexte Opérateur -->
+<section class="flex flex-col gap-space-sm bg-surface-container rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary">warehouse</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Magasin Central • Dépôt Akpakpa</span>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-lowest px-space-sm py-1 rounded-full text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-[#16a34a]"></span>
+<span class="font-label-sm text-label-sm">Certifié local</span>
+</div>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest rounded-lg p-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-md text-label-md">
+          IT
+        </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Issa Touré</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Magasinier agréé • Caisse 02</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">verified_user</span>
+</div>
+<!-- Règle de conformité R5 -->
+<div class="flex items-start gap-space-sm bg-surface-container-high rounded-lg p-space-sm">
+<span class="material-symbols-outlined text-secondary shrink-0 text-[18px]">gavel</span>
+<p class="font-body-sm text-body-sm text-on-surface leading-tight">
+<strong class="font-label-sm text-label-sm text-secondary">RÈGLE AUDIT R5 :</strong>
+        Toute variation physique doit obligatoirement être justifiée par une écriture de mouvement inaltérable enregistrée au journal de dépôt.
+      </p>
+</div>
+</section>
+<!-- Formulaire de Mouvement de Stock -->
+<form class="flex flex-col gap-space-lg" id="stockMovementForm" onsubmit="event.preventDefault();">
+<!-- Sélecteur de Sens du Mouvement (Tabs Tactiles Néobruts) -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-1">
+        Type d'écriture de stock
+        <span class="text-error">*</span>
+</label>
+<div class="grid grid-cols-2 gap-space-sm p-1 bg-surface-container rounded-xl">
+<button class="flex flex-col items-center justify-center py-space-sm px-space-xs rounded-lg transition-all bg-transparent text-on-surface-variant" id="typeInBtn" onclick="setMovementType('IN')" type="button">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span class="font-label-md text-label-md">ENTRÉE (+)</span>
+</div>
+<span class="font-body-sm text-[10px] opacity-75">Réception / Réintégration</span>
+</button>
+<button class="flex flex-col items-center justify-center py-space-sm px-space-xs rounded-lg transition-all bg-secondary-container text-on-secondary shadow-md" id="typeOutBtn" onclick="setMovementType('OUT')" type="button">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">remove_circle</span>
+<span class="font-label-md text-label-md">SORTIE (-)</span>
+</div>
+<span class="font-body-sm text-[10px] text-on-secondary">Ajustement / Déstockage</span>
+</button>
+</div>
+</div>
+<!-- Article sélectionné & Aperçu Image -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface">Désignation Produit</label>
+<button class="font-label-sm text-label-sm text-secondary hover:underline flex items-center gap-0.5" type="button">
+<span class="material-symbols-outlined text-[14px]">barcode_scanner</span> Scanner
+        </button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-md">
+<img class="w-14 h-14 rounded-lg object-cover bg-surface-container shrink-0" data-alt="Sac de ciment Portland CPJ 42.5 industriel de 50 kilogrammes entreposé sur palette en bois sous hangar de quincaillerie avec éclairage chaud d'Afrique de l'ouest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlQ6Bafr9Q_Z71BuJR_Z2qlxsV0uWe55aac4Fr0gUjzwR2DFcVCAX6LrjJNZlDj0F0evQ2lWpkMg5bTy51iwIZLcKKD7gDbGt9IBkDErdwUWYYaYGg5Yk_42alUlpKiKQiy8oSwFvSqB5Uk832TiXSYWbaGWiy12FygKwSjvG58876G6TJcHNzY0L8QDiM0GildWftgwAGDgx8OkAqUA6nOUoke1QPVaoSwMR_md2_"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Ciment &amp; Liants</span>
+<span class="font-label-md text-label-md text-on-surface truncate">Ciment Portland CPJ 42.5 (Sac 50kg)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono">REF: CIM-CPJ42-50</span>
+</div>
+<button aria-label="Rechercher un autre produit" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px]">search</span>
+</button>
+</div>
+<!-- État physique disponible -->
+<div class="flex items-center justify-between pt-space-xs bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-[#16a34a]">inventory</span>
+<span class="font-body-sm text-body-sm text-on-surface">Disponible physique au dépôt :</span>
+</div>
+<span class="font-amount-card text-amount-card text-on-surface font-mono" id="currentStockDisplay">210 sacs</span>
+</div>
+</div>
+</div>
+<!-- Champ Quantité Tactile -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface">Quantité à déduire</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Unité : SACS</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col items-center gap-space-md">
+<!-- Compteur Principal -->
+<div class="flex items-center justify-between w-full">
+<button aria-label="Retirer 1 sac" class="w-12 h-12 rounded-lg bg-surface-container text-on-surface flex items-center justify-center active:scale-95 transition-transform" onclick="adjustQty(-1)" type="button">
+<span class="material-symbols-outlined text-[24px]">remove</span>
+</button>
+<div class="flex items-baseline gap-1">
+<span class="font-amount-display text-amount-display text-on-surface" id="qtyValue">15</span>
+<span class="font-label-md text-label-md text-on-surface-variant">sacs</span>
+</div>
+<button aria-label="Ajouter 1 sac" class="w-12 h-12 rounded-lg bg-surface-container text-on-surface flex items-center justify-center active:scale-95 transition-transform" onclick="adjustQty(1)" type="button">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</button>
+</div>
+<!-- Boutons de pas rapide chantier -->
+<div class="grid grid-cols-4 gap-space-sm w-full">
+<button class="py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md" onclick="adjustQty(-5)" type="button">
+            -5
+          </button>
+<button class="py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md" onclick="adjustQty(-1)" type="button">
+            -1
+          </button>
+<button class="py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md" onclick="adjustQty(1)" type="button">
+            +1
+          </button>
+<button class="py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md" onclick="adjustQty(5)" type="button">
+            +5
+          </button>
+</div>
+<!-- Prévisionnel de Stock -->
+<div class="w-full flex items-center justify-between px-space-sm py-2 rounded-lg bg-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Solde prévisionnel :</span>
+<span class="font-label-md text-label-md text-on-surface font-mono" id="resultingStock">195 sacs</span>
+</div>
+</div>
+</div>
+<!-- Garde-fou R4 (Non Négativité) -->
+<div class="flex items-start gap-space-sm bg-surface-container-lowest p-space-sm rounded-xl shadow-sm" id="ruleR4Box">
+<span class="material-symbols-outlined text-[#16a34a] text-[20px] shrink-0">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-[#16a34a]">Règle R4 Respectée</span>
+<p class="font-body-sm text-body-sm text-on-surface" id="r4Message">
+          La quantité décrémentée (15) ne dépasse pas le stock physique disponible (210). Aucun risque de stock négatif.
+        </p>
+</div>
+</div>
+<!-- Catégorie de Motif (MCD) -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-1">
+        Catégorie du motif officiel (MCD)
+        <span class="text-error">*</span>
+</label>
+<div class="grid grid-cols-2 gap-space-sm" id="categoryContainer">
+<button class="category-chip py-space-sm px-space-sm rounded-lg font-label-md text-label-md text-left flex items-center gap-2 bg-primary-container text-on-primary" onclick="selectCategory(this, 'Casse / Avarie')" type="button">
+<span class="material-symbols-outlined text-[18px]">broken_image</span>
+<span>Casse / Avarie</span>
+</button>
+<button class="category-chip py-space-sm px-space-sm rounded-lg font-label-md text-label-md text-left flex items-center gap-2 bg-surface-container-lowest text-on-surface shadow-sm" onclick="selectCategory(this, 'Vol / Manquant inventaire')" type="button">
+<span class="material-symbols-outlined text-[18px]">security</span>
+<span>Vol / Manquant</span>
+</button>
+<button class="category-chip py-space-sm px-space-sm rounded-lg font-label-md text-label-md text-left flex items-center gap-2 bg-surface-container-lowest text-on-surface shadow-sm" onclick="selectCategory(this, 'Péremption / Humidité')" type="button">
+<span class="material-symbols-outlined text-[18px]">water_drop</span>
+<span>Humidité / Durci</span>
+</button>
+<button class="category-chip py-space-sm px-space-sm rounded-lg font-label-md text-label-md text-left flex items-center gap-2 bg-surface-container-lowest text-on-surface shadow-sm" onclick="selectCategory(this, 'Ajustement d\'inventaire')" type="button">
+<span class="material-symbols-outlined text-[18px]">fact_check</span>
+<span>Ajustement audit</span>
+</button>
+<button class="category-chip col-span-2 py-space-sm px-space-sm rounded-lg font-label-md text-label-md text-left flex items-center gap-2 bg-surface-container-lowest text-on-surface shadow-sm" onclick="selectCategory(this, 'Autre motif')" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+<span>Autre motif circonstancié</span>
+</button>
+</div>
+</div>
+<!-- Motif libre & Justification textuelle -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="movementReason">
+<span>Explication détaillée requise</span>
+<span class="font-body-sm text-body-sm text-outline">Obligatoire</span>
+</label>
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm">
+<textarea class="w-full bg-transparent text-on-surface font-body-md text-body-md resize-none focus:outline-none p-1" id="movementReason" placeholder="Détaillez les circonstances physiques exactes..." rows="3">15 sacs éventrés lors des fortes pluies et infiltration d'eau hangar B3 quai nord. Sacs durcis impropres à la vente.</textarea>
+</div>
+</div>
+<!-- Preuve photographique chantier -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface">Preuve de constat quai (Photo)</label>
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img class="w-12 h-12 rounded-lg object-cover bg-surface-container shrink-0" data-alt="Constat de sacs de ciment endommagés par l'eau sur palette en béton au dépôt avec gros plan sur le sac déchiré montrant la roche durcie" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtUpNEd_yPDxciLNb8LutBB6JjFYwLrz9XmZ0pjShVCRAU7hHxWDeSjoqV-T9pTbbyApUpyVa1i3kzl2aCkVAxgCkqTJrJyLdtkQOXi6xeJ3aQ7RFXsKHr1awJHxkKHWD2G_UDkms2HPagjKDZ3ZMVcZavDFg3-6iU1wAZNfFGXrZsrwtL_Fuze-gd2GYxnAFbeCBlnu_Pn4HmvS1eMx5UAILsJJe5aNUn_5Dxsb9c"/>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface truncate">hangar_b3_degat.jpg</span>
+<span class="font-body-sm text-body-sm text-[#16a34a] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> 1 photo jointe (2.4 Mo)
+            </span>
+</div>
+</div>
+<button aria-label="Remplacer ou ajouter une photo" class="w-10 h-10 rounded-lg bg-surface-container text-on-surface flex items-center justify-center shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">add_a_photo</span>
+</button>
+</div>
+</div>
+<!-- Bouton d'action principal tactile -->
+<div class="pt-space-sm">
+<button class="w-full h-[52px] bg-secondary-container hover:bg-secondary text-on-secondary rounded-xl font-label-md text-label-md uppercase tracking-wider flex items-center justify-center gap-space-sm shadow-md active:scale-[0.98] transition-all" id="submitBtn" type="submit">
+<span class="material-symbols-outlined text-[22px]">assignment_turned_in</span>
+<span>Valider l'écriture de stock (Immédiat)</span>
+</button>
+<p class="text-center font-body-sm text-[11px] text-on-surface-variant mt-2">
+        Action irréversible signée numériquement avec votre badge magasinier.
+      </p>
+</div>
+</form>
+<!-- Historique Récent des Écritures du Dépôt -->
+<section class="flex flex-col gap-space-sm mt-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<h2 class="font-label-md text-label-md uppercase tracking-wider">3 Derniers Mouvements • Dépôt</h2>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-mono">Aujourd'hui</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- Mouvement 1 (Sortie Casse) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-error-container text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">arrow_downward</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Fer à béton 12mm FE500</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Torsion au déchargement quai</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-label-md text-label-md text-error font-mono">-6 barres</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">14:15 • Issa T.</span>
+</div>
+</div>
+<!-- Mouvement 2 (Entrée Réception) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-[#DCFCE7] text-[#15803D] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">arrow_upward</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Tuyau PVC Pression D63</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Retour chantier client Adjovi</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-label-md text-label-md text-[#15803D] font-mono">+12 pcs</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">11:42 • Issa T.</span>
+</div>
+</div>
+<!-- Mouvement 3 (Sortie Avarie) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-error-container text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">arrow_downward</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Peinture Dulux Blanc 20L</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Fût percé au transpalette</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-label-md text-label-md text-error font-mono">-2 fûts</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">09:10 • Issa T.</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  let currentStock = 210;
+  let movementQuantity = 15;
+  let movementType = 'OUT'; // 'IN' or 'OUT'
+
+  function updateCalculations() {
+    const resultingStockSpan = document.getElementById('resultingStock');
+    const r4Box = document.getElementById('ruleR4Box');
+    const r4Message = document.getElementById('r4Message');
+    const qtySpan = document.getElementById('qtyValue');
+    const submitBtn = document.getElementById('submitBtn');
+
+    qtySpan.innerText = movementQuantity;
+
+    let computedStock = movementType === 'OUT' 
+      ? currentStock - movementQuantity 
+      : currentStock + movementQuantity;
+
+    resultingStockSpan.innerText = computedStock + ' sacs';
+
+    if (movementType === 'OUT') {
+      if (movementQuantity > currentStock) {
+        // Alerte R4 : Risque de négatif
+        r4Box.className = 'flex items-start gap-space-sm bg-error-container p-space-sm rounded-xl shadow-sm';
+        r4Message.className = 'font-body-sm text-body-sm text-on-error-container';
+        r4Message.innerHTML = '<strong>BLOCAGE R4 :</strong> La quantité (' + movementQuantity + ') excède le stock physique (' + currentStock + '). Écriture impossible.';
+        r4Box.querySelector('.material-symbols-outlined').innerText = 'dangerous';
+        r4Box.querySelector('.material-symbols-outlined').className = 'material-symbols-outlined text-error text-[20px] shrink-0';
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'pointer-events-none');
+      } else {
+        // Règle respectée
+        r4Box.className = 'flex items-start gap-space-sm bg-surface-container-lowest p-space-sm rounded-xl shadow-sm';
+        r4Message.className = 'font-body-sm text-body-sm text-on-surface';
+        r4Message.innerHTML = 'La quantité décrémentée (' + movementQuantity + ') ne dépasse pas le stock physique disponible (' + currentStock + '). Aucun risque de stock négatif.';
+        r4Box.querySelector('.material-symbols-outlined').innerText = 'check_circle';
+        r4Box.querySelector('.material-symbols-outlined').className = 'material-symbols-outlined text-[#16a34a] text-[20px] shrink-0';
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'pointer-events-none');
+      }
+    } else {
+      // Pour une entrée de stock
+      r4Box.className = 'flex items-start gap-space-sm bg-surface-container-lowest p-space-sm rounded-xl shadow-sm';
+      r4Message.className = 'font-body-sm text-body-sm text-on-surface';
+      r4Message.innerHTML = 'Augmentation de stock physique : + ' + movementQuantity + ' sacs pris en compte sur le casier.';
+      r4Box.querySelector('.material-symbols-outlined').innerText = 'add_circle';
+      r4Box.querySelector('.material-symbols-outlined').className = 'material-symbols-outlined text-[#16a34a] text-[20px] shrink-0';
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-50', 'pointer-events-none');
+    }
+  }
+
+  function adjustQty(delta) {
+    let nextVal = movementQuantity + delta;
+    if (nextVal < 1) nextVal = 1;
+    movementQuantity = nextVal;
+    updateCalculations();
+  }
+
+  function setMovementType(type) {
+    movementType = type;
+    const inBtn = document.getElementById('typeInBtn');
+    const outBtn = document.getElementById('typeOutBtn');
+
+    if (type === 'IN') {
+      inBtn.className = 'flex flex-col items-center justify-center py-space-sm px-space-xs rounded-lg transition-all bg-[#16a34a] text-white shadow-md';
+      inBtn.querySelector('span:last-child').className = 'font-body-sm text-[10px] text-white';
+      
+      outBtn.className = 'flex flex-col items-center justify-center py-space-sm px-space-xs rounded-lg transition-all bg-transparent text-on-surface-variant';
+      outBtn.querySelector('span:last-child').className = 'font-body-sm text-[10px] opacity-75';
+    } else {
+      outBtn.className = 'flex flex-col items-center justify-center py-space-sm px-space-xs rounded-lg transition-all bg-secondary-container text-on-secondary shadow-md';
+      outBtn.querySelector('span:last-child').className = 'font-body-sm text-[10px] text-on-secondary';
+      
+      inBtn.className = 'flex flex-col items-center justify-center py-space-sm px-space-xs rounded-lg transition-all bg-transparent text-on-surface-variant';
+      inBtn.querySelector('span:last-child').className = 'font-body-sm text-[10px] opacity-75';
+    }
+    updateCalculations();
+  }
+
+  function selectCategory(buttonElement, catName) {
+    const buttons = document.querySelectorAll('.category-chip');
+    buttons.forEach(btn => {
+      btn.className = 'category-chip py-space-sm px-space-sm rounded-lg font-label-md text-label-md text-left flex items-center gap-2 bg-surface-container-lowest text-on-surface shadow-sm';
+      if (btn.classList.contains('col-span-2')) {
+        btn.classList.add('col-span-2');
+      }
+    });
+
+    buttonElement.className = 'category-chip py-space-sm px-space-sm rounded-lg font-label-md text-label-md text-left flex items-center gap-2 bg-primary-container text-on-primary shadow-sm';
+    if (buttonElement.dataset.span === '2') {
+      buttonElement.classList.add('col-span-2');
+    }
+  }
+
+  // Initialisation à l'affichage
+  updateCalculations();
+</script></main></body></html>

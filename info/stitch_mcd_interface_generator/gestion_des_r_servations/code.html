@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f8f9ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface-variant": "#45464d", "surface": "#f8f9ff", "on-primary": "#ffffff", "on-primary-fixed-variant": "#3f465c", "primary": "#000000", "secondary-container": "#fd651e", "on-tertiary": "#ffffff", "inverse-primary": "#bec6e0", "surface-container-high": "#dce9ff", "on-secondary-fixed-variant": "#7f2b00", "tertiary-container": "#00174b", "secondary-fixed-dim": "#ffb599", "primary-container": "#131b2e", "on-error": "#ffffff", "on-secondary-container": "#571a00", "surface-bright": "#f8f9ff", "on-surface": "#0b1c30", "on-tertiary-container": "#497cff", "outline": "#76777d", "tertiary-fixed-dim": "#b4c5ff", "on-tertiary-fixed": "#00174b", "tertiary-fixed": "#dbe1ff", "on-error-container": "#93000a", "inverse-surface": "#213145", "on-secondary": "#ffffff", "secondary-fixed": "#ffdbce", "on-primary-fixed": "#131b2e", "surface-container-lowest": "#ffffff", "surface-container": "#e5eeff", "inverse-on-surface": "#eaf1ff", "error": "#ba1a1a", "surface-container-low": "#eff4ff", "on-tertiary-fixed-variant": "#003ea8", "surface-tint": "#565e74", "surface-variant": "#d3e4fe", "background": "#f8f9ff", "primary-fixed": "#dae2fd", "surface-dim": "#cbdbf5", "on-primary-container": "#7c839b", "on-secondary-fixed": "#370e00", "error-container": "#ffdad6", "tertiary": "#000000", "outline-variant": "#c6c6cd", "on-background": "#0b1c30", "primary-fixed-dim": "#bec6e0", "secondary": "#a73a00", "surface-container-highest": "#d3e4fe" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter-mobile": "0.75rem", "space-sm": "0.5rem", "gutter": "1rem", "margin-mobile": "1rem", "space-xl": "1.5rem", "space-md": "0.75rem", "space-xs": "0.25rem", "margin": "1.5rem", "space-lg": "1rem" }, "fontFamily": { "headline-xl-mobile": ["Inter"], "headline-md": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "label-md": ["Inter"], "headline-xl": ["Inter"], "amount-card": ["Inter"], "body-lg": ["Inter"], "amount-display": ["Inter"] }, "fontSize": { "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "700" }], "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "700" }], "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "800" }], "amount-card": ["20px", { "lineHeight": "24px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "amount-display": ["32px", { "lineHeight": "38px", "fontWeight": "800" }] } } } }</script><style>body { min-height: max(884px, 100dvh); }</style></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex flex-col min-w-0 flex-1"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] animate-pulse shrink-0"></span><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-bold">En ligne</span><span class="text-outline-variant font-label-sm text-label-sm">•</span><span class="font-label-sm text-label-sm text-secondary truncate font-bold">Akpakpa</span></div><div class="flex items-center gap-space-xs"><h1 class="font-headline-md text-headline-md text-on-surface truncate">Gestion Des Réservations</h1></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center relative rounded-lg text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 bg-error rounded-full ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full bg-surface pt-16 pb-24"><div class="flex flex-col w-full gap-space-md px-margin-mobile">
+<!-- En-tête de section locale & Action Création -->
+<div class="flex items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">lock_clock</span>
+<h2 class="font-headline-md text-headline-md text-on-surface truncate">Réservations Clients</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Dépôt Akpakpa • Stock bloqué 7 jours</p>
+</div>
+<button class="shrink-0 flex items-center justify-center gap-space-xs px-space-md h-12 rounded-xl bg-secondary-container text-on-secondary shadow-md active:scale-95 transition-transform" id="btn-new-reservation" type="button">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span class="font-label-md text-label-md">Nouvelle réservation</span>
+</button>
+</div>
+<!-- Bannière d'impact direct sur les stocks (Règle R12) -->
+<section class="flex flex-col gap-space-sm p-space-md rounded-xl bg-surface-container-high shadow-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">inventory_2</span>
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wide">Impact Stocks Bloqués</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-secondary text-on-secondary font-label-sm text-label-sm">3 actives</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+<span class="font-bold text-secondary">3 réservations actives</span> bloquent actuellement : 
+      <strong class="text-on-surface">95 sacs</strong> de ciment, <strong class="text-on-surface">40 barres</strong> de fer, <strong class="text-on-surface">5 seaux</strong> de peinture.
+    </p>
+<!-- Barres de comparaison dynamique Stock Bloqué vs Disponible direct -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<!-- Ciment CPJ 42.5 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center font-body-sm text-body-sm">
+<span class="text-on-surface truncate">Ciment CPJ 42.5 (Physique: 250 sacs)</span>
+<span class="text-on-surface-variant font-bold">155 dispo / 95 bloqués</span>
+</div>
+<div class="w-full h-3 rounded-full bg-surface-container overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 62%;" title="Disponible direct"></div>
+<div class="h-full bg-secondary-container" style="width: 38%;" title="Stock réservé R12"></div>
+</div>
+</div>
+<!-- Fer à béton HA Ø12 -->
+<div class="flex flex-col gap-1 pt-1">
+<div class="flex justify-between items-center font-body-sm text-body-sm">
+<span class="text-on-surface truncate">Fer HA Ø12 (Physique: 120 barres)</span>
+<span class="text-on-surface-variant font-bold">80 dispo / 40 bloquées</span>
+</div>
+<div class="w-full h-3 rounded-full bg-surface-container overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 66%;" title="Disponible direct"></div>
+<div class="h-full bg-secondary-container" style="width: 34%;" title="Stock réservé R12"></div>
+</div>
+</div>
+</div>
+<!-- Légende contrastée -->
+<div class="flex items-center gap-space-md pt-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span>Dispo vente immédiate</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+<span>Bloqué (Garantie 7j)</span>
+</div>
+</div>
+</section>
+<!-- Filtres par statut (Cibles tactiles > 44px) -->
+<div aria-label="Filtres réservations" class="flex items-center gap-space-xs overflow-x-auto pb-1" role="tablist">
+<button class="tab-btn px-space-md h-11 shrink-0 rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1 shadow-sm active:scale-95 transition-all" type="button">
+<span>Actives</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface text-on-surface text-[10px]">3</span>
+</button>
+<button class="tab-btn px-space-md h-11 shrink-0 rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md flex items-center gap-1 active:scale-95 transition-all" type="button">
+<span>Expirant aujourd'hui</span>
+<span class="px-1.5 py-0.2 rounded-full bg-error-container text-on-error-container text-[10px]">1</span>
+</button>
+<button class="tab-btn px-space-md h-11 shrink-0 rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md flex items-center gap-1 active:scale-95 transition-all" type="button">
+<span>Honorées / Vendues</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-dim text-on-surface text-[10px]">8</span>
+</button>
+<button class="tab-btn px-space-md h-11 shrink-0 rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md flex items-center gap-1 active:scale-95 transition-all" type="button">
+<span>Expirées / Libérées</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-dim text-on-surface text-[10px]">4</span>
+</button>
+</div>
+<!-- Conteneur des Réservations -->
+<div class="flex flex-col gap-space-md">
+<!-- CARTE 1 : Alerte expiration imminente -->
+<article class="flex flex-col rounded-xl bg-surface-container-lowest shadow-md overflow-hidden" data-status="urgent">
+<!-- Bandeau supérieur alerte -->
+<div class="flex items-center justify-between px-space-md py-space-sm bg-error-container text-on-error-container">
+<div class="flex items-center gap-space-xs font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] animate-pulse">timer</span>
+<span>Expire aujourd'hui à 18:00</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-error text-on-error font-label-sm text-label-sm animate-pulse tracking-wide uppercase">
+          Reste 4h 30min
+        </span>
+</div>
+<div class="flex flex-col p-space-md gap-space-sm">
+<!-- Réf & Client -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider">RÉF : RES-2026-0045</span>
+<h3 class="font-headline-md text-headline-md text-on-surface truncate">Entreprise BTP Soglo &amp; Fils</h3>
+</div>
+<a aria-label="Appeler Soglo &amp; Fils" class="w-11 h-11 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0 active:scale-90 transition-transform" href="tel:+22997002188">
+<span class="material-symbols-outlined text-[22px]">call</span>
+</a>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">contact_phone</span>
+<span>+229 97 00 21 88</span>
+<span class="text-outline-variant">•</span>
+<span>Créé le 21/05/2026</span>
+</div>
+<!-- Détail stock & Valeur -->
+<div class="flex flex-col p-space-sm rounded-lg bg-surface-container-low gap-1">
+<div class="flex items-center justify-between text-on-surface">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0">inventory</span>
+<span class="font-body-md text-body-md font-bold truncate">50 sacs Ciment CPJ 42.5</span>
+</div>
+<span class="font-amount-card text-amount-card text-on-surface shrink-0">225 000 FCFA</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Délai limite 7 jours presque atteint. Stock réservé en hangar A3.</p>
+</div>
+<!-- Actions contextuelles pour l'équipe caisse / responsable -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<button class="w-full h-13 min-h-[52px] rounded-xl bg-secondary-container text-on-secondary font-headline-md text-[16px] flex items-center justify-center gap-space-sm shadow-md active:scale-[0.98] transition-transform" type="button">
+<span class="material-symbols-outlined text-[22px]">point_of_sale</span>
+<span>Convertir en Vente Caisse</span>
+</button>
+<div class="flex items-center gap-space-xs">
+<button class="flex-1 h-11 min-h-[44px] rounded-lg bg-surface-container-highest text-error font-label-md text-label-md flex items-center justify-center gap-1 active:bg-error-container transition-colors" onclick="confirmRelease('RES-2026-0045', '50 sacs Ciment CPJ 42.5')" type="button">
+<span class="material-symbols-outlined text-[18px]">lock_open</span>
+<span>Libérer le stock (Resp.)</span>
+</button>
+<button aria-label="Partager rappel WhatsApp" class="w-11 h-11 min-h-[44px] rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- CARTE 2 : En cours de validité standard -->
+<article class="flex flex-col rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden" data-status="active">
+<div class="flex items-center justify-between px-space-md py-space-sm bg-surface-container text-on-surface">
+<div class="flex items-center gap-space-xs font-label-md text-label-md">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span>Valide jusqu'au 03/06/2026</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+          Reste 5 jours
+        </span>
+</div>
+<div class="flex flex-col p-space-md gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider">RÉF : RES-2026-0046</span>
+<h3 class="font-headline-md text-headline-md text-on-surface truncate">Maçon Koffi Mensah</h3>
+</div>
+<a aria-label="Appeler Koffi Mensah" class="w-11 h-11 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0 active:scale-90 transition-transform" href="tel:+22997123456">
+<span class="material-symbols-outlined text-[22px]">call</span>
+</a>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">contact_phone</span>
+<span>+229 97 12 34 56</span>
+<span class="text-outline-variant">•</span>
+<span>Créé le 27/05/2026</span>
+</div>
+<div class="flex flex-col p-space-sm rounded-lg bg-surface-container-low gap-1">
+<div class="flex items-center justify-between text-on-surface">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0">format_paint</span>
+<span class="font-body-md text-body-md font-bold truncate">40 barres Fer HA Ø12 + 10 kg fil</span>
+</div>
+<span class="font-amount-card text-amount-card text-on-surface shrink-0">218 000 FCFA</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Réservation de ferraillage chantier Tokplegbe.</p>
+</div>
+<div class="grid grid-cols-2 gap-space-xs pt-space-xs">
+<button class="h-12 min-h-[48px] rounded-xl bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-1 active:scale-[0.98] transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">shopping_cart_checkout</span>
+<span>Convertir en Vente</span>
+</button>
+<button class="h-12 min-h-[48px] rounded-xl bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-1 active:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_calendar</span>
+<span>Modifier / Prolonger</span>
+</button>
+</div>
+</div>
+</article>
+<!-- CARTE 3 : Réservation expirée automatiquement (Audit R12) -->
+<article class="flex flex-col rounded-xl bg-surface-container-lowest/80 shadow-sm overflow-hidden opacity-90" data-status="expired">
+<div class="flex items-center justify-between px-space-md py-space-sm bg-surface-dim text-on-surface-variant">
+<div class="flex items-center gap-space-xs font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">event_busy</span>
+<span>Expirée le 25/05/2026 à 23:59</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+          Stock libéré auto
+        </span>
+</div>
+<div class="flex flex-col p-space-md gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider">RÉF : RES-2026-0041</span>
+<h3 class="font-headline-md text-headline-md text-on-surface truncate">Particulier - Mme Tossou</h3>
+</div>
+<span class="px-2 py-1 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+            Clôturée
+          </span>
+</div>
+<div class="flex flex-col p-space-sm rounded-lg bg-surface-container-low gap-1">
+<div class="flex items-center justify-between text-on-surface">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-outline text-[20px] shrink-0">inventory_2</span>
+<span class="font-body-md text-body-md font-medium truncate text-on-surface-variant">5 seaux Peinture Pantex 800</span>
+</div>
+<span class="font-amount-card text-amount-card text-on-surface-variant shrink-0 line-through">42 500 FCFA</span>
+</div>
+<div class="flex items-center gap-1 text-secondary font-label-sm text-label-sm pt-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Articles réintégrés au stock disponible de l'agence Akpakpa</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Aucune pénalité client appliquée.</span>
+<button class="h-11 px-space-md rounded-lg bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-1 active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+<span>Créer nouveau devis</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Encadré d'information sur la Règle Métier R12 -->
+<aside class="flex items-start gap-space-sm p-space-md rounded-xl bg-surface-container text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[24px] shrink-0">gavel</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Règle de Gestion R12</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        Une réservation garantit le blocage d'un lot pendant <strong>7 jours calendaires</strong>. À expiration du délai, le système libère le stock automatiquement à minuit sans pénalité. La libération manuelle anticipée est réservée aux profils <strong>Responsable d'agence</strong> et <strong>Administrateur</strong>.
+      </p>
+</div>
+</aside>
+<!-- Modal / Confirmation de libération manuelle (Overlay discret interactif) -->
+<div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-margin-mobile" id="release-modal">
+<div class="flex flex-col w-full max-w-sm rounded-xl bg-surface p-space-lg gap-space-md shadow-2xl">
+<div class="flex items-center gap-space-sm text-error">
+<span class="material-symbols-outlined text-[28px]">warning</span>
+<h4 class="font-headline-md text-headline-md">Libérer le stock ?</h4>
+</div>
+<p class="font-body-md text-body-md text-on-surface" id="release-modal-text">
+        Vous vous apprêtez à annuler le blocage et réintégrer les articles au stock disponible.
+      </p>
+<div class="p-space-sm rounded bg-surface-container text-on-surface-variant font-body-sm text-body-sm">
+        Action tracée sous le profil : <strong>Responsable Akpakpa</strong>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="h-11 px-space-md rounded-lg bg-surface-container text-on-surface font-label-md text-label-md active:scale-95 transition-transform" onclick="closeModal()" type="button">
+          Annuler
+        </button>
+<button class="h-11 px-space-md rounded-lg bg-error text-on-error font-label-md text-label-md flex items-center gap-1 active:scale-95 transition-transform" onclick="executeRelease()" type="button">
+<span class="material-symbols-outlined text-[18px]">done</span>
+<span>Confirmer libération</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  let targetRef = '';
+
+  function confirmRelease(ref, articles) {
+    targetRef = ref;
+    const modal = document.getElementById('release-modal');
+    const modalText = document.getElementById('release-modal-text');
+    if (modal && modalText) {
+      modalText.innerHTML = `Êtes-vous sûr de libérer immédiatement <strong>${articles}</strong> (${ref}) ? Les articles seront remis en vente libre au comptoir d'Akpakpa.`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('release-modal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  function executeRelease() {
+    closeModal();
+    // Feedback toast visuel simplifié
+    const banner = document.createElement('div');
+    banner.className = 'fixed top-20 left-4 right-4 z-50 p-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-xl flex items-center justify-between transition-all';
+    banner.innerHTML = `
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-secondary">check_circle</span>
+        <span>Stock de la réservation ${targetRef} débloqué avec succès !</span>
+      </div>
+    `;
+    document.body.appendChild(banner);
+    setTimeout(() => {
+      banner.remove();
+    }, 3500);
+  }
+
+  // Filtrage d'affichage interactif sur les onglets
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+        b.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      this.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+      this.classList.remove('bg-surface-container', 'text-on-surface-variant');
+    });
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)]" data-active-classes="text-secondary bg-surface-container font-bold"><div class="h-16 px-space-xs flex items-center justify-around"><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="caisse" href="#"><span class="material-symbols-outlined text-[22px]">point_of_sale</span><span class="font-label-sm text-[10px] mt-0.5">Caisse</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="liste-des-devis" href="#"><span class="material-symbols-outlined text-[22px]">request_quote</span><span class="font-label-sm text-[10px] mt-0.5">Devis</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="gestion-des-reservations" href="#"><span class="material-symbols-outlined text-[22px]">event_available</span><span class="font-label-sm text-[10px] mt-0.5">Réserv.</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="bons-de-livraison-chantier" href="#"><span class="material-symbols-outlined text-[22px]">local_shipping</span><span class="font-label-sm text-[10px] mt-0.5">Livraisons</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="tableau-de-bord" href="#"><span class="material-symbols-outlined text-[22px]">insights</span><span class="font-label-sm text-[10px] mt-0.5">Bilan</span></a></div></nav></body></html>

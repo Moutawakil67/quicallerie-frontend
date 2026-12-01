@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f8f9ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface-variant": "#45464d", "surface": "#f8f9ff", "on-primary": "#ffffff", "on-primary-fixed-variant": "#3f465c", "primary": "#000000", "secondary-container": "#fd651e", "on-tertiary": "#ffffff", "inverse-primary": "#bec6e0", "surface-container-high": "#dce9ff", "on-secondary-fixed-variant": "#7f2b00", "tertiary-container": "#00174b", "secondary-fixed-dim": "#ffb599", "primary-container": "#131b2e", "on-error": "#ffffff", "on-secondary-container": "#571a00", "surface-bright": "#f8f9ff", "on-surface": "#0b1c30", "on-tertiary-container": "#497cff", "outline": "#76777d", "tertiary-fixed-dim": "#b4c5ff", "on-tertiary-fixed": "#00174b", "tertiary-fixed": "#dbe1ff", "on-error-container": "#93000a", "inverse-surface": "#213145", "on-secondary": "#ffffff", "secondary-fixed": "#ffdbce", "on-primary-fixed": "#131b2e", "surface-container-lowest": "#ffffff", "surface-container": "#e5eeff", "inverse-on-surface": "#eaf1ff", "error": "#ba1a1a", "surface-container-low": "#eff4ff", "on-tertiary-fixed-variant": "#003ea8", "surface-tint": "#565e74", "surface-variant": "#d3e4fe", "background": "#f8f9ff", "primary-fixed": "#dae2fd", "surface-dim": "#cbdbf5", "on-primary-container": "#7c839b", "on-secondary-fixed": "#370e00", "error-container": "#ffdad6", "tertiary": "#000000", "outline-variant": "#c6c6cd", "on-background": "#0b1c30", "primary-fixed-dim": "#bec6e0", "secondary": "#a73a00", "surface-container-highest": "#d3e4fe" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter-mobile": "0.75rem", "space-sm": "0.5rem", "gutter": "1rem", "margin-mobile": "1rem", "space-xl": "1.5rem", "space-md": "0.75rem", "space-xs": "0.25rem", "margin": "1.5rem", "space-lg": "1rem" }, "fontFamily": { "headline-xl-mobile": ["Inter"], "headline-md": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "label-md": ["Inter"], "headline-xl": ["Inter"], "amount-card": ["Inter"], "body-lg": ["Inter"], "amount-display": ["Inter"] }, "fontSize": { "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "700" }], "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "700" }], "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "800" }], "amount-card": ["20px", { "lineHeight": "24px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "amount-display": ["32px", { "lineHeight": "38px", "fontWeight": "800" }] } } } }</script><style>body { min-height: max(884px, 100dvh); }</style></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex flex-col min-w-0 flex-1"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] animate-pulse shrink-0"></span><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-bold">En ligne</span><span class="text-outline-variant font-label-sm text-label-sm">•</span><span class="font-label-sm text-label-sm text-secondary truncate font-bold">Akpakpa</span></div><div class="flex items-center gap-space-xs"><h1 class="font-headline-md text-headline-md text-on-surface truncate">Pertes &amp; Retours</h1></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center relative rounded-lg text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 bg-error rounded-full ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full bg-surface pt-16 pb-24"><div class="flex flex-col w-full pb-6">
+<!-- Synthèse du Mois & Hero Dashboard -->
+<section class="px-margin-mobile pt-space-md">
+<div class="flex items-center justify-between gap-space-sm mb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Gestion des Flux Inverses</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Pertes &amp; Retours Matériaux</h2>
+</div>
+<div class="h-10 px-space-sm bg-surface-container-high rounded-full flex items-center gap-1.5 shrink-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">calendar_today</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Avril 2026</span>
+</div>
+</div>
+<!-- Bilan chiffré Bento -->
+<div class="grid grid-cols-2 gap-space-sm mb-space-md">
+<!-- Pertes -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="w-8 h-8 rounded-lg bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-[18px]">trending_down</span>
+</div>
+<span class="font-label-sm text-label-sm text-error bg-error-container/60 px-2 py-0.5 rounded-full font-bold">-6 incidents</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pertes déclarées</p>
+<p class="font-amount-card text-amount-card text-error tracking-tight">185 000 <span class="font-label-sm text-label-sm">FCFA</span></p>
+</div>
+</div>
+<!-- Retours -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[18px]">cached</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed/50 px-2 py-0.5 rounded-full font-bold">14 dossiers</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Retours traités</p>
+<p class="font-amount-card text-amount-card text-on-surface tracking-tight">340 000 <span class="font-label-sm text-label-sm">FCFA</span></p>
+</div>
+</div>
+</div>
+<!-- CTA Enregistrement Rapide -->
+<button class="w-full h-[52px] bg-secondary text-on-secondary rounded-xl font-headline-md text-body-lg flex items-center justify-center gap-space-sm shadow-md active:scale-[0.99] transition-transform" id="open-declaration-btn">
+<span class="material-symbols-outlined text-[24px]">add_circle</span>
+<span>+ Déclarer une perte ou un retour</span>
+</button>
+</section>
+<!-- Sélecteur de type d'opération (Filtres défilables) -->
+<section class="mt-space-md">
+<div class="px-margin-mobile mb-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Filtrer par registre</span>
+<span class="font-label-sm text-label-sm text-secondary">3 récents</span>
+</div>
+<div class="flex items-center gap-space-xs overflow-x-auto px-margin-mobile pb-space-xs scrollbar-none" id="filter-bar">
+<button class="filter-chip whitespace-nowrap h-9 px-4 rounded-full font-label-md text-label-md bg-inverse-surface text-inverse-on-surface shadow-sm shrink-0 flex items-center gap-1.5" data-filter="all">
+<span class="material-symbols-outlined text-[16px]">list_alt</span>
+        Tous
+      </button>
+<button class="filter-chip whitespace-nowrap h-9 px-4 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant shrink-0 flex items-center gap-1.5" data-filter="client">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+        Retours Clients
+      </button>
+<button class="filter-chip whitespace-nowrap h-9 px-4 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant shrink-0 flex items-center gap-1.5" data-filter="fournisseur">
+<span class="material-symbols-outlined text-[16px]">assignment_return</span>
+        Retours Fournisseurs
+      </button>
+<button class="filter-chip whitespace-nowrap h-9 px-4 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant shrink-0 flex items-center gap-1.5" data-filter="hangar">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+        Pertes &amp; Dégradations
+      </button>
+</div>
+</section>
+<!-- Liste des flux d'opérations récentes -->
+<section class="px-margin-mobile flex flex-col gap-space-md mt-space-sm" id="operations-list">
+<!-- CAS 1: RETOUR CLIENT (ÉCHANGE DIRECT) -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm" data-category="client">
+<!-- Badge Entête & Date -->
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-1.5 bg-surface-container px-2.5 py-1 rounded-full text-on-surface">
+<span class="w-2 h-2 rounded-full bg-[#16a34a]"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider">Retour Client (Échange Direct)</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Aujourd'hui, 11:20</span>
+</div>
+<!-- Informations Tiers & Vente -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Client bénéficiaire</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Réf V-2026-000495</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-bold">Entreprise BTP Soglo &amp; Fils</p>
+</div>
+<!-- Détail Article & Motif -->
+<div class="flex flex-col gap-1">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-on-surface-variant">format_paint</span>
+</div>
+<div class="min-w-0 flex-1">
+<h3 class="font-body-md text-body-md text-on-surface font-bold truncate">Peinture Pantex 800 Blanche 20L</h3>
+<p class="font-body-sm text-body-sm text-secondary font-bold">Quantité : 4 pots</p>
+</div>
+</div>
+<div class="mt-1 bg-surface-container-low/70 p-space-xs rounded-lg flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface">Motif :</strong> Erreur de teinte livrée sur chantier Fidjrossè
+          </p>
+</div>
+</div>
+<!-- Décision MCD & Impact Stock -->
+<div class="bg-surface-container p-space-sm rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface uppercase font-bold">Décision MCD</span>
+<span class="font-label-sm text-label-sm bg-[#16a34a] text-on-primary px-2 py-0.5 rounded-full font-bold">Stock : +4 pots réintégrés</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+          Échange standard immédiat contre Peinture Satinée Ivoire (4 pots délivrés). Solde financier à 0 FCFA.
+        </p>
+</div>
+<!-- Visas & Acteurs -->
+<div class="flex items-center justify-between pt-1 text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Bio Sabi <strong class="text-on-surface">(Caisse)</strong></span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">forklift</span>
+<span>Issa Touré <strong class="text-on-surface">(Magasinier)</strong></span>
+</div>
+</div>
+</article>
+<!-- CAS 2: PERTE MATÉRIEL (CASSE QUAI) -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm" data-category="hangar">
+<!-- Badge Entête & Date -->
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-1.5 bg-error-container px-2.5 py-1 rounded-full text-on-error-container">
+<span class="material-symbols-outlined text-[14px] text-error">dangerous</span>
+<span class="font-label-sm text-label-sm text-error font-bold uppercase tracking-wider">Perte Matériel (Casse Quai)</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Hier, 16:45</span>
+</div>
+<!-- Détail Article & Motif -->
+<div class="flex flex-col gap-1">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-error">hardware</span>
+</div>
+<div class="min-w-0 flex-1">
+<h3 class="font-body-md text-body-md text-on-surface font-bold truncate">Fer à béton HA Ø10mm FeE500</h3>
+<p class="font-body-sm text-body-sm text-error font-bold">12 barres endommagées</p>
+</div>
+</div>
+<div class="mt-1 bg-surface-container-low/70 p-space-xs rounded-lg flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0 mt-0.5">report_problem</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface">Motif :</strong> Torsion irréversible lors du déchargement grue quai Akpakpa
+          </p>
+</div>
+</div>
+<!-- Décision & Perte Comptable -->
+<div class="bg-surface-container-high p-space-sm rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface uppercase font-bold">Décision &amp; Conséquence</span>
+<span class="font-amount-card text-amount-card text-error">-62 400 FCFA</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+          Mise au rebut ferraille immédiate sous hangar C. Déstockage physique validé sous visa chef magasinier.
+        </p>
+</div>
+<!-- Acteur / Validation -->
+<div class="flex items-center justify-between pt-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+          Dépôt Principal Akpakpa (Quai B)
+        </span>
+<span class="bg-surface-container px-2 py-0.5 rounded text-on-surface font-bold">Réf DÉPR-2026-089</span>
+</div>
+</article>
+<!-- CAS 3: RETOUR FOURNISSEUR (NON-CONFORMITÉ) -->
+<article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm" data-category="fournisseur">
+<!-- Badge Entête & Date -->
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex items-center gap-1.5 bg-secondary-fixed px-2.5 py-1 rounded-full text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider">Retour Fournisseur (Non-Conformité)</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">20 Avr 2026</span>
+</div>
+<!-- Fournisseur & Bon de commande -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Fournisseur d'origine</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">BC-2026-0082</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-bold">Fabrique Béninoise de Ciment (CIMBENIN)</p>
+</div>
+<!-- Détail Article & Défaut constaté -->
+<div class="flex flex-col gap-1">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-secondary">inventory</span>
+</div>
+<div class="min-w-0 flex-1">
+<h3 class="font-body-md text-body-md text-on-surface font-bold truncate">Ciment CPJ 35 en sacs de 50kg</h3>
+<p class="font-body-sm text-body-sm text-on-surface font-bold">Lot de 40 sacs isolés</p>
+</div>
+</div>
+<div class="mt-1 bg-surface-container-low/70 p-space-xs rounded-lg flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary shrink-0 mt-0.5">warning_amber</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface">Motif :</strong> Sacs mal scellés / perte pondérale constatée à la pesée quai
+          </p>
+</div>
+</div>
+<!-- Décision & Statut logistique -->
+<div class="bg-surface-container p-space-sm rounded-lg flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface uppercase font-bold">Décision &amp; Documents</span>
+<span class="font-label-sm text-label-sm bg-secondary text-on-secondary px-2 py-0.5 rounded-full font-bold">Avoir Sollicité</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+          Bon d'enlèvement n°RF-2026-014 émis. Réserve enregistrée sur le récépissé transporteur.
+        </p>
+<div class="flex items-center gap-1.5 mt-0.5 text-secondary font-bold font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span>Statut : En attente enlèvement transporteur</span>
+</div>
+</div>
+<!-- Action de suivi -->
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Visa : Issa Touré</span>
+<button class="h-8 px-3 rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+          Voir Bon RF-014
+        </button>
+</div>
+</article>
+</section>
+<!-- Traçabilité & Règles de gestion (Cahier des charges Sect. 10 & MCD B.1) -->
+<section class="px-margin-mobile mt-space-lg">
+<div class="bg-surface-container-high/60 rounded-xl p-space-md flex flex-col gap-space-xs shadow-sm">
+<div class="flex items-center gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[20px] text-secondary">rule</span>
+<h4 class="font-body-md text-body-md font-bold">Règles de gestion &amp; Cycle de stock</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        Tout retour client accepté <strong class="text-on-surface">réincrémente le stock disponible</strong>. Les pertes et retours fournisseurs <strong class="text-on-surface">décrémentent le stock physique</strong> sous visa obligatoire du responsable de magasin.
+      </p>
+<div class="mt-space-xs pt-space-xs flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+          Conforme MCD B.1 &amp; Caisse
+        </span>
+<span class="text-secondary font-bold">Zone Cotonou / Akpakpa</span>
+</div>
+</div>
+</section>
+<!-- Modal Déclaration Rapide (Interactivité Vanilla JS) -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-sm hidden flex-col justify-end" id="declaration-modal">
+<div class="w-full bg-surface-container-lowest rounded-t-xl p-space-md shadow-xl max-h-[85vh] overflow-y-auto">
+<div class="flex items-center justify-between mb-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold">Nouvelle Opération</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Déclaration Immédiate</h3>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface" id="close-modal-btn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-space-sm" id="operation-form" onsubmit="event.preventDefault();">
+<!-- Type d'opération -->
+<div>
+<label class="font-label-md text-label-md text-on-surface block mb-1">Type de flux</label>
+<div class="grid grid-cols-3 gap-space-xs">
+<label class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-center cursor-pointer has-[:checked]:bg-inverse-surface has-[:checked]:text-inverse-on-surface">
+<input checked="" class="hidden" name="op-type" type="radio" value="client"/>
+<span class="material-symbols-outlined text-[20px] mb-0.5">swap_horiz</span>
+<span class="font-label-sm text-[11px] leading-tight">Retour Client</span>
+</label>
+<label class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-center cursor-pointer has-[:checked]:bg-inverse-surface has-[:checked]:text-inverse-on-surface">
+<input class="hidden" name="op-type" type="radio" value="hangar"/>
+<span class="material-symbols-outlined text-[20px] mb-0.5">broken_image</span>
+<span class="font-label-sm text-[11px] leading-tight">Perte / Casse</span>
+</label>
+<label class="flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-center cursor-pointer has-[:checked]:bg-inverse-surface has-[:checked]:text-inverse-on-surface">
+<input class="hidden" name="op-type" type="radio" value="fournisseur"/>
+<span class="material-symbols-outlined text-[20px] mb-0.5">assignment_return</span>
+<span class="font-label-sm text-[11px] leading-tight">Retour Frn.</span>
+</label>
+</div>
+</div>
+<!-- Référence Article / Produit -->
+<div>
+<label class="font-label-md text-label-md text-on-surface block mb-1">Article concerné</label>
+<div class="h-12 bg-surface-container px-space-sm rounded-lg flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none" placeholder="Ex: Ciment CPJ 35, Fer 10..." type="text"/>
+</div>
+</div>
+<!-- Quantité & Unité -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div>
+<label class="font-label-md text-label-md text-on-surface block mb-1">Quantité impactée</label>
+<div class="h-12 bg-surface-container px-space-sm rounded-lg flex items-center justify-between">
+<input class="w-20 bg-transparent font-body-md text-body-md text-on-surface focus:outline-none font-bold" placeholder="0" type="number"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Unités/Sacs</span>
+</div>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface block mb-1">Valeur estimée</label>
+<div class="h-12 bg-surface-container px-space-sm rounded-lg flex items-center justify-between">
+<input class="w-24 bg-transparent font-body-md text-body-md text-on-surface focus:outline-none font-bold" placeholder="0" type="number"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant">FCFA</span>
+</div>
+</div>
+</div>
+<!-- Motif / Constat -->
+<div>
+<label class="font-label-md text-label-md text-on-surface block mb-1">Motif ou constat technique</label>
+<textarea class="w-full bg-surface-container p-space-sm rounded-lg font-body-md text-body-md text-on-surface focus:outline-none resize-none" placeholder="Précisez la cause (avarie transport, erreur référence...)" rows="2"></textarea>
+</div>
+<!-- Validation CTA -->
+<div class="pt-space-xs flex gap-space-xs">
+<button class="flex-1 h-12 rounded-xl bg-surface-container text-on-surface font-body-md text-body-md font-bold" id="cancel-modal-btn" type="button">
+            Annuler
+          </button>
+<button class="flex-[2] h-12 rounded-xl bg-secondary text-on-secondary font-body-md text-body-md font-bold flex items-center justify-center gap-1.5 shadow-md" id="save-operation-btn" type="submit">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+            Enregistrer &amp; Signer
+          </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<script>
+  (function initPerteRetourModule() {
+    const filterButtons = document.querySelectorAll('.filter-chip');
+    const articles = document.querySelectorAll('#operations-list > article');
+    const modal = document.getElementById('declaration-modal');
+    const openBtn = document.getElementById('open-declaration-btn');
+    const closeBtn = document.getElementById('close-modal-btn');
+    const cancelBtn = document.getElementById('cancel-modal-btn');
+    const saveBtn = document.getElementById('save-operation-btn');
+
+    // Filtrage réactif par onglet/catégorie
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.getAttribute('data-filter');
+
+        // Styles des pastilles de filtre
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-inverse-surface', 'text-inverse-on-surface', 'shadow-sm');
+          b.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        button.classList.add('bg-inverse-surface', 'text-inverse-on-surface', 'shadow-sm');
+        button.classList.remove('bg-surface-container', 'text-on-surface-variant');
+
+        // Filtrer les cartes
+        articles.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Gestion de la modale de déclaration rapide
+    function showModal() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function hideModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    if (openBtn) openBtn.addEventListener('click', showModal);
+    if (closeBtn) closeBtn.addEventListener('click', hideModal);
+    if (cancelBtn) cancelBtn.addEventListener('click', hideModal);
+
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        hideModal();
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)]" data-active-classes="text-secondary bg-surface-container font-bold"><div class="h-16 px-space-xs flex items-center justify-around"><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="caisse" href="#"><span class="material-symbols-outlined text-[22px]">point_of_sale</span><span class="font-label-sm text-[11px] mt-0.5">Caisse</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-secondary bg-surface-container font-bold transition-all" data-path="stock" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-sm text-[11px] mt-0.5">Stock</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="appro" href="#"><span class="material-symbols-outlined text-[22px]">local_shipping</span><span class="font-label-sm text-[11px] mt-0.5">Appro</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="admin" href="#"><span class="material-symbols-outlined text-[22px]">manage_accounts</span><span class="font-label-sm text-[11px] mt-0.5">Admin</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 px-space-xs rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="bilan" href="#"><span class="material-symbols-outlined text-[22px]">insights</span><span class="font-label-sm text-[11px] mt-0.5">Bilan</span></a></div></nav></body></html>

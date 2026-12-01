@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f8f9ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface-variant": "#45464d", "surface": "#f8f9ff", "on-primary": "#ffffff", "on-primary-fixed-variant": "#3f465c", "primary": "#000000", "secondary-container": "#fd651e", "on-tertiary": "#ffffff", "inverse-primary": "#bec6e0", "surface-container-high": "#dce9ff", "on-secondary-fixed-variant": "#7f2b00", "tertiary-container": "#00174b", "secondary-fixed-dim": "#ffb599", "primary-container": "#131b2e", "on-error": "#ffffff", "on-secondary-container": "#571a00", "surface-bright": "#f8f9ff", "on-surface": "#0b1c30", "on-tertiary-container": "#497cff", "outline": "#76777d", "tertiary-fixed-dim": "#b4c5ff", "on-tertiary-fixed": "#00174b", "tertiary-fixed": "#dbe1ff", "on-error-container": "#93000a", "inverse-surface": "#213145", "on-secondary": "#ffffff", "secondary-fixed": "#ffdbce", "on-primary-fixed": "#131b2e", "surface-container-lowest": "#ffffff", "surface-container": "#e5eeff", "inverse-on-surface": "#eaf1ff", "error": "#ba1a1a", "surface-container-low": "#eff4ff", "on-tertiary-fixed-variant": "#003ea8", "surface-tint": "#565e74", "surface-variant": "#d3e4fe", "background": "#f8f9ff", "primary-fixed": "#dae2fd", "surface-dim": "#cbdbf5", "on-primary-container": "#7c839b", "on-secondary-fixed": "#370e00", "error-container": "#ffdad6", "tertiary": "#000000", "outline-variant": "#c6c6cd", "on-background": "#0b1c30", "primary-fixed-dim": "#bec6e0", "secondary": "#a73a00", "surface-container-highest": "#d3e4fe" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter-mobile": "0.75rem", "space-xs": "0.25rem", "space-lg": "1rem", "space-sm": "0.5rem", "space-xl": "1.5rem", "gutter": "1rem", "margin": "1.5rem", "margin-mobile": "1rem", "space-md": "0.75rem" }, "fontFamily": { "headline-xl-mobile": ["Inter"], "headline-md": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "label-md": ["Inter"], "headline-xl": ["Inter"], "amount-card": ["Inter"], "body-lg": ["Inter"], "amount-display": ["Inter"] }, "fontSize": { "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "700" }], "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "700" }], "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "800" }], "amount-card": ["20px", { "lineHeight": "24px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "amount-display": ["32px", { "lineHeight": "38px", "fontWeight": "800" }] } } } }</script><style>body { min-height: max(884px, 100dvh); }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0 flex-1"><button aria-label="Retour" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container transition-colors shrink-0" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-[#16a34a] animate-pulse shrink-0"></span><span class="font-label-sm text-[10px] uppercase tracking-wider text-secondary font-bold truncate">Akpakpa • Logistique</span></div><h1 class="font-headline-md text-headline-md text-on-surface truncate">Réception De Commande</h1></div></div><div class="flex items-center gap-space-xs shrink-0"><div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">warehouse</span></div></div></div></header><main class="flex flex-col relative w-full bg-surface pt-16 pb-8"><div class="flex flex-col w-full pb-32">
+<!-- Network / Sync Realtime Status Banner -->
+<div class="px-margin-mobile pt-space-xs pb-space-sm">
+<div class="bg-surface-container-low p-space-sm rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface">Terminal Magasinier En Ligne</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-xs py-0.5 rounded-lg">Sync Auto Active</span>
+</div>
+</div>
+<!-- Delivery Context Banner -->
+<section class="px-margin-mobile mb-space-sm">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-space-xs mb-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider bg-secondary-fixed px-space-xs py-0.5 rounded">CMD-2026-089</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">28 Mai 2026</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">CIMBENIN S.A.</h2>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[24px]">local_shipping</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-xs pt-space-xs bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Camion &amp; Chauffeur</span>
+<span class="font-body-md text-body-md font-bold text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">badge</span>
+            #AB-492-RB
+          </span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Statut Quai Akpakpa</span>
+<span class="font-body-md text-body-md font-bold text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">forklift</span>
+            En déchargement
+          </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Rule R13 Regulatory Warning Box -->
+<section class="px-margin-mobile mb-space-md">
+<div class="bg-primary-container text-on-primary-container p-space-md rounded-xl shadow-md flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-on-primary-container/20 flex items-center justify-center shrink-0 text-white mt-0.5">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md uppercase tracking-wider text-white">Règle d'Intégrité R13</span>
+<p class="font-body-sm text-body-sm text-surface-container-high leading-relaxed">
+          Vérification physique obligatoire. La confirmation validera instantanément l'entrée physique des stocks réels au <span class="font-bold text-white">Dépôt Akpakpa</span> et générera le mouvement comptable sans délai.
+        </p>
+</div>
+</div>
+</section>
+<!-- Product Verification Cards -->
+<section class="px-margin-mobile flex flex-col gap-space-md mb-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span>Articles à pointer</span>
+<span class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md flex items-center justify-center">2</span>
+</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pointage direct au sac</span>
+</div>
+<!-- Product Line 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm relative overflow-hidden">
+<div class="flex gap-space-sm items-start">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high shrink-0 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Neat stacked pallet of Portland cement bags inside a bright African warehouse depot with industrial lighting and yellow security forklift markings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxzHJmV63X9LQ0F1eMe7W4NrH7iqtlhOJ0LdayJFFrPXzNabcRaK5WQ3srUFjbrwBzu-FYDUSpd0HpzJVLBHH8ZniefaKMsFNBU7ZdeRncePXMF3wgqpNaVFJG2wTZRtQKRcXZqMTM0KWWu-1SAE3_VHqiBdxYRZ_FryhQdGEyxOaOyTTPm_Heaglwwn6Ye_WGNji4spawEr5n2dHxy1BsxNoj1hIfEhP68bfl9mwh"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed px-1.5 py-0.5 rounded">CIMENTERIE</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-bold">4 000 FCFA/sac</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface truncate mt-1">Ciment CPJ 42.5</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sac standard 50kg • CIMBENIN</span>
+</div>
+</div>
+<!-- Quantity Metrics Grid -->
+<div class="grid grid-cols-2 gap-space-xs bg-surface-container-low p-space-sm rounded-lg text-center">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Commandé</span>
+<span class="font-amount-card text-amount-card text-on-surface">600 sacs</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Déjà Reçu</span>
+<span class="font-amount-card text-amount-card text-on-surface-variant">0 sac</span>
+</div>
+</div>
+<!-- Quick Tally & Input -->
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="qte-line-1">
+<span>Quantité Réellement Déchargée</span>
+<span class="text-[#16a34a] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Solde complet
+          </span>
+</label>
+<div class="flex items-center gap-space-xs">
+<button class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface font-headline-lg flex items-center justify-center active:scale-95 shadow-sm" onclick="adjustCount('qte-line-1', -10)" type="button">
+            -10
+          </button>
+<div class="relative flex-1">
+<input class="w-full h-12 bg-surface-container-lowest text-center font-amount-display text-amount-display text-on-surface rounded-xl shadow-inner focus:outline-none focus:bg-surface-container-low" id="qte-line-1" type="number" value="600"/>
+<span class="absolute right-3 top-3.5 font-label-md text-label-md text-on-surface-variant">sacs</span>
+</div>
+<button class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface font-headline-lg flex items-center justify-center active:scale-95 shadow-sm" onclick="adjustCount('qte-line-1', 10)" type="button">
+            +10
+          </button>
+</div>
+</div>
+<!-- Compliance Toggle -->
+<div class="pt-space-xs">
+<label class="flex items-center gap-space-sm p-space-sm bg-surface-container-low rounded-lg cursor-pointer">
+<input checked="" class="w-5 h-5 rounded accent-secondary cursor-pointer" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface select-none">
+            Conforme (aucun sac mouillé, déchiré ou percé)
+          </span>
+</label>
+</div>
+</div>
+<!-- Product Line 2: Discrepancy Case -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm relative overflow-hidden">
+<div class="flex gap-space-sm items-start">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high shrink-0 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="White finishing cement sacks neatly packaged in heavy protective craft paper inside warehouse storage bay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbGp6LDI-CJGlMdSKEcpanTMEGSNBQX5-ZLmsaA6p_LOMvR-NHzSMJYD1hyJjE3cDhJsUxfQ2m5tJeOVfR5O2sOM-Qs6_ESsTR6UOTd7m49x_u4g1HjMcL-YuLH_XpcmUP5MD-iv09y3MDb7Pkkt6a0rdIvUBdq1h6VR-VhLL6W-3CZ5MDp3vvRAuNjweNEKtNkTij2sgXEf_eHrflgg6lHFQORdubTtESMZMWzANG"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed px-1.5 py-0.5 rounded">FINITION SPÉCIALE</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-bold">7 500 FCFA/sac</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface truncate mt-1">Ciment Blanc Finition</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sac étanche 25kg • CIMBENIN</span>
+</div>
+</div>
+<!-- Quantity Metrics Grid -->
+<div class="grid grid-cols-2 gap-space-xs bg-surface-container-low p-space-sm rounded-lg text-center">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Commandé</span>
+<span class="font-amount-card text-amount-card text-on-surface">50 sacs</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Déjà Reçu</span>
+<span class="font-amount-card text-amount-card text-on-surface-variant">0 sac</span>
+</div>
+</div>
+<!-- Quick Tally & Input with discrepancy -->
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="qte-line-2">
+<span>Quantité Réellement Déchargée</span>
+<span class="text-secondary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">warning</span> Écart détecté (-2)
+          </span>
+</label>
+<div class="flex items-center gap-space-xs">
+<button class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface font-headline-lg flex items-center justify-center active:scale-95 shadow-sm" onclick="adjustCount('qte-line-2', -1)" type="button">
+            -1
+          </button>
+<div class="relative flex-1">
+<input class="w-full h-12 bg-surface-container-lowest text-center font-amount-display text-amount-display text-on-surface rounded-xl shadow-inner focus:outline-none focus:bg-surface-container-low" id="qte-line-2" type="number" value="48"/>
+<span class="absolute right-3 top-3.5 font-label-md text-label-md text-on-surface-variant">sacs</span>
+</div>
+<button class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface font-headline-lg flex items-center justify-center active:scale-95 shadow-sm" onclick="adjustCount('qte-line-2', 1)" type="button">
+            +1
+          </button>
+</div>
+</div>
+<!-- Discrepancy Reason Field -->
+<div class="bg-secondary-fixed/30 p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">report_problem</span>
+            Motif de non-conformité
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Signalé au chauffeur</span>
+</div>
+<select class="w-full h-11 bg-surface-container-lowest text-on-surface rounded-lg px-space-sm font-body-md text-body-md shadow-sm focus:outline-none">
+<option selected="">Sacs mouillés/avariés lors du transport (rejetés)</option>
+<option>Manquant au déchargement camion</option>
+<option>Emballage déchiré / fuite de poudre</option>
+<option>Erreur de référence livrée</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Waybill & Proof of Delivery Attachment -->
+<section class="px-margin-mobile mb-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Pièce Justificative Fournisseur</h3>
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase">Requis</span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface" for="bl-number">
+          N° Bordereau de Livraison (BL)
+        </label>
+<div class="relative">
+<input class="w-full h-12 bg-surface-container-low px-space-md rounded-xl font-body-lg text-body-lg text-on-surface shadow-inner focus:outline-none focus:bg-surface-container" id="bl-number" placeholder="ex. BL-CIM-2026-XXXX" type="text" value="BL-CIM-2026-9912"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant">tag</span>
+</div>
+</div>
+<!-- Photo Capture Zone -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface">Photo du bordereau signé et visé</span>
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="h-28 rounded-xl bg-surface-container-low flex flex-col items-center justify-center gap-1 active:scale-95 shadow-sm text-secondary" type="button">
+<span class="material-symbols-outlined text-[32px]">photo_camera</span>
+<span class="font-label-md text-label-md text-on-surface">Prendre photo</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Signature lisible</span>
+</button>
+<div class="h-28 rounded-xl bg-surface-container-high overflow-hidden relative shadow-sm flex flex-col items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Close up photograph of a carbon copy delivery slip with handwritten stamp and driver signature held on a wooden clipboard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPZnrbNIuOP5tGAYq8i93YRN3RxeCTx5cbqHi5Jgj-NeWJQ_HuwlHcnG8FDZ5buHydl2qUlXONSrn8msdOh4hO6U9wKf4F2XPc59xAyZ1wNncC8Rm5GoqYvnJlMWNl2y2vxSQ522ol4SxuoEZc2eEsFQ5gVfxEG-Q1TKKIHD6fOyW75KxmUS5sOaZelSymejpWm_TMfhRH8y1C1YPuIGX64lt20lkCMEE3EN_sj7Hs"/>
+<div class="absolute bottom-1 right-1 bg-surface-container-lowest/90 px-1.5 py-0.5 rounded text-[10px] font-bold text-on-surface flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px] text-[#16a34a]">check</span> Reçu
+            </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticky Confirmation Action Bar -->
+<aside class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md p-margin-mobile shadow-[0_-4px_16px_rgba(0,0,0,0.08)] flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Physiquement Réceptionné</span>
+<span class="font-amount-card text-amount-card text-on-surface">648 sacs de ciment</span>
+</div>
+<div class="text-right flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase">Destination</span>
+<span class="font-body-md text-body-md text-on-surface font-bold">Dépôt Akpakpa</span>
+</div>
+</div>
+<button class="w-full h-14 bg-secondary-container text-white font-headline-md text-headline-md rounded-xl shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-space-xs" onclick="confirmReception()" type="button">
+<span class="material-symbols-outlined text-[24px]">inventory</span>
+<span>CONFIRMER &amp; ENTRER EN STOCK</span>
+</button>
+</aside>
+<!-- Modal Feedback Confirmation (Interactive State) -->
+<div class="fixed inset-0 z-50 bg-primary-container/80 backdrop-blur-sm hidden items-center justify-center p-margin-mobile" id="success-modal">
+<div class="bg-surface-container-lowest w-full max-w-sm rounded-xl p-space-lg shadow-2xl flex flex-col items-center text-center gap-space-md">
+<div class="w-16 h-16 rounded-full bg-[#16a34a]/10 text-[#16a34a] flex items-center justify-center">
+<span class="material-symbols-outlined text-[40px]">task_alt</span>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="font-headline-lg text-headline-lg text-on-surface">Réception Validée !</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Transaction R13 exécutée. 648 sacs ajoutés au stock temps réel d'Akpakpa. Le bon d'entrée a été généré.
+        </p>
+</div>
+<div class="w-full bg-surface-container-low p-space-sm rounded-lg text-left text-on-surface font-body-sm text-body-sm flex flex-col gap-1">
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Bordereau :</span>
+<span class="font-bold">BL-CIM-2026-9912</span>
+</div>
+<div class="flex justify-between">
+<span class="text-on-surface-variant">Mouvement :</span>
+<span class="font-bold text-secondary">ENTRÉE-STOCK-8841</span>
+</div>
+</div>
+<button class="w-full h-12 bg-primary text-on-primary rounded-xl font-label-md text-label-md uppercase tracking-wider active:scale-95 shadow-md" onclick="closeModal()" type="button">
+        Retour au Tableau de Bord
+      </button>
+</div>
+</div>
+</div>
+<script>
+  function adjustCount(inputId, delta) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    let current = parseInt(input.value, 10) || 0;
+    let updated = current + delta;
+    if (updated < 0) updated = 0;
+    input.value = updated;
+  }
+
+  function confirmReception() {
+    const modal = document.getElementById('success-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('success-modal');
+    if (modal) {
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+    }
+  }
+</script></main></body></html>

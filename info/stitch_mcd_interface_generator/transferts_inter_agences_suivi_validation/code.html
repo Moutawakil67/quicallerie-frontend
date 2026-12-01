@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f8f9ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface-variant": "#45464d", "surface": "#f8f9ff", "on-primary": "#ffffff", "on-primary-fixed-variant": "#3f465c", "primary": "#000000", "secondary-container": "#fd651e", "on-tertiary": "#ffffff", "inverse-primary": "#bec6e0", "surface-container-high": "#dce9ff", "on-secondary-fixed-variant": "#7f2b00", "tertiary-container": "#00174b", "secondary-fixed-dim": "#ffb599", "primary-container": "#131b2e", "on-error": "#ffffff", "on-secondary-container": "#571a00", "surface-bright": "#f8f9ff", "on-surface": "#0b1c30", "on-tertiary-container": "#497cff", "outline": "#76777d", "tertiary-fixed-dim": "#b4c5ff", "on-tertiary-fixed": "#00174b", "tertiary-fixed": "#dbe1ff", "on-error-container": "#93000a", "inverse-surface": "#213145", "on-secondary": "#ffffff", "secondary-fixed": "#ffdbce", "on-primary-fixed": "#131b2e", "surface-container-lowest": "#ffffff", "surface-container": "#e5eeff", "inverse-on-surface": "#eaf1ff", "error": "#ba1a1a", "surface-container-low": "#eff4ff", "on-tertiary-fixed-variant": "#003ea8", "surface-tint": "#565e74", "surface-variant": "#d3e4fe", "background": "#f8f9ff", "primary-fixed": "#dae2fd", "surface-dim": "#cbdbf5", "on-primary-container": "#7c839b", "on-secondary-fixed": "#370e00", "error-container": "#ffdad6", "tertiary": "#000000", "outline-variant": "#c6c6cd", "on-background": "#0b1c30", "primary-fixed-dim": "#bec6e0", "secondary": "#a73a00", "surface-container-highest": "#d3e4fe" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter-mobile": "0.75rem", "space-sm": "0.5rem", "gutter": "1rem", "margin-mobile": "1rem", "space-xl": "1.5rem", "space-md": "0.75rem", "space-xs": "0.25rem", "margin": "1.5rem", "space-lg": "1rem" }, "fontFamily": { "headline-xl-mobile": ["Inter"], "headline-md": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "label-md": ["Inter"], "headline-xl": ["Inter"], "amount-card": ["Inter"], "body-lg": ["Inter"], "amount-display": ["Inter"] }, "fontSize": { "headline-xl-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "800" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "700" }], "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "700" }], "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "800" }], "amount-card": ["20px", { "lineHeight": "24px", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "amount-display": ["32px", { "lineHeight": "38px", "fontWeight": "800" }] } } } }</script><style>body { min-height: max(884px, 100dvh); }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex flex-col min-w-0 flex-1"><div class="flex items-center gap-space-xs"><span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] animate-pulse shrink-0"></span><span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-bold">En ligne</span><span class="text-outline-variant font-label-sm text-label-sm">•</span><span class="font-label-sm text-label-sm text-secondary truncate font-bold">Akpakpa</span></div><div class="flex items-center gap-space-xs"><h1 class="font-headline-md text-headline-md text-on-surface truncate">Transferts Inter Agences</h1></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center relative rounded-lg text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2 right-2 w-2.5 h-2.5 bg-error rounded-full ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full bg-surface pt-16 pb-24"><div class="flex flex-col w-full">
+<div class="px-margin-mobile pt-space-md pb-space-lg flex flex-col gap-space-md">
+<!-- Bouton Création & Titre Contexte -->
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold">Mouvements Multi-Sites</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Régulation des stocks réseau Bénin</span>
+</div>
+<button class="h-12 px-space-md bg-secondary text-on-secondary rounded-xl font-label-md text-label-md flex items-center gap-space-xs shadow-md active:scale-95 transition-all shrink-0" onclick="triggerToast('Création d\'un nouveau bon de transfert')">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>+ Nouveau BT</span>
+</button>
+</div>
+<!-- Encart Règle de Gestion R14 (Alerte Pédagogique Chantiers) -->
+<div class="bg-surface-container-high text-on-surface p-space-md rounded-xl shadow-sm flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest text-secondary flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-[20px]">policy</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-secondary uppercase font-extrabold">Règle de Gestion R14</span>
+<span class="bg-surface-container-lowest text-on-surface-variant font-label-sm text-[10px] px-1.5 py-0.5 rounded-full font-bold">Sécurisation</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mt-0.5 leading-snug">
+          Tout transfert n'a d'impact comptable et physique sur les stocks qu'après <strong class="text-on-surface font-extrabold">validation effective au quai</strong> par l'agence réceptrice.
+        </p>
+</div>
+</div>
+<!-- Barre de Recherche Tactile Haute Visibilité -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[22px]">search</span>
+<input class="w-full h-12 pl-12 pr-space-md rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md shadow-sm outline-none focus:bg-surface-container transition-all" id="searchInput" placeholder="Bordereau BT, agence, chauffeur, camion..." type="text"/>
+<button class="absolute right-space-sm top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-outline flex items-center justify-center hover:text-on-surface" onclick="document.getElementById('searchInput').value=''; filterTransfers('all');">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Onglets de Filtrage Rapide -->
+<div class="flex gap-space-xs overflow-x-auto pb-1 -mx-margin-mobile px-margin-mobile scrollbar-none">
+<button class="h-11 px-space-md rounded-xl bg-secondary-container text-on-secondary-container font-label-md text-label-md flex items-center gap-space-xs shrink-0 shadow-sm transition-all" id="tab-reception" onclick="switchTab('reception')">
+<span class="material-symbols-outlined text-[18px]">move_to_inbox</span>
+<span>Reçus à valider</span>
+<span class="bg-surface-container-lowest text-secondary px-2 py-0.5 rounded-full font-extrabold text-label-sm">2</span>
+</button>
+<button class="h-11 px-space-md rounded-xl bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-space-xs shrink-0 shadow-sm transition-all" id="tab-transit" onclick="switchTab('transit')">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+<span>Envoyés en transit</span>
+<span class="bg-surface-container text-on-surface px-2 py-0.5 rounded-full font-bold text-label-sm">3</span>
+</button>
+<button class="h-11 px-space-md rounded-xl bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-space-xs shrink-0 shadow-sm transition-all" id="tab-historique" onclick="switchTab('historique')">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Historique validé</span>
+<span class="bg-surface-container text-on-surface px-2 py-0.5 rounded-full font-bold text-label-sm">48</span>
+</button>
+</div>
+<!-- LISTE DES BONS DE TRANSFERT -->
+<div class="flex flex-col gap-space-md" id="cards-container">
+<!-- CARTE 1 : URGENT - Réception Quai à Pointer -->
+<article class="transfer-card bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm relative overflow-hidden" data-category="reception">
+<!-- Bandeau d'accentuation d'urgence latérale -->
+<div class="absolute left-0 top-0 bottom-0 w-2 bg-secondary-container"></div>
+<div class="pl-space-xs flex flex-col gap-space-sm">
+<!-- Entête de carte : ID & Statut -->
+<div class="flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="px-2 py-0.5 rounded-md bg-primary text-on-primary font-label-sm text-label-sm font-extrabold">BT-2026-0042</span>
+<span class="text-secondary font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[15px] animate-pulse">priority_high</span> Urgent
+              </span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[16px] text-secondary">hourglass_top</span> En attente quai
+            </span>
+</div>
+<!-- Trajet & Agences -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase font-bold">Expéditeur</span>
+<span class="font-body-md text-body-md text-on-surface font-extrabold truncate">Cadjèhoun</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px]">arrow_right_alt</span>
+<span class="font-label-sm text-[9px] uppercase tracking-tighter">Navette</span>
+</div>
+<div class="flex flex-col items-end min-w-0 text-right">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase font-bold">Destination (Ici)</span>
+<span class="font-body-md text-body-md text-secondary font-extrabold truncate">Dépôt Akpakpa</span>
+</div>
+</div>
+<!-- Marchandises / Articles listés -->
+<div class="flex flex-col gap-space-xs py-0.5">
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-outline mt-0.5">inventory</span>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Marchandises déclarées :</span>
+<p class="font-body-md text-body-md text-on-surface font-bold">
+                  50 pots Peinture Pantex 20L Blanche, 20 boîtes Visserie inox
+                </p>
+</div>
+</div>
+</div>
+<!-- Logistique : Camion, Chauffeur & Appel Direct -->
+<div class="flex items-center justify-between bg-surface-container p-space-sm rounded-lg gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">directions_bus</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface font-bold truncate">Bio Kora</span>
+<span class="text-outline-variant font-label-sm">•</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase">BJ-1140-RC</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">+229 97 00 22 11</span>
+</div>
+</div>
+<a aria-label="Appeler le chauffeur Bio Kora" class="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition-all" href="tel:+22997002211">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</a>
+</div>
+<!-- Actions Responsable Quai -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<button class="h-12 px-space-sm rounded-xl bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-1 active:bg-surface-container-high transition-colors" onclick="triggerToast('Ouverture du protocole de réserve BT-2026-0042')">
+<span class="material-symbols-outlined text-[18px]">report_problem</span>
+<span>Réserves</span>
+</button>
+<button class="h-12 px-space-sm rounded-xl bg-secondary-container text-on-secondary-container font-label-md text-label-md flex items-center justify-center gap-1 shadow-sm active:scale-95 transition-all font-extrabold" onclick="triggerToast('Ouverture de l\'écran de pointage quai (Écran 27)')">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Pointer Quai</span>
+</button>
+</div>
+</div>
+</article>
+<!-- CARTE 2 : Transfert Envoyé En Transit vers Parakou -->
+<article class="transfer-card bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm relative overflow-hidden" data-category="transit">
+<div class="flex flex-col gap-space-sm">
+<!-- Entête -->
+<div class="flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface font-label-sm text-label-sm font-extrabold">BT-2026-0039</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Expédié ce jour</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[16px] text-secondary">local_shipping</span> Transit Route (J+1)
+            </span>
+</div>
+<!-- Trajet Interurbain -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase font-bold">Origine (Ici)</span>
+<span class="font-body-md text-body-md text-secondary font-extrabold truncate">Dépôt Akpakpa</span>
+</div>
+<div class="flex flex-col items-center justify-center text-outline shrink-0">
+<span class="material-symbols-outlined text-[20px]">trending_flat</span>
+<span class="font-label-sm text-[9px] uppercase tracking-wider text-outline font-bold">415 km</span>
+</div>
+<div class="flex flex-col items-end min-w-0 text-right">
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase font-bold">Destination</span>
+<span class="font-body-md text-body-md text-on-surface font-extrabold truncate">Hub Parakou</span>
+</div>
+</div>
+<!-- Articles Lourds / Chantier -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-outline mt-0.5">construction</span>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Matériaux lourds :</span>
+<p class="font-body-md text-body-md text-on-surface font-bold">
+                  40 barres Acier Toronné FeE500 Ø12, 10 bobines fil de fer recuit
+                </p>
+</div>
+</div>
+</div>
+<!-- Chauffeur Grand Trajet -->
+<div class="flex items-center justify-between bg-surface-container p-space-sm rounded-lg">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest text-on-surface flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">rv_hookup</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface font-bold truncate">Saliou Gbadamassi</span>
+<span class="text-outline-variant font-label-sm">•</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase">Plateau 20T</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Convoi N° 884-RNIE2</span>
+</div>
+</div>
+<button class="h-9 px-space-sm rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm flex items-center gap-1 shadow-sm" onclick="triggerToast('Localisation GPS convoi Parakou : En approche de Bohicon')">
+<span class="material-symbols-outlined text-[16px] text-secondary">explore</span>
+<span>GPS</span>
+</button>
+</div>
+<!-- Action PDF Bordereau -->
+<button class="h-12 w-full rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs shadow-sm active:bg-surface-container transition-colors" onclick="triggerToast('Téléchargement du Bordereau PDF BT-2026-0039')">
+<span class="material-symbols-outlined text-[20px] text-secondary">picture_as_pdf</span>
+<span>Bordereau de Transfert Officiel (PDF)</span>
+</button>
+</div>
+</article>
+<!-- CARTE 3 : Transfert Validé et Archivé -->
+<article class="transfer-card bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm relative overflow-hidden" data-category="historique">
+<div class="flex flex-col gap-space-sm">
+<!-- Entête & Badge Succès -->
+<div class="flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface font-label-sm text-label-sm font-extrabold">BT-2026-0035</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">23/02/2026</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-[#dcfce7] text-[#15803d] font-label-sm text-label-sm flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Validé &amp; Conforme
+            </span>
+</div>
+<!-- Trajet Réalisé -->
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant py-0.5">
+<span class="truncate"><strong class="text-on-surface">Dépôt Akpakpa</strong> vers Cadjèhoun</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold shrink-0">60 sacs Ciment</span>
+</div>
+<!-- Détail des articles & Signature -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface font-bold">60 sacs Ciment CPJ 42.5 (Nocibé)</span>
+<span class="font-label-md text-label-md text-on-surface font-extrabold">330 000 FCFA</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-[11px] pt-1 border-t-0">
+<span class="material-symbols-outlined text-[16px] text-[#15803d]">verified_user</span>
+<span>Réceptionné par <strong class="text-on-surface">Dossou Agossa</strong> (Chef Agence Cadjèhoun)</span>
+</div>
+</div>
+<!-- Action Consultation Historique -->
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Impact stock finalisé (+60 sacs à Cadjèhoun)</span>
+<button class="h-9 px-space-md rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 hover:bg-surface-container-high transition-colors" onclick="triggerToast('Consultation du récépissé signé BT-2026-0035')">
+<span class="material-symbols-outlined text-[16px]">history_edu</span>
+<span>Voir PV</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Notification Toast Dynamique Micro-interaction -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 max-w-[90vw] w-max px-space-md py-space-sm bg-primary text-on-primary rounded-xl font-body-sm text-body-sm shadow-xl flex items-center gap-space-sm z-50 opacity-0 pointer-events-none transition-all duration-200" id="toastMessage">
+<span class="material-symbols-outlined text-[18px] text-secondary-container" id="toastIcon">info</span>
+<span id="toastText">Action effectuée</span>
+</div>
+</div>
+</div>
+<script>
+  function switchTab(category) {
+    const tabs = {
+      reception: document.getElementById('tab-reception'),
+      transit: document.getElementById('tab-transit'),
+      historique: document.getElementById('tab-historique')
+    };
+
+    // Style de l'onglet actif / inactif
+    Object.keys(tabs).forEach(cat => {
+      const btn = tabs[cat];
+      if (cat === category) {
+        btn.className = "h-11 px-space-md rounded-xl bg-secondary-container text-on-secondary-container font-label-md text-label-md flex items-center gap-space-xs shrink-0 shadow-sm transition-all";
+      } else {
+        btn.className = "h-11 px-space-md rounded-xl bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md flex items-center gap-space-xs shrink-0 shadow-sm transition-all";
+      }
+    });
+
+    filterTransfers(category);
+  }
+
+  function filterTransfers(cat) {
+    const cards = document.querySelectorAll('.transfer-card');
+    cards.forEach(card => {
+      if (cat === 'all' || card.getAttribute('data-category') === cat) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Recherche textuelle simple
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', function(e) {
+      const query = e.target.value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.transfer-card');
+
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(query)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  }
+
+  function triggerToast(message) {
+    const toast = document.getElementById('toastMessage');
+    const toastText = document.getElementById('toastText');
+    if (!toast || !toastText) return;
+
+    toastText.textContent = message;
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    toast.classList.add('opacity-100');
+
+    setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0', 'pointer-events-none');
+    }, 2800);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)]" data-active-classes="text-secondary bg-surface-container font-bold"><div class="h-16 px-space-xs grid grid-cols-5 items-center"><a class="flex flex-col items-center justify-center h-12 rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="caisse-nouvelle-vente" href="#"><span class="material-symbols-outlined text-[22px]">point_of_sale</span><span class="font-label-sm text-[10px] leading-3 mt-0.5">Caisse</span></a><a class="flex flex-col items-center justify-center h-12 rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="catalogue-alertes-stock" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-sm text-[10px] leading-3 mt-0.5">Stock</span></a><a class="flex flex-col items-center justify-center h-12 rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="commandes-fournisseurs" href="#"><span class="material-symbols-outlined text-[22px]">local_shipping</span><span class="font-label-sm text-[10px] leading-3 mt-0.5">Appro</span></a><a aria-current="page" class="flex flex-col items-center justify-center h-12 rounded-lg transition-all text-secondary bg-surface-container font-bold" data-path="transferts-inter-agences" href="#"><span class="material-symbols-outlined text-[22px]">sync_alt</span><span class="font-label-sm text-[10px] leading-3 mt-0.5">Transferts</span></a><a class="flex flex-col items-center justify-center h-12 rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-path="tableau-de-bord-direction" href="#"><span class="material-symbols-outlined text-[22px]">insights</span><span class="font-label-sm text-[10px] leading-3 mt-0.5">Bilan</span></a></div></nav></body></html>
