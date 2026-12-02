@@ -1,6 +1,7 @@
 import { ROLES } from '../../config/constants';
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
+import { mapVente, unwrapItem, unwrapList } from '../../lib/api/mappers';
 import {
   getStockDisponible,
   nextId,
@@ -9,9 +10,26 @@ import {
 } from '../../lib/api/mockDb';
 import { createVente } from '../ventes/api';
 
+function mapReservation(r) {
+  const premiereLigne = Array.isArray(r.lignes) ? r.lignes[0] : null;
+  return {
+    id: r.id,
+    numero: r.numero,
+    agenceId: r.agence_id ?? r.agenceId,
+    clientId: r.client_id ?? r.clientId,
+    clientNom: r.client?.nom ?? r.clientNom ?? 'Client',
+    produitId: premiereLigne?.produit_id ?? r.produitId,
+    produitNom: premiereLigne?.produit?.nom ?? r.produitNom ?? 'Produit',
+    quantite: Number(premiereLigne?.quantite ?? r.quantite ?? 0),
+    statut: String(r.statut ?? 'ACTIVE').toLowerCase(),
+    expireAt: String(r.date_expiration ?? r.expireAt ?? '').slice(0, 10),
+    createdAt: r.date_reservation ?? r.created_at ?? r.createdAt,
+  };
+}
+
 export async function listReservations(agenceId) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/reservations?agence_id=${agenceId || ''}`);
+    return unwrapList(await apiFetch(`/api/reservations?agence_id=${agenceId || ''}`)).map(mapReservation);
   }
 
   await mockDelay();
@@ -42,10 +60,15 @@ export async function createReservation({ agenceId, clientId, produitId, quantit
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/reservations', {
+    const res = await apiFetch('/api/reservations', {
       method: 'POST',
-      body: JSON.stringify({ agenceId, clientId, produitId, quantite: qte }),
+      body: JSON.stringify({
+        agence_id: agenceId ? Number(agenceId) : null,
+        client_id: Number(clientId),
+        lignes: [{ produit_id: Number(produitId), quantite: qte }],
+      }),
     });
+    return mapReservation(unwrapItem(res));
   }
 
   await mockDelay();
@@ -97,7 +120,7 @@ export async function libererReservation(id, { role }) {
   }
 
   if (!USE_MOCK) {
-    return apiFetch(`/api/reservations/${id}/liberer`, { method: 'POST' });
+    return mapReservation(unwrapItem(await apiFetch(`/api/reservations/${id}/liberer`, { method: 'POST' })));
   }
 
   await mockDelay();
@@ -111,7 +134,7 @@ export async function libererReservation(id, { role }) {
 
 export async function honorerReservation(id, { caissierId, caissierNom }) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/reservations/${id}/honorer`, { method: 'POST' });
+    return mapVente(unwrapItem(await apiFetch(`/api/reservations/${id}/honorer`, { method: 'POST' })));
   }
 
   const db = readMockDb();

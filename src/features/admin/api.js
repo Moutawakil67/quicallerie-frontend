@@ -1,7 +1,22 @@
 import { ROLES } from '../../config/constants';
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
+import { unwrapItem, unwrapList } from '../../lib/api/mappers';
 import { nextId, readMockDb, writeMockDb } from '../../lib/api/mockDb';
+
+const ROLE_TO_ID = { admin: 1, responsable: 2, caissier: 3, magasinier: 4 };
+
+function mapUser(u) {
+  return {
+    id: u.id,
+    nom: u.nom,
+    email: u.email,
+    role: (typeof u.role === 'string' ? u.role : u.role?.code || '').toLowerCase(),
+    agenceId: u.agence?.id ?? u.agence_id ?? null,
+    agenceNom: u.agence?.nom || 'Direction',
+    actif: Boolean(u.actif ?? true),
+  };
+}
 
 export function validateUtilisateur(data, isEdit = false) {
   const errors = {};
@@ -24,7 +39,7 @@ export function validateUtilisateur(data, isEdit = false) {
 }
 
 export async function listUtilisateurs() {
-  if (!USE_MOCK) return apiFetch('/api/utilisateurs');
+  if (!USE_MOCK) return unwrapList(await apiFetch('/api/utilisateurs')).map(mapUser);
   await mockDelay();
   const db = readMockDb();
   return db.utilisateurs.map((u) => ({
@@ -48,10 +63,16 @@ export async function createUtilisateur(payload) {
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/utilisateurs', {
+    return mapUser(unwrapItem(await apiFetch('/api/utilisateurs', {
       method: 'POST',
-      body: JSON.stringify(payload),
-    });
+      body: JSON.stringify({
+        nom: payload.nom,
+        email: payload.email,
+        password: payload.motDePasse || payload.password,
+        role_id: payload.role_id ?? ROLE_TO_ID[String(payload.role || '').toLowerCase()] ?? 3,
+        agence_id: payload.agenceId ? Number(payload.agenceId) : null,
+      }),
+    })));
   }
 
   await mockDelay();
@@ -88,10 +109,16 @@ export async function updateUtilisateur(id, payload) {
   }
 
   if (!USE_MOCK) {
-    return apiFetch(`/api/utilisateurs/${id}`, {
+    return mapUser(unwrapItem(await apiFetch(`/api/utilisateurs/${id}`, {
       method: 'PUT',
-      body: JSON.stringify(payload),
-    });
+      body: JSON.stringify({
+        nom: payload.nom,
+        email: payload.email,
+        ...(payload.motDePasse ? { password: payload.motDePasse } : {}),
+        role_id: payload.role_id ?? ROLE_TO_ID[String(payload.role || '').toLowerCase()] ?? 3,
+        agence_id: payload.agenceId ? Number(payload.agenceId) : null,
+      }),
+    })));
   }
 
   await mockDelay();
@@ -124,7 +151,7 @@ export async function toggleUtilisateurActif(id, currentUserId) {
     });
   }
   if (!USE_MOCK) {
-    return apiFetch(`/api/utilisateurs/${id}/toggle`, { method: 'PATCH' });
+    return mapUser(unwrapItem(await apiFetch(`/api/utilisateurs/${id}/toggle`, { method: 'PATCH' })));
   }
   await mockDelay();
   const db = readMockDb();
@@ -137,7 +164,7 @@ export async function toggleUtilisateurActif(id, currentUserId) {
 
 // --- Agences (Écrans 33a / 33b, R8) ---
 export async function listAgences() {
-  if (!USE_MOCK) return apiFetch('/api/agences');
+  if (!USE_MOCK) return unwrapList(await apiFetch('/api/agences'));
   await mockDelay();
   return readMockDb().agences || [];
 }
@@ -147,10 +174,10 @@ export async function createAgence(payload) {
     throw new ApiError('Nom et ville obligatoires.', { status: 422 });
   }
   if (!USE_MOCK) {
-    return apiFetch('/api/agences', {
+    return unwrapItem(await apiFetch('/api/agences', {
       method: 'POST',
       body: JSON.stringify(payload),
-    });
+    }));
   }
   await mockDelay();
   const db = readMockDb();
@@ -172,10 +199,10 @@ export async function updateAgence(id, payload) {
     throw new ApiError('Nom et ville obligatoires.', { status: 422 });
   }
   if (!USE_MOCK) {
-    return apiFetch(`/api/agences/${id}`, {
+    return unwrapItem(await apiFetch(`/api/agences/${id}`, {
       method: 'PUT',
       body: JSON.stringify(payload),
-    });
+    }));
   }
   await mockDelay();
   const db = readMockDb();
@@ -190,7 +217,7 @@ export async function updateAgence(id, payload) {
 }
 
 export async function toggleAgenceActif(id) {
-  if (!USE_MOCK) return apiFetch(`/api/agences/${id}/toggle`, { method: 'PATCH' });
+  if (!USE_MOCK) return unwrapItem(await apiFetch(`/api/agences/${id}/toggle`, { method: 'PATCH' }));
   await mockDelay();
   const db = readMockDb();
   const agence = db.agences.find((a) => a.id === Number(id));
@@ -202,7 +229,17 @@ export async function toggleAgenceActif(id) {
 
 // --- Paramètres généraux (Écran 35) ---
 export async function getParametres() {
-  if (!USE_MOCK) return apiFetch('/api/parametres');
+  if (!USE_MOCK) {
+    const list = unwrapList(await apiFetch('/api/parametres'));
+    const byKey = Object.fromEntries(list.map((p) => [p.cle, p.valeur]));
+    return {
+      tvaTaux: Number(byKey['tva.taux'] ?? 18),
+      dureeReservationJours: Number(byKey['reservation.duree_jours'] ?? 7),
+      plafondRemiseCaissier: Number(byKey['remise.plafond.CAISSIER'] ?? 3),
+      plafondRemiseResponsable: Number(byKey['remise.plafond.RESPONSABLE'] ?? 8),
+      plafondRemiseAdmin: Number(byKey['remise.plafond.ADMIN'] ?? 12),
+    };
+  }
   await mockDelay();
   return readMockDb().parametres;
 }

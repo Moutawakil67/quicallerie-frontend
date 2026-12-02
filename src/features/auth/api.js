@@ -10,8 +10,20 @@ export async function login({ email, motDePasse }) {
       method: 'POST',
       body: JSON.stringify({ email, password: motDePasse }),
     });
+    const safeUser = {
+      id: data.user.id,
+      nom: data.user.nom,
+      email: data.user.email,
+      role: (typeof data.user.role === 'string' ? data.user.role : data.user.role?.code || '').toLowerCase(),
+      agenceId: data.user.agence_id ?? data.user.agence?.id ?? null,
+      agenceNom: data.user.agence?.nom || 'Direction générale',
+      actif: data.user.actif,
+    };
     setStoredToken(data.token);
-    return data.user;
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(safeUser));
+    }
+    return safeUser;
   }
 
   await mockDelay();

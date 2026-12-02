@@ -1,11 +1,25 @@
 import { MOVEMENT_MOTIFS } from '../../config/constants';
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
+import { unwrapItem, unwrapList } from '../../lib/api/mappers';
 import { nextId, readMockDb, writeMockDb } from '../../lib/api/mockDb';
 
 export async function listMouvements(agenceId) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/stock/mouvements?agence_id=${agenceId}`);
+    const q = agenceId ? `?agence_id=${agenceId}` : '';
+    const res = await apiFetch(`/api/stock/mouvements${q}`);
+    return unwrapList(res).map((m) => ({
+      id: m.id,
+      produitId: m.produit_id ?? m.produitId,
+      produitNom: m.produit?.nom ?? m.produitNom ?? 'Produit',
+      agenceId: m.agence_id ?? m.agenceId,
+      type: String(m.type || 'ENTREE').toLowerCase(),
+      motif: m.origine ? String(m.origine).toLowerCase() : m.motif,
+      quantite: Number(m.quantite ?? 0),
+      note: m.motif ?? m.note ?? '',
+      auteur: m.user?.nom ?? m.auteur ?? '',
+      createdAt: m.date_mouvement ?? m.created_at ?? m.createdAt,
+    }));
   }
 
   await mockDelay();
@@ -37,10 +51,17 @@ export async function createMouvement({ produitId, agenceId, motif, quantite, no
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/stock/mouvements', {
+    const res = await apiFetch('/api/stock/mouvements', {
       method: 'POST',
-      body: JSON.stringify({ produitId, agenceId, motif, quantite: qte, note }),
+      body: JSON.stringify({
+        produit_id: Number(produitId),
+        agence_id: agenceId ? Number(agenceId) : null,
+        type: String(motifInfo.type || 'entree').toUpperCase(),
+        quantite: qte,
+        motif: note || motif,
+      }),
     });
+    return unwrapItem(res);
   }
 
   await mockDelay();
@@ -86,7 +107,18 @@ export async function createMouvement({ produitId, agenceId, motif, quantite, no
 
 export async function getAlertesStock(agenceId) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/stock/alertes?agence_id=${agenceId}`);
+    const q = agenceId ? `?agence_id=${agenceId}` : '';
+    const res = await apiFetch(`/api/stock/alertes${q}`);
+    return unwrapList(res).map((s) => ({
+      id: s.produit_id ?? s.id,
+      nom: s.produit?.nom ?? s.nom ?? 'Produit',
+      unite: 'unité',
+      stockLocal: Number(s.quantite ?? s.stockLocal ?? 0),
+      stockMinimum: Number(s.produit?.stock_minimum ?? s.stockMinimum ?? 0),
+      enRupture: Boolean(s.en_rupture ?? Number(s.quantite ?? 0) === 0),
+      stockBas: Boolean(s.alerte_stock_bas ?? true),
+      autresAgences: s.autres_agences ?? [],
+    }));
   }
 
   await mockDelay();

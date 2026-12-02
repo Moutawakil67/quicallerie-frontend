@@ -1,5 +1,6 @@
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
+import { mapProduit, unwrapItem, unwrapList } from '../../lib/api/mappers';
 import { nextId, readMockDb, writeMockDb } from '../../lib/api/mockDb';
 import { validateCategorie, validateProduit } from './schemas';
 
@@ -8,7 +9,9 @@ export async function listProduits({ search = '', categorieId = '', includeInact
     const params = new URLSearchParams();
     if (search) params.set('search', search);
     if (categorieId) params.set('categorie_id', categorieId);
-    return apiFetch(`/api/produits?${params.toString()}`);
+    if (!includeInactive) params.set('actif', '1');
+    const res = await apiFetch(`/api/produits?${params.toString()}`);
+    return unwrapList(res).map(mapProduit);
   }
 
   await mockDelay();
@@ -31,7 +34,7 @@ export async function listProduits({ search = '', categorieId = '', includeInact
 
 export async function getProduit(id) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/produits/${id}`);
+    return mapProduit(unwrapItem(await apiFetch(`/api/produits/${id}`)));
   }
 
   await mockDelay();
@@ -53,10 +56,20 @@ export async function createProduit(payload) {
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/produits', {
+    const res = await apiFetch('/api/produits', {
       method: 'POST',
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        nom: payload.nom,
+        description: payload.description,
+        categorie_id: Number(payload.categorieId ?? payload.categorie_id),
+        prix_detail: Number(payload.prixDetail ?? payload.prix_detail),
+        prix_gros: Number(payload.prixGros ?? payload.prix_gros),
+        stock_minimum: Number(payload.stockMinimum ?? payload.stock_minimum ?? 0),
+        quantite_initial: Number(payload.stockInitial ?? payload.quantite_initial ?? 0),
+        agence_id: payload.agenceId ?? payload.agence_id ?? null,
+      }),
     });
+    return mapProduit(unwrapItem(res));
   }
 
   await mockDelay();
@@ -95,10 +108,18 @@ export async function updateProduit(id, payload) {
   }
 
   if (!USE_MOCK) {
-    return apiFetch(`/api/produits/${id}`, {
+    const res = await apiFetch(`/api/produits/${id}`, {
       method: 'PUT',
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        nom: payload.nom,
+        description: payload.description,
+        categorie_id: Number(payload.categorieId ?? payload.categorie_id),
+        prix_detail: Number(payload.prixDetail ?? payload.prix_detail),
+        prix_gros: Number(payload.prixGros ?? payload.prix_gros),
+        stock_minimum: Number(payload.stockMinimum ?? payload.stock_minimum ?? 0),
+      }),
     });
+    return mapProduit(unwrapItem(res));
   }
 
   await mockDelay();
@@ -126,7 +147,7 @@ export async function updateProduit(id, payload) {
 
 export async function toggleProduitActif(id) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/produits/${id}/toggle`, { method: 'PATCH' });
+    return mapProduit(unwrapItem(await apiFetch(`/api/produits/${id}/toggle`, { method: 'PATCH' })));
   }
 
   await mockDelay();
@@ -142,7 +163,7 @@ export async function toggleProduitActif(id) {
 
 export async function listCategories() {
   if (!USE_MOCK) {
-    return apiFetch('/api/categories');
+    return unwrapList(await apiFetch('/api/categories'));
   }
   await mockDelay();
   return readMockDb().categories;
@@ -155,10 +176,10 @@ export async function createCategorie(payload) {
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/categories', {
+    return unwrapItem(await apiFetch('/api/categories', {
       method: 'POST',
       body: JSON.stringify(payload),
-    });
+    }));
   }
 
   await mockDelay();
@@ -181,10 +202,10 @@ export async function updateCategorie(id, payload) {
   }
 
   if (!USE_MOCK) {
-    return apiFetch(`/api/categories/${id}`, {
+    return unwrapItem(await apiFetch(`/api/categories/${id}`, {
       method: 'PUT',
       body: JSON.stringify(payload),
-    });
+    }));
   }
 
   await mockDelay();

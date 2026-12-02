@@ -1,11 +1,35 @@
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
+import { mapVente, unwrapItem, unwrapList } from '../../lib/api/mappers';
 import { nextId, readMockDb, writeMockDb } from '../../lib/api/mockDb';
 import { createVente } from '../ventes/api';
 
+function mapDevis(d) {
+  return {
+    id: d.id,
+    numero: d.numero,
+    agenceId: d.agence_id ?? d.agenceId,
+    clientId: d.client_id ?? d.clientId,
+    clientNom: d.client?.nom ?? d.clientNom ?? 'Client comptoir',
+    dateValidite: String(d.date_validite ?? d.dateValidite ?? '').slice(0, 10),
+    statut: String(d.statut ?? 'BROUILLON').toLowerCase(),
+    total: Number(d.montant_total ?? d.total ?? 0),
+    lignes: Array.isArray(d.lignes)
+      ? d.lignes.map((l) => ({
+          produitId: l.produit_id ?? l.produitId,
+          nom: l.produit?.nom ?? l.nom ?? 'Produit',
+          quantite: Number(l.quantite ?? 0),
+          prixUnitaire: Number(l.prix_unitaire ?? l.prixUnitaire ?? 0),
+          sousTotal: Number(l.montant_ligne ?? l.sousTotal ?? 0),
+        }))
+      : [],
+    createdAt: d.date_devis ?? d.created_at ?? d.createdAt,
+  };
+}
+
 export async function listDevis(agenceId) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/devis?agence_id=${agenceId || ''}`);
+    return unwrapList(await apiFetch(`/api/devis?agence_id=${agenceId || ''}`)).map(mapDevis);
   }
   await mockDelay();
   const db = readMockDb();
@@ -20,7 +44,7 @@ export async function listDevis(agenceId) {
 
 export async function getDevis(id) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/devis/${id}`);
+    return mapDevis(unwrapItem(await apiFetch(`/api/devis/${id}`)));
   }
   await mockDelay();
   const db = readMockDb();
@@ -39,10 +63,21 @@ export async function createDevis({ agenceId, clientId, dateValidite, lignes }) 
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/devis', {
+    const res = await apiFetch('/api/devis', {
       method: 'POST',
-      body: JSON.stringify({ agenceId, clientId, dateValidite, lignes }),
+      body: JSON.stringify({
+        agence_id: agenceId ? Number(agenceId) : null,
+        client_id: Number(clientId),
+        date_validite: dateValidite,
+        statut: 'VALIDE',
+        lignes: lignes.map((l) => ({
+          produit_id: Number(l.produitId ?? l.produit_id),
+          quantite: Number(l.quantite),
+          type_prix: String(l.tarif ?? 'detail').toUpperCase(),
+        })),
+      }),
     });
+    return mapDevis(unwrapItem(res));
   }
 
   await mockDelay();
@@ -93,7 +128,7 @@ export async function createDevis({ agenceId, clientId, dateValidite, lignes }) 
 
 export async function convertirDevisEnVente(devisId, { caissierId, caissierNom }) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/devis/${devisId}/convertir`, { method: 'POST' });
+    return mapVente(unwrapItem(await apiFetch(`/api/devis/${devisId}/convertir`, { method: 'POST' })));
   }
 
   const db = readMockDb();

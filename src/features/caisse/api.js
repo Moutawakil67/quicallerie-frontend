@@ -1,9 +1,39 @@
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
+import { unwrapItem, unwrapList } from '../../lib/api/mappers';
 import { nextId, readMockDb, writeMockDb } from '../../lib/api/mockDb';
 
+function mapCloture(c) {
+  return {
+    id: c.id,
+    numero: c.numero || `CLO-${c.id}`,
+    agenceId: c.agence_id ?? c.agenceId,
+    agenceNom: c.agence?.nom ?? c.agenceNom ?? 'Agence',
+    date: String(c.date_cloture ?? c.date ?? '').slice(0, 10),
+    totalEspeces: Number(c.total_especes ?? c.totalEspeces ?? 0),
+    totalMomo: Number(c.total_mobile_money ?? c.totalMomo ?? 0),
+    totalCredit: Number(c.total_credit ?? c.totalCredit ?? 0),
+    totalDepenses: Number(c.total_depenses ?? c.totalDepenses ?? 0),
+    beneficeNet: Number(c.benefice_net ?? c.beneficeNet ?? 0),
+    auteur: c.user?.nom ?? c.auteur ?? '',
+    figee: true,
+    createdAt: c.created_at ?? c.createdAt,
+  };
+}
+
 export async function listDepenses(agenceId) {
-  if (!USE_MOCK) return apiFetch(`/api/depenses?agence_id=${agenceId || ''}`);
+  if (!USE_MOCK) {
+    return unwrapList(await apiFetch(`/api/depenses?agence_id=${agenceId || ''}`)).map((d) => ({
+      id: d.id,
+      agenceId: d.agence_id ?? d.agenceId,
+      categorie: d.categorie || 'autre',
+      libelle: d.libelle,
+      montant: Number(d.montant ?? 0),
+      auteur: d.user?.nom ?? d.auteur ?? '',
+      date: String(d.date_depense ?? d.date ?? '').slice(0, 10),
+      createdAt: d.created_at ?? d.createdAt,
+    }));
+  }
   await mockDelay();
   const db = readMockDb();
   return (db.depenses || []).filter((d) =>
@@ -27,10 +57,16 @@ export async function createDepense({
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/depenses', {
+    return unwrapItem(await apiFetch('/api/depenses', {
       method: 'POST',
-      body: JSON.stringify({ agenceId, categorie, libelle, montant: mnt, date }),
-    });
+      body: JSON.stringify({
+        agence_id: agenceId ? Number(agenceId) : null,
+        categorie,
+        libelle,
+        montant: mnt,
+        date_depense: date,
+      }),
+    }));
   }
 
   await mockDelay();
@@ -110,10 +146,10 @@ export async function getPrevisionCloture(agenceId, date) {
 export async function validerCloture({ agenceId, date, auteur }) {
   const targetDate = date || new Date().toISOString().slice(0, 10);
   if (!USE_MOCK) {
-    return apiFetch('/api/clotures', {
+    return mapCloture(unwrapItem(await apiFetch('/api/clotures', {
       method: 'POST',
-      body: JSON.stringify({ agenceId, date: targetDate }),
-    });
+      body: JSON.stringify({ agence_id: agenceId ? Number(agenceId) : null, date_cloture: targetDate }),
+    })));
   }
 
   const prev = await getPrevisionCloture(agenceId, targetDate);
@@ -149,7 +185,7 @@ export async function validerCloture({ agenceId, date, auteur }) {
 }
 
 export async function listClotures(agenceId = null) {
-  if (!USE_MOCK) return apiFetch(`/api/clotures?agence_id=${agenceId || ''}`);
+  if (!USE_MOCK) return unwrapList(await apiFetch(`/api/clotures?agence_id=${agenceId || ''}`)).map(mapCloture);
   await mockDelay();
   const db = readMockDb();
   return (db.clotures || []).filter((c) =>
@@ -158,7 +194,7 @@ export async function listClotures(agenceId = null) {
 }
 
 export async function getCloture(id) {
-  if (!USE_MOCK) return apiFetch(`/api/clotures/${id}`);
+  if (!USE_MOCK) return mapCloture(unwrapItem(await apiFetch(`/api/clotures/${id}`)));
   await mockDelay();
   const db = readMockDb();
   const item = (db.clotures || []).find((c) => c.id === Number(id));

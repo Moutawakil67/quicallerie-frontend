@@ -1,6 +1,7 @@
 import { ROLES } from '../../config/constants';
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
+import { unwrapItem, unwrapList } from '../../lib/api/mappers';
 import {
   getStockDisponible,
   nextId,
@@ -8,9 +9,28 @@ import {
   writeMockDb,
 } from '../../lib/api/mockDb';
 
+function mapTransfert(t) {
+  return {
+    id: t.id,
+    numero: t.numero,
+    agenceSourceId: t.agence_source_id ?? t.agenceSourceId,
+    agenceSourceNom: t.agence_source?.nom ?? t.agenceSource?.nom ?? t.agenceSourceNom ?? 'Source',
+    agenceCibleId: t.agence_destination_id ?? t.agenceCibleId,
+    agenceCibleNom: t.agence_destination?.nom ?? t.agenceDestination?.nom ?? t.agenceCibleNom ?? 'Destination',
+    produitId: t.produit_id ?? t.produitId,
+    produitNom: t.produit?.nom ?? t.produitNom ?? 'Produit',
+    quantite: Number(t.quantite ?? 0),
+    statut: t.statut === 'EN_ATTENTE' ? 'en_transit' : String(t.statut || '').toLowerCase(),
+    creePar: t.initie_par?.nom ?? t.creePar ?? '',
+    validePar: t.valide_par?.nom ?? t.validePar ?? null,
+    valideAt: t.date_reception ?? t.valideAt ?? null,
+    createdAt: t.date_envoi ?? t.created_at ?? t.createdAt,
+  };
+}
+
 export async function listTransferts(agenceId = null) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/transferts?agence_id=${agenceId || ''}`);
+    return unwrapList(await apiFetch(`/api/transferts?agence_id=${agenceId || ''}`)).map(mapTransfert);
   }
   await mockDelay();
   const db = readMockDb();
@@ -22,7 +42,7 @@ export async function listTransferts(agenceId = null) {
 }
 
 export async function getTransfert(id) {
-  if (!USE_MOCK) return apiFetch(`/api/transferts/${id}`);
+  if (!USE_MOCK) return mapTransfert(unwrapItem(await apiFetch(`/api/transferts/${id}`)));
   await mockDelay();
   const db = readMockDb();
   const trf = (db.transferts || []).find((t) => t.id === Number(id));
@@ -55,17 +75,15 @@ export async function createTransfert({
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/transferts', {
+    return mapTransfert(unwrapItem(await apiFetch('/api/transferts', {
       method: 'POST',
       body: JSON.stringify({
-        agenceSourceId: srcId,
-        agenceCibleId: dstId,
-        produitId,
+        agence_source_id: srcId,
+        agence_destination_id: dstId,
+        produit_id: Number(produitId),
         quantite: qte,
-        chauffeur,
-        immatriculation,
       }),
-    });
+    })));
   }
 
   await mockDelay();
@@ -120,7 +138,7 @@ export async function validerTransfert(id, { role, agenceId, auteur }) {
   }
 
   if (!USE_MOCK) {
-    return apiFetch(`/api/transferts/${id}/valider`, { method: 'POST' });
+    return mapTransfert(unwrapItem(await apiFetch(`/api/transferts/${id}/valider`, { method: 'POST' })));
   }
 
   await mockDelay();

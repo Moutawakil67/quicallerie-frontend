@@ -84,12 +84,13 @@ const PERMISSIONS_BY_ROLE = {
 
 export function can(role, permission) {
   if (!role || !permission) return false;
-  const list = PERMISSIONS_BY_ROLE[role] || [];
+  const list = PERMISSIONS_BY_ROLE[String(role).toLowerCase()] || [];
   return list.includes(permission);
 }
 
 export function getHomeRouteForRole(role) {
-  if (role === ROLES.CAISSIER) return '/dashboard/caissier';
-  if (role === ROLES.MAGASINIER) return '/dashboard/magasinier';
+  const normalized = String(role || '').toLowerCase();
+  if (normalized === ROLES.CAISSIER) return '/dashboard/caissier';
+  if (normalized === ROLES.MAGASINIER) return '/dashboard/magasinier';
   return '/dashboard';
 }

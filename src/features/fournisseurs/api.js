@@ -1,9 +1,40 @@
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
+import { unwrapItem, unwrapList } from '../../lib/api/mappers';
 import { nextId, readMockDb, writeMockDb } from '../../lib/api/mockDb';
 
+function mapCommande(c) {
+  const lignes = Array.isArray(c.lignes)
+    ? c.lignes.map((l) => ({
+        id: l.id,
+        produitId: l.produit_id ?? l.produitId,
+        nom: l.produit?.nom ?? l.nom ?? 'Produit',
+        quantiteCommandee: Number(l.quantite_commandee ?? l.quantiteCommandee ?? 0),
+        quantiteRecue: Number(l.quantite_recue ?? l.quantiteRecue ?? 0),
+        prixAchat: Number(l.prix_unitaire ?? l.prixAchat ?? 0),
+      }))
+    : [];
+  const total = lignes.reduce((s, l) => s + l.quantiteCommandee * l.prixAchat, 0);
+  return {
+    id: c.id,
+    numero: c.numero,
+    agenceId: c.agence_id ?? c.agenceId,
+    fournisseurId: c.fournisseur_id ?? c.fournisseurId,
+    fournisseurNom: c.fournisseur?.nom ?? c.fournisseurNom ?? 'Fournisseur',
+    statut: String(c.statut ?? 'EN_ATTENTE').toLowerCase(),
+    total,
+    lignes,
+    createdAt: c.date_commande ?? c.created_at ?? c.createdAt,
+  };
+}
+
 export async function listFournisseurs() {
-  if (!USE_MOCK) return apiFetch('/api/fournisseurs');
+  if (!USE_MOCK) {
+    return unwrapList(await apiFetch('/api/fournisseurs')).map((f) => ({
+      ...f,
+      telephone: f.telephone ?? f.contact ?? '',
+    }));
+  }
   await mockDelay();
   return readMockDb().fournisseurs || [];
 }
@@ -16,10 +47,13 @@ export async function createFournisseur(payload) {
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/fournisseurs', {
+    return unwrapItem(await apiFetch('/api/fournisseurs', {
       method: 'POST',
-      body: JSON.stringify(payload),
-    });
+      body: JSON.stringify({
+        nom: payload.nom,
+        contact: payload.telephone || payload.contact || '',
+      }),
+    }));
   }
 
   await mockDelay();
@@ -39,7 +73,7 @@ export async function createFournisseur(payload) {
 
 export async function listCommandes(agenceId) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/commandes?agence_id=${agenceId || ''}`);
+    return unwrapList(await apiFetch(`/api/commandes?agence_id=${agenceId || ''}`)).map(mapCommande);
   }
   await mockDelay();
   const db = readMockDb();
@@ -49,7 +83,7 @@ export async function listCommandes(agenceId) {
 }
 
 export async function getCommande(id) {
-  if (!USE_MOCK) return apiFetch(`/api/commandes/${id}`);
+  if (!USE_MOCK) return mapCommande(unwrapItem(await apiFetch(`/api/commandes/${id}`)));
   await mockDelay();
   const db = readMockDb();
   const cmd = (db.commandes || []).find((c) => c.id === Number(id));
@@ -65,10 +99,19 @@ export async function createCommande({ agenceId, fournisseurId, lignes }) {
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/commandes', {
+    const res = await apiFetch('/api/commandes', {
       method: 'POST',
-      body: JSON.stringify({ agenceId, fournisseurId, lignes }),
+      body: JSON.stringify({
+        agence_id: agenceId ? Number(agenceId) : null,
+        fournisseur_id: Number(fournisseurId),
+        lignes: lignes.map((l) => ({
+          produit_id: Number(l.produitId ?? l.produit_id),
+          quantite_commandee: Number(l.quantiteCommandee ?? l.quantite_commandee ?? 1),
+          prix_unitaire: Number(l.prixAchat ?? l.prix_unitaire ?? 0),
+        })),
+      }),
     });
+    return mapCommande(unwrapItem(res));
   }
 
   await mockDelay();
@@ -112,10 +155,22 @@ export async function createCommande({ agenceId, fournisseurId, lignes }) {
 // R13 : reception augmente le stock dans la meme transaction
 export async function receptionnerCommande(commandeId, { receptions, auteur }) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/commandes/${commandeId}/reception`, {
+    const cmd = await getCommande(commandeId);
+    const lignesPayload = receptions
+      .filter((r) => Number(r.quantiteRecue || 0) > 0)
+      .map((r) => {
+        const line = cmd.lignes.find((l) => l.produitId === Number(r.produitId));
+        return {
+          ligne_commande_id: r.ligneCommandeId ?? line?.id,
+          quantite_recue: Number(r.quantiteRecue),
+        };
+      })
+      .filter((l) => l.ligne_commande_id);
+
+    return mapCommande(unwrapItem(await apiFetch(`/api/commandes/${commandeId}/reception`, {
       method: 'POST',
-      body: JSON.stringify({ receptions }),
-    });
+      body: JSON.stringify({ lignes: lignesPayload }),
+    })));
   }
 
   await mockDelay();

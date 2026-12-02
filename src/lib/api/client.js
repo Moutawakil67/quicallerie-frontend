@@ -1,9 +1,12 @@
 import { ApiError } from './errors';
 
-const API_URL = import.meta?.env?.VITE_API_URL || '';
+//const API_URL = import.meta?.env?.VITE_API_URL || 'http://127.0.0.1:8001';
+
+const API_URL = import.meta?.env?.VITE_API_URL || 'https://quicallerie-backend.onrender.com';
+
 const TOKEN_KEY = 'quincaillerie_auth_token';
 
-export const USE_MOCK = !API_URL || import.meta?.env?.VITE_USE_MOCK === 'true';
+export const USE_MOCK = import.meta?.env?.VITE_USE_MOCK === 'true';
 
 export function getStoredToken() {
   if (typeof localStorage === 'undefined') return null;

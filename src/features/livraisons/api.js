@@ -1,10 +1,28 @@
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
+import { unwrapItem, unwrapList } from '../../lib/api/mappers';
 import { nextId, readMockDb, writeMockDb } from '../../lib/api/mockDb';
+
+function mapLivraison(l) {
+  return {
+    id: l.id,
+    numero: l.numero,
+    venteId: l.vente_id ?? l.venteId,
+    venteNumero: l.vente?.numero ?? l.venteNumero ?? '',
+    agenceId: l.vente?.agence_id ?? l.agenceId,
+    clientNom: l.vente?.client?.nom ?? l.clientNom ?? 'Client comptoir',
+    adresseChantier: l.adresse_livraison ?? l.adresseChantier ?? '',
+    chauffeur: l.chauffeur || l.nom_livreur || '',
+    immatriculation: l.immatriculation || '',
+    fraisLivraison: Number(l.frais_livraison ?? l.fraisLivraison ?? 0),
+    statut: String(l.statut ?? 'PREPARE').toLowerCase(),
+    createdAt: l.created_at ?? l.createdAt,
+  };
+}
 
 export async function listLivraisons(agenceId = null) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/livraisons?agence_id=${agenceId || ''}`);
+    return unwrapList(await apiFetch(`/api/livraisons?agence_id=${agenceId || ''}`)).map(mapLivraison);
   }
   await mockDelay();
   const db = readMockDb();
@@ -28,16 +46,17 @@ export async function createLivraison({
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/livraisons', {
+    return mapLivraison(unwrapItem(await apiFetch('/api/livraisons', {
       method: 'POST',
       body: JSON.stringify({
-        venteId,
-        adresseChantier,
+        vente_id: Number(venteId),
+        adresse_livraison: adresseChantier,
         chauffeur,
+        nom_livreur: chauffeur,
         immatriculation,
-        fraisLivraison: Number(fraisLivraison || 0),
+        frais_livraison: Number(fraisLivraison || 0),
       }),
-    });
+    })));
   }
 
   await mockDelay();
@@ -78,10 +97,10 @@ export async function createLivraison({
 
 export async function updateLivraisonStatut(id, statut) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/livraisons/${id}/statut`, {
+    return mapLivraison(unwrapItem(await apiFetch(`/api/livraisons/${id}/statut`, {
       method: 'PATCH',
-      body: JSON.stringify({ statut }),
-    });
+      body: JSON.stringify({ statut: String(statut).toUpperCase() }),
+    })));
   }
 
   await mockDelay();

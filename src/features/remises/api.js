@@ -1,11 +1,27 @@
 import { REMISE_PLAFOND_PAR_ROLE } from '../../config/constants';
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
+import { unwrapItem, unwrapList } from '../../lib/api/mappers';
 import { nextId, readMockDb, writeMockDb } from '../../lib/api/mockDb';
+
+function mapRemise(r) {
+  return {
+    id: r.id,
+    agenceId: r.agence_id ?? r.agenceId,
+    demandeur: r.demandeur?.nom ?? r.demandeur ?? 'Caissier',
+    montantRemise: Number(r.montant ?? r.montantRemise ?? 0),
+    pourcentage: Number(r.pourcentage ?? 0),
+    motif: r.motif || '',
+    statut: String(r.statut ?? 'EN_ATTENTE').toLowerCase(),
+    traitePar: r.approbateur?.nom ?? r.traitePar ?? null,
+    createdAt: r.created_at ?? r.createdAt,
+  };
+}
 
 export async function listRemises(agenceId) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/remises?agence_id=${agenceId || ''}`);
+    const res = await apiFetch(`/api/remises?agence_id=${agenceId || ''}`);
+    return unwrapList(res).map(mapRemise);
   }
   await mockDelay();
   const db = readMockDb();
@@ -33,10 +49,17 @@ export async function demanderRemise({
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/remises', {
+    const montant = Math.max(1, Math.round((Number(montantBrut || 0) * pct) / 100));
+    const res = await apiFetch('/api/remises', {
       method: 'POST',
-      body: JSON.stringify({ agenceId, clientNom, montantBrut, pourcentage: pct, motif }),
+      body: JSON.stringify({
+        agence_id: agenceId ? Number(agenceId) : null,
+        montant,
+        pourcentage: pct,
+        motif,
+      }),
     });
+    return mapRemise(unwrapItem(res));
   }
 
   await mockDelay();
@@ -68,7 +91,8 @@ export async function traiterRemise(id, { decision, role, auteur }) {
   }
 
   if (!USE_MOCK) {
-    return apiFetch(`/api/remises/${id}/${decision}`, { method: 'POST' });
+    const action = decision === 'approuvee' || decision === 'approuver' ? 'approuver' : 'refuser';
+    return mapRemise(unwrapItem(await apiFetch(`/api/remises/${id}/${action}`, { method: 'POST' })));
   }
 
   await mockDelay();

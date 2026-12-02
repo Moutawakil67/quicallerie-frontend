@@ -1,11 +1,22 @@
 import { PERTE_RETOUR_TYPES } from '../../config/constants';
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
+import { unwrapItem, unwrapList } from '../../lib/api/mappers';
 import { nextId, readMockDb, writeMockDb } from '../../lib/api/mockDb';
 
 export async function listPertesRetours(agenceId) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/pertes-retours?agence_id=${agenceId || ''}`);
+    const res = await apiFetch(`/api/pertes-retours?agence_id=${agenceId || ''}`);
+    return unwrapList(res).map((item) => ({
+      id: item.id,
+      agenceId: item.agence_id ?? item.agenceId,
+      type: String(item.type || '').toLowerCase(),
+      produitId: item.produit_id ?? item.produitId,
+      produitNom: item.produit?.nom ?? item.produitNom ?? 'Produit',
+      quantite: Number(item.quantite ?? 0),
+      motif: item.motif || '',
+      createdAt: item.date_retour ?? item.created_at ?? item.createdAt,
+    }));
   }
   await mockDelay();
   const db = readMockDb();
@@ -34,10 +45,16 @@ export async function createPerteRetour({
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/pertes-retours', {
+    return unwrapItem(await apiFetch('/api/pertes-retours', {
       method: 'POST',
-      body: JSON.stringify({ agenceId, type, produitId, quantite: qte, motif }),
-    });
+      body: JSON.stringify({
+        agence_id: agenceId ? Number(agenceId) : null,
+        type,
+        produit_id: Number(produitId),
+        quantite: qte,
+        motif,
+      }),
+    }));
   }
 
   await mockDelay();

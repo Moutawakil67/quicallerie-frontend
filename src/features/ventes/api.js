@@ -1,6 +1,7 @@
 import { REMISE_PLAFOND_PAR_ROLE, ROLES } from '../../config/constants';
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
+import { mapVente, unwrapItem, unwrapList } from '../../lib/api/mappers';
 import {
   getStockDisponible,
   nextId,
@@ -12,10 +13,11 @@ export async function listVentes({ agenceId, statut = '', date = '', mode = '' }
   if (!USE_MOCK) {
     const params = new URLSearchParams();
     if (agenceId) params.set('agence_id', agenceId);
-    if (statut) params.set('statut', statut);
-    if (date) params.set('date', date);
-    if (mode) params.set('mode', mode);
-    return apiFetch(`/api/ventes?${params.toString()}`);
+    if (statut) params.set('statut', statut.toUpperCase());
+    if (date) params.set('date_debut', date);
+    if (date) params.set('date_fin', date);
+    const res = await apiFetch(`/api/ventes?${params.toString()}`);
+    return unwrapList(res).map(mapVente);
   }
 
   await mockDelay();
@@ -29,7 +31,7 @@ export async function listVentes({ agenceId, statut = '', date = '', mode = '' }
 
 export async function getVente(id) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/ventes/${id}`);
+    return mapVente(unwrapItem(await apiFetch(`/api/ventes/${id}`)));
   }
 
   await mockDelay();
@@ -90,20 +92,29 @@ export async function createVente({
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/ventes', {
+    const modeApi =
+      modePaiement === 'momo'
+        ? 'MOBILE_MONEY'
+        : modePaiement === 'credit'
+          ? 'CREDIT'
+          : 'ESPECES';
+
+    const res = await apiFetch('/api/ventes', {
       method: 'POST',
       body: JSON.stringify({
-        agenceId,
-        clientId,
-        modePaiement,
-        operateurMomo,
-        referencePaiement,
-        remisePourcent: pct,
-        montantPaye,
-        dateEcheance,
-        lignes,
+        agence_id: agenceId ? Number(agenceId) : null,
+        client_id: clientId ? Number(clientId) : null,
+        mode_paiement: modeApi,
+        reference_mobile_money: referencePaiement || null,
+        date_echeance: dateEcheance || null,
+        lignes: lignes.map((l) => ({
+          produit_id: Number(l.produitId ?? l.produit_id),
+          quantite: Number(l.quantite),
+          type_prix: String(l.tarif ?? l.type_prix ?? 'detail').toUpperCase(),
+        })),
       }),
     });
+    return mapVente(unwrapItem(res));
   }
 
   await mockDelay();
@@ -239,10 +250,11 @@ export async function annulerVente(id, { motif, role, auteur }) {
   }
 
   if (!USE_MOCK) {
-    return apiFetch(`/api/ventes/${id}/annuler`, {
+    const res = await apiFetch(`/api/ventes/${id}/annuler`, {
       method: 'POST',
       body: JSON.stringify({ motif }),
     });
+    return mapVente(unwrapItem(res));
   }
 
   await mockDelay();

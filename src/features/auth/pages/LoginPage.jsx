@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogIn, ShieldAlert } from 'lucide-react';
+import { LogIn } from 'lucide-react';
 import { AuthLayout } from '../../../app/layouts/AuthLayout';
 import { useAuth } from '../../../auth/useAuth';
 import { getHomeRouteForRole } from '../../../lib/permissions';
@@ -8,14 +8,6 @@ import { normalizeError } from '../../../lib/api/errors';
 import { Input } from '../../../components/ui/Input';
 import { Button } from '../../../components/ui/Button';
 import { Alert } from '../../../components/ui/Alert';
-
-const DEMO_ACCOUNTS = [
-  { label: 'Admin (Direction)', email: 'admin@quincaillerie.bj', pass: 'admin123' },
-  { label: 'Responsable (Cadjèhoun)', email: 'responsable@quincaillerie.bj', pass: 'resp123' },
-  { label: 'Caissier (Akpakpa)', email: 'caissier@quincaillerie.bj', pass: 'caisse123' },
-  { label: 'Magasinier (Akpakpa)', email: 'magasinier@quincaillerie.bj', pass: 'stock123' },
-  { label: 'Compte désactivé (Test R1)', email: 'felix@quincaillerie.bj', pass: 'felix123' },
-];
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -44,12 +36,6 @@ export function LoginPage() {
     } finally {
       setLoading(false);
     }
-  }
-
-  function fillDemo(account) {
-    setEmail(account.email);
-    setMotDePasse(account.pass);
-    setError('');
   }
 
   return (
@@ -94,25 +80,6 @@ export function LoginPage() {
             <span>Se connecter</span>
           </Button>
         </form>
-
-        <div className="border-t border-slate-200 pt-4 space-y-2">
-          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-500">
-            <ShieldAlert className="h-4 w-4 text-brand-accent" />
-            <span>Comptes de démonstration (Phase 1)</span>
-          </p>
-          <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-            {DEMO_ACCOUNTS.map((acc) => (
-              <button
-                key={acc.email}
-                type="button"
-                onClick={() => fillDemo(acc)}
-                className="min-h-[40px] rounded-lg border border-slate-300 bg-surface-container-low px-2.5 py-1.5 text-left text-xs font-semibold text-brand-primary hover:border-brand-primary"
-              >
-                {acc.label}
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
     </AuthLayout>
   );

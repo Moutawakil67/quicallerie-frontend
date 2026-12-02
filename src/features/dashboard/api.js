@@ -6,7 +6,37 @@ export async function getDashboardData({ role, agenceId, allAgencies = false }) 
   if (!USE_MOCK) {
     const params = new URLSearchParams({ role });
     if (agenceId && !allAgencies) params.set('agence_id', agenceId);
-    return apiFetch(`/api/dashboard?${params.toString()}`);
+    const res = await apiFetch(`/api/dashboard?${params.toString()}`);
+    const d = res?.data || res || {};
+
+    const caTotal = d.chiffre_affaires?.mois ?? d.caTotal ?? 0;
+    const topProduits = (d.produits_plus_vendus || d.topProduits || []).map((p) => ({
+      produitId: p.produit_id ?? p.produitId,
+      nom: p.nom,
+      quantite: p.quantite_vendue ?? p.quantite ?? 0,
+      montant: p.montant_total ?? p.montant ?? 0,
+    }));
+    const alertesStock = (d.stocks_bas || d.alertesStock || []).map((s) => ({
+      id: s.produit_id ?? s.id,
+      nom: s.produit ?? s.nom,
+      unite: s.unite || 'unité',
+      stockLocal: s.quantite ?? s.stockLocal ?? 0,
+      stockMinimum: s.stock_minimum ?? s.stockMinimum ?? 0,
+    }));
+
+    return {
+      caTotal,
+      nbVentes: d.nb_ventes ?? d.nbVentes ?? 0,
+      panierMoyen: d.panier_moyen ?? d.panierMoyen ?? 0,
+      dettesEnAttente: d.dettes_en_attente ?? d.dettesEnAttente ?? 0,
+      commandesEnCours: d.commandes_en_cours ?? d.commandesEnCours ?? 0,
+      remisesEnAttente: d.remises_en_attente ?? d.remisesEnAttente ?? 0,
+      topProduits,
+      alertesStock,
+      ventesRecentes: d.ventes_recentes ?? d.ventesRecentes ?? [],
+      mouvementsRecents: d.mouvements_recents ?? d.mouvementsRecents ?? [],
+      produitsActifs: d.produits_actifs ?? d.produitsActifs ?? 0,
+    };
   }
 
   await mockDelay();

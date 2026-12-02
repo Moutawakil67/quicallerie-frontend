@@ -1,5 +1,6 @@
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
+import { mapVente, unwrapItem, unwrapList } from '../../lib/api/mappers';
 import { nextId, readMockDb, writeMockDb } from '../../lib/api/mockDb';
 import { classerClientsFidelite } from '../../lib/score';
 
@@ -14,7 +15,13 @@ export function validateClient(data) {
 
 export async function listClients({ search = '', agenceId = null } = {}) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/clients?search=${encodeURIComponent(search)}`);
+    const res = await apiFetch(`/api/clients?search=${encodeURIComponent(search)}`);
+    return unwrapList(res).map((c) => ({
+      ...c,
+      type: String(c.type || 'PARTICULIER').toLowerCase(),
+      nbAchats: c.nbAchats ?? 0,
+      resteDu: c.resteDu ?? 0,
+    }));
   }
 
   await mockDelay();
@@ -54,10 +61,16 @@ export async function createClient(payload) {
   }
 
   if (!USE_MOCK) {
-    return apiFetch('/api/clients', {
+    const res = await apiFetch('/api/clients', {
       method: 'POST',
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        nom: payload.nom,
+        telephone: payload.telephone,
+        adresse: payload.adresse,
+        type: String(payload.type || 'particulier').toUpperCase(),
+      }),
     });
+    return unwrapItem(res);
   }
 
   await mockDelay();
@@ -77,7 +90,24 @@ export async function createClient(payload) {
 
 export async function getClientDetail(id, agenceId = null) {
   if (!USE_MOCK) {
-    return apiFetch(`/api/clients/${id}`);
+    const [clientRes, histRes, dettesRes] = await Promise.all([
+      apiFetch(`/api/clients/${id}`),
+      apiFetch(`/api/clients/${id}/historique`),
+      apiFetch(`/api/clients/${id}/dettes`).catch(() => ({ data: { total_dettes: 0, total_paye: 0, reste_du: 0 } })),
+    ]);
+    const client = unwrapItem(clientRes);
+    const ventes = (unwrapItem(histRes)?.ventes || []).map(mapVente);
+    const dettes = unwrapItem(dettesRes) || {};
+    return {
+      ...client,
+      type: String(client.type || 'PARTICULIER').toLowerCase(),
+      ventes,
+      credits: ventes.filter((v) => v.modePaiement === 'credit' && v.statut === 'validee'),
+      totalDettes: Number(dettes.total_dettes ?? 0),
+      totalPaye: Number(dettes.total_paye ?? 0),
+      resteDu: Number(dettes.reste_du ?? 0),
+      scoreInfo: { score: 0, critereA: 0, critereB: 0, critereC: 0 },
+    };
   }
 
   await mockDelay();
@@ -141,10 +171,14 @@ export async function enregistrerPaiementDette({
   }
 
   if (!USE_MOCK) {
-    return apiFetch(`/api/ventes/${venteId}/paiements`, {
+    return unwrapItem(await apiFetch(`/api/ventes/${venteId}/paiements`, {
       method: 'POST',
-      body: JSON.stringify({ montant: pay, mode, reference }),
-    });
+      body: JSON.stringify({
+        montant: pay,
+        mode: mode === 'momo' ? 'MOBILE_MONEY' : 'ESPECES',
+        reference: reference || null,
+      }),
+    }));
   }
 
   await mockDelay();
@@ -195,7 +229,19 @@ export async function enregistrerPaiementDette({
 export async function getTop10Clients(agenceId = null) {
   if (!USE_MOCK) {
     const q = agenceId ? `?agence_id=${agenceId}` : '';
-    return apiFetch(`/api/clients/top10${q}`);
+    const res = await apiFetch(`/api/clients/top10${q}`);
+    return unwrapList(res).map((c) => ({
+      id: c.client_id ?? c.id,
+      nom: c.nom,
+      telephone: c.telephone,
+      type: String(c.type || 'PARTICULIER').toLowerCase(),
+      montantTotal: Number(c.montant_total ?? c.montantTotal ?? 0),
+      frequence: Number(c.frequence ?? 0),
+      critereA: Number(c.composante_a ?? c.critereA ?? 0),
+      critereB: Number(c.composante_b ?? c.critereB ?? 0),
+      critereC: Number(c.composante_c ?? c.critereC ?? 0),
+      score: Number(c.score ?? 0),
+    }));
   }
 
   await mockDelay();
