@@ -290,9 +290,9 @@ export async function toggleAgenceActif(id) {
 // --- Paramètres généraux (Écran 35) ---
 export function buildPlafondsParRole(parametres) {
   return {
-    caissier: Number(parametres?.plafondRemiseCaissier ?? 3),
-    responsable: Number(parametres?.plafondRemiseResponsable ?? 8),
-    admin: Number(parametres?.plafondRemiseAdmin ?? 12),
+    caissier: Number(parametres?.plafondRemiseCaissier ?? 0),
+    responsable: Number(parametres?.plafondRemiseResponsable ?? 0),
+    admin: Number(parametres?.plafondRemiseAdmin ?? 0),
     magasinier: Number(parametres?.plafondRemiseMagasinier ?? 0),
   };
 }
@@ -321,15 +321,15 @@ export async function getParametres() {
         byKey['reservation.duree_jours'] ?? byKey['duree_reservation_jours'] ?? 7
       ),
       plafondRemiseCaissier: Number(
-        byKey['remise.plafond.caissier'] ?? byKey['plafond_remise_caissier'] ?? 3
+        byKey['remise.plafond.caissier'] ?? byKey['plafond_remise_caissier'] ?? 0
       ),
       plafondRemiseResponsable: Number(
         byKey['remise.plafond.responsable'] ??
           byKey['plafond_remise_responsable'] ??
-          8
+          0
       ),
       plafondRemiseAdmin: Number(
-        byKey['remise.plafond.admin'] ?? byKey['plafond_remise_admin'] ?? 12
+        byKey['remise.plafond.admin'] ?? byKey['plafond_remise_admin'] ?? 0
       ),
       plafondRemiseMagasinier: Number(
         byKey['remise.plafond.magasinier'] ??

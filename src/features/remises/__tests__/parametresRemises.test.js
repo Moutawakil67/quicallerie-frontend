@@ -37,6 +37,21 @@ describe('plafonds de remise dynamiques depuis /api/parametres', () => {
     });
   });
 
+  it('retourne 0 si les clés remise.plafond.* sont absentes de GET /api/parametres', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ data: [] }),
+    });
+
+    const params = await getParametres();
+    expect(buildPlafondsParRole(params)).toEqual({
+      caissier: 0,
+      responsable: 0,
+      admin: 0,
+      magasinier: 0,
+    });
+  });
+
   it('autorise demanderRemise > 12 % si maxPourcentage du backend est 20 %', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,

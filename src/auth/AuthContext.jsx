@@ -6,7 +6,10 @@ import {
   listAgences,
 } from '../features/admin/api';
 import { REMISE_PLAFOND_PAR_ROLE } from '../config/constants';
+import { USE_MOCK } from '../lib/api/client';
 import { ROLES, can } from '../lib/permissions';
+
+const EMPTY_PLAFONDS = { caissier: 0, responsable: 0, admin: 0, magasinier: 0 };
 
 export const AuthContext = createContext(null);
 
@@ -138,7 +141,9 @@ export function AuthProvider({ children }) {
 
   const remisePlafonds = parametres
     ? buildPlafondsParRole(parametres)
-    : REMISE_PLAFOND_PAR_ROLE;
+    : USE_MOCK
+      ? REMISE_PLAFOND_PAR_ROLE
+      : EMPTY_PLAFONDS;
 
   const value = {
     user,
