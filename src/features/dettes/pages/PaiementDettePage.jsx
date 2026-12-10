@@ -65,6 +65,7 @@ export function PaiementDettePage() {
       return;
     }
 
+    const clientId = vente?.clientId;
     setSubmitting(true);
     try {
       const updated = await enregistrerPaiementDette({
@@ -74,9 +75,22 @@ export function PaiementDettePage() {
         reference,
         auteur: user?.nom || 'Caissier',
       });
-      setVente(updated);
+      setVente((prev) =>
+        prev
+          ? {
+              ...prev,
+              montantPaye: updated?.montantPaye ?? Number(prev.montantPaye || 0) + val,
+              soldeRestant:
+                updated?.soldeRestant ?? Math.max(0, Number(prev.soldeRestant || 0) - val),
+            }
+          : prev
+      );
       setSuccess('Paiement enregistré et reste dû mis à jour.');
-      setTimeout(() => navigate(`/clients/${updated.clientId}/dettes`), 500);
+      const targetClientId = updated?.clientId ?? clientId;
+      setTimeout(
+        () => navigate(targetClientId ? `/clients/${targetClientId}/dettes` : `/ventes/${venteId}`),
+        500
+      );
     } catch (err) {
       const norm = normalizeError(err);
       setSubmitError(norm.message);

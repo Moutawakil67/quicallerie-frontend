@@ -35,13 +35,13 @@ export function ClientsListPage() {
     setLoading(true);
     setError('');
     try {
-      setClients(await listClients({ search }));
+      setClients(await listClients({ search, agenceId: activeAgenceId }));
     } catch (err) {
       setError(normalizeError(err).message);
     } finally {
       setLoading(false);
     }
-  }, [search]);
+  }, [search, activeAgenceId]);
 
   useEffect(() => {
     load();

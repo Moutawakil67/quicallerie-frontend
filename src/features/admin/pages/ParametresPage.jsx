@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Save } from 'lucide-react';
+import { useAuth } from '../../../auth/useAuth';
 import { getParametres, updateParametres } from '../api';
 import { normalizeError } from '../../../lib/api/errors';
 import { Button } from '../../../components/ui/Button';
@@ -8,6 +9,7 @@ import { Alert } from '../../../components/ui/Alert';
 import { DataState } from '../../../components/shared/DataState';
 
 export function ParametresPage() {
+  const { refreshParametres } = useAuth();
   const [form, setForm] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -36,6 +38,7 @@ export function ParametresPage() {
     setFeedback(null);
     try {
       await updateParametres(form);
+      await refreshParametres();
       setFeedback({
         type: 'success',
         text: 'Paramètres généraux enregistrés.',

@@ -288,16 +288,54 @@ export async function toggleAgenceActif(id) {
 }
 
 // --- Paramètres généraux (Écran 35) ---
+export function buildPlafondsParRole(parametres) {
+  return {
+    caissier: Number(parametres?.plafondRemiseCaissier ?? 3),
+    responsable: Number(parametres?.plafondRemiseResponsable ?? 8),
+    admin: Number(parametres?.plafondRemiseAdmin ?? 12),
+    magasinier: Number(parametres?.plafondRemiseMagasinier ?? 0),
+  };
+}
+
 export async function getParametres() {
   if (!USE_MOCK) {
-    const list = unwrapList(await apiFetch('/api/parametres'));
-    const byKey = Object.fromEntries(list.map((p) => [p.cle, p.valeur]));
+    const raw = await apiFetch('/api/parametres');
+    const list = unwrapList(raw);
+    const byKey =
+      list.length > 0
+        ? Object.fromEntries(
+            list.map((p) => [String(p.cle || '').toLowerCase(), p.valeur])
+          )
+        : Object.fromEntries(
+            Object.entries(unwrapItem(raw) || {}).map(([k, v]) => [
+              String(k).toLowerCase(),
+              v,
+            ])
+          );
     return {
-      tvaTaux: Number(byKey['tva.taux'] ?? 18),
-      dureeReservationJours: Number(byKey['reservation.duree_jours'] ?? 7),
-      plafondRemiseCaissier: Number(byKey['remise.plafond.CAISSIER'] ?? 3),
-      plafondRemiseResponsable: Number(byKey['remise.plafond.RESPONSABLE'] ?? 8),
-      plafondRemiseAdmin: Number(byKey['remise.plafond.ADMIN'] ?? 12),
+      nomEntreprise: byKey['entreprise.nom'] ?? byKey['nom_entreprise'] ?? '',
+      ifu: byKey['entreprise.ifu'] ?? byKey['ifu'] ?? '',
+      rccm: byKey['entreprise.rccm'] ?? byKey['rccm'] ?? '',
+      tvaTaux: Number(byKey['tva.taux'] ?? byKey['tva_taux'] ?? 18),
+      dureeReservationJours: Number(
+        byKey['reservation.duree_jours'] ?? byKey['duree_reservation_jours'] ?? 7
+      ),
+      plafondRemiseCaissier: Number(
+        byKey['remise.plafond.caissier'] ?? byKey['plafond_remise_caissier'] ?? 3
+      ),
+      plafondRemiseResponsable: Number(
+        byKey['remise.plafond.responsable'] ??
+          byKey['plafond_remise_responsable'] ??
+          8
+      ),
+      plafondRemiseAdmin: Number(
+        byKey['remise.plafond.admin'] ?? byKey['plafond_remise_admin'] ?? 12
+      ),
+      plafondRemiseMagasinier: Number(
+        byKey['remise.plafond.magasinier'] ??
+          byKey['plafond_remise_magasinier'] ??
+          0
+      ),
     };
   }
   await mockDelay();

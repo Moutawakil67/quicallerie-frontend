@@ -35,7 +35,10 @@ export function DevisEditorPage() {
     async function load() {
       setLoading(true);
       try {
-        const [cls, prods] = await Promise.all([listClients(), listProduits()]);
+        const [cls, prods] = await Promise.all([
+          listClients({ withStats: false }),
+          listProduits(),
+        ]);
         setClients(cls);
         setProduits(prods);
         if (cls.length > 0) setClientId(String(cls[0].id));

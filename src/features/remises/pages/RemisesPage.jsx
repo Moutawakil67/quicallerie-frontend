@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Check, X } from 'lucide-react';
 import { useAuth } from '../../../auth/useAuth';
-import { REMISE_PLAFOND_PAR_ROLE, REMISE_STATUTS } from '../../../config/constants';
+import { REMISE_STATUTS } from '../../../config/constants';
 import { listRemises, traiterRemise } from '../api';
 import { formatDateTime } from '../../../lib/format';
 import { normalizeError } from '../../../lib/api/errors';
@@ -12,28 +12,30 @@ import { MoneyText } from '../../../components/shared/MoneyText';
 import { DataState } from '../../../components/shared/DataState';
 
 export function RemisesPage() {
-  const { user, activeAgenceId } = useAuth();
+  const { user, activeAgenceId, remisePlafonds, refreshParametres } = useAuth();
   const [remises, setRemises] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [feedback, setFeedback] = useState(null);
   const [busyId, setBusyId] = useState(null);
 
-  const plafond = REMISE_PLAFOND_PAR_ROLE[user?.role] ?? 0;
+  const plafond = Number(remisePlafonds?.[user?.role] ?? 0);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
-      setRemises(
-        await listRemises(user?.role === 'admin' ? null : activeAgenceId)
-      );
+      const [remisesList] = await Promise.all([
+        listRemises(user?.role === 'admin' ? null : activeAgenceId),
+        refreshParametres(),
+      ]);
+      setRemises(remisesList);
     } catch (err) {
       setError(normalizeError(err).message);
     } finally {
       setLoading(false);
     }
-  }, [user?.role, activeAgenceId]);
+  }, [user?.role, activeAgenceId, refreshParametres]);
 
   useEffect(() => {
     load();
@@ -47,6 +49,7 @@ export function RemisesPage() {
         decision,
         role: user.role,
         auteur: user.nom,
+        plafond,
       });
       setFeedback({
         type: 'success',

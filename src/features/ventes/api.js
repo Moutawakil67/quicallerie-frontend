@@ -8,6 +8,7 @@ import {
   readMockDb,
   writeMockDb,
 } from '../../lib/api/mockDb';
+import { demanderRemise, traiterRemise } from '../remises/api';
 
 export async function listVentes({ agenceId, statut = '', date = '', mode = '' } = {}) {
   if (!USE_MOCK) {
@@ -52,9 +53,18 @@ export async function createVente({
   modePaiement = 'especes',
   operateurMomo = '',
   referencePaiement = '',
+  remiseId = null,
   remisePourcent = 0,
   remiseApprouvee = false,
+  autoApproveRemise = false,
+  remiseMotif = '',
+  remiseMontant = null,
+  montantBrut = null,
+  plafondRole = null,
+  maxPlafond = null,
   montantPaye = null,
+  modeAcompte = 'especes',
+  referenceAcompte = '',
   dateEcheance = null,
   lignes,
 }) {
@@ -78,20 +88,78 @@ export async function createVente({
   }
 
   const pct = Number(remisePourcent || 0);
-  const plafondRole = REMISE_PLAFOND_PAR_ROLE[role] ?? 3;
-  if (pct < 0 || pct > 12) {
-    throw new ApiError('La remise ne peut pas dépasser le plafond maximal de 12 % (R10).', {
-      status: 422,
-    });
-  }
-  if (pct > plafondRole && !remiseApprouvee) {
+  const hasApprovedRemise = Boolean(remiseApprouvee || remiseId);
+  const effectivePlafond =
+    plafondRole != null ? Number(plafondRole) : (REMISE_PLAFOND_PAR_ROLE[role] ?? 3);
+  const effectiveMax =
+    maxPlafond != null
+      ? Number(maxPlafond)
+      : Math.max(REMISE_PLAFOND_PAR_ROLE.admin ?? 12, effectivePlafond);
+  if (pct < 0 || (!remiseId && pct > effectiveMax)) {
     throw new ApiError(
-      `Remise supérieure à votre plafond (${plafondRole} %). Approbation requise (R10).`,
+      `La remise ne peut pas dépasser le plafond maximal de ${effectiveMax} % (R10).`,
+      { status: 422 }
+    );
+  }
+  if (pct > effectivePlafond && !hasApprovedRemise) {
+    throw new ApiError(
+      `Remise supérieure à votre plafond (${effectivePlafond} %). Approbation requise (R10).`,
       { status: 422 }
     );
   }
 
+  const acompte =
+    modePaiement === 'credit' ? Math.round(Number(montantPaye || 0)) : 0;
+  if (modePaiement === 'credit') {
+    if (!Number.isFinite(acompte) || acompte < 0) {
+      throw new ApiError("Le montant de l'acompte est invalide.", { status: 422 });
+    }
+    if (montantBrut != null) {
+      const remiseEstimee =
+        remiseMontant != null
+          ? Number(remiseMontant)
+          : Math.round((Number(montantBrut) * pct) / 100);
+      const netEstime = Math.max(0, Number(montantBrut) - remiseEstimee);
+      if (acompte > netEstime) {
+        throw new ApiError("L'acompte ne peut pas dépasser le total de la vente (R11).", {
+          status: 422,
+        });
+      }
+    }
+    if (acompte > 0 && modeAcompte === 'momo' && !String(referenceAcompte || '').trim()) {
+      throw new ApiError("La référence Mobile Money de l'acompte est obligatoire.", {
+        status: 422,
+      });
+    }
+  }
+
   if (!USE_MOCK) {
+    let effectiveRemiseId = remiseId ? Number(remiseId) : null;
+
+    if (!effectiveRemiseId && pct > 0 && autoApproveRemise) {
+      const brutEstime =
+        montantBrut != null
+          ? Number(montantBrut)
+          : remiseMontant != null && pct > 0
+            ? Math.round((Number(remiseMontant) * 100) / pct)
+            : 0;
+      const createdRemise = await demanderRemise({
+        agenceId,
+        demandeur: caissierNom,
+        montantBrut: brutEstime,
+        pourcentage: pct,
+        motif: String(remiseMotif || '').trim() || 'Remise caisse',
+        maxPourcentage: effectiveMax,
+      });
+      await traiterRemise(createdRemise.id, {
+        decision: 'approuvee',
+        role,
+        auteur: caissierNom,
+        plafond: effectivePlafond,
+      });
+      effectiveRemiseId = createdRemise.id;
+    }
+
     const modeApi =
       modePaiement === 'momo'
         ? 'MOBILE_MONEY'
@@ -104,6 +172,7 @@ export async function createVente({
       body: JSON.stringify({
         agence_id: agenceId ? Number(agenceId) : null,
         client_id: clientId ? Number(clientId) : null,
+        remise_id: effectiveRemiseId,
         mode_paiement: modeApi,
         reference_mobile_money: referencePaiement || null,
         date_echeance: dateEcheance || null,
@@ -114,7 +183,33 @@ export async function createVente({
         })),
       }),
     });
-    return mapVente(unwrapItem(res));
+    const createdItem = unwrapItem(res);
+
+    if (
+      modeApi === 'CREDIT' &&
+      acompte > 0 &&
+      (!Array.isArray(createdItem?.paiements) || createdItem.paiements.length === 0)
+    ) {
+      const modeAcompteApi = modeAcompte === 'momo' ? 'MOBILE_MONEY' : 'ESPECES';
+      try {
+        const paiementRes = await apiFetch(`/api/ventes/${createdItem.id}/paiements`, {
+          method: 'POST',
+          body: JSON.stringify({
+            montant: acompte,
+            mode: modeAcompteApi,
+            reference: String(referenceAcompte || '').trim() || 'Acompte caisse',
+          }),
+        });
+        createdItem.paiements = [unwrapItem(paiementRes)];
+      } catch (err) {
+        throw new ApiError(
+          `Vente ${createdItem.numero || `#${createdItem.id}`} créée, mais l'acompte de ${acompte} FCFA n'a pas pu être enregistré : ${err.message}`,
+          { status: err.status || 422 }
+        );
+      }
+    }
+
+    return mapVente(createdItem);
   }
 
   await mockDelay();
@@ -158,8 +253,18 @@ export async function createVente({
     });
   }
 
-  const remiseMontant = Math.round((totalBrut * pct) / 100);
-  const total = Math.max(0, totalBrut - remiseMontant);
+  let appliedRemiseMontant = Math.round((totalBrut * pct) / 100);
+  if (remiseId) {
+    const approved = (db.remises || []).find((r) => r.id === Number(remiseId));
+    if (approved) {
+      appliedRemiseMontant = Math.min(
+        Number(approved.montantRemise ?? appliedRemiseMontant),
+        totalBrut
+      );
+      approved.statut = 'utilisee';
+    }
+  }
+  const total = Math.max(0, totalBrut - appliedRemiseMontant);
 
   let paye = total;
   let soldeRestant = 0;
@@ -202,8 +307,9 @@ export async function createVente({
     modePaiement,
     operateurMomo: modePaiement === 'momo' ? operateurMomo : '',
     referencePaiement: modePaiement === 'momo' ? referencePaiement.trim() : '',
+    remiseId: remiseId ? Number(remiseId) : null,
     remisePourcent: pct,
-    remiseMontant,
+    remiseMontant: appliedRemiseMontant,
     statut: 'validee',
     totalBrut,
     total,
@@ -217,8 +323,8 @@ export async function createVente({
             {
               id: 1,
               montant: paye,
-              mode: 'especes',
-              reference: 'Acompte caisse',
+              mode: modeAcompte === 'momo' ? 'momo' : 'especes',
+              reference: String(referenceAcompte || '').trim() || 'Acompte caisse',
               date: nowIso,
               auteur: caissierNom,
             },

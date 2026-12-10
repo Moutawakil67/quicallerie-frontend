@@ -79,6 +79,15 @@ export function mapVente(v) {
     : [];
 
   const total = Number(v.montant_total ?? v.total ?? 0);
+  const remiseMontant = Number(v.montant_remise ?? v.remiseMontant ?? 0);
+  const totalBrut = Number(v.montant_brut ?? v.totalBrut ?? total);
+  const remisePourcent = Number(
+    v.remise?.pourcentage ??
+      v.remisePourcent ??
+      (totalBrut > 0 && remiseMontant > 0
+        ? Math.round((remiseMontant / totalBrut) * 10000) / 100
+        : 0)
+  );
   const montantPaye =
     mode === 'credit'
       ? paiements.reduce((s, p) => s + p.montant, 0)
@@ -90,11 +99,13 @@ export function mapVente(v) {
     agenceId: v.agence_id ?? v.agenceId,
     clientId: v.client_id ?? v.clientId ?? null,
     clientNom: v.client?.nom ?? v.clientNom ?? 'Client comptoir',
+    remiseId: v.remise_id ?? v.remiseId ?? null,
+    remisePourcent,
     modePaiement: mode,
     referencePaiement: v.reference_mobile_money ?? v.referencePaiement ?? '',
-    remiseMontant: Number(v.montant_remise ?? v.remiseMontant ?? 0),
+    remiseMontant,
     statut: String(v.statut ?? 'VALIDEE').toLowerCase(),
-    totalBrut: Number(v.montant_brut ?? v.totalBrut ?? total),
+    totalBrut,
     total,
     montantPaye,
     soldeRestant: v.statut === 'ANNULEE' ? 0 : Math.max(0, total - montantPaye),

@@ -53,9 +53,12 @@ export const MOVEMENT_MOTIFS = [
 ];
 
 export const PERTE_RETOUR_TYPES = [
-  { value: 'perte', label: 'Perte / avarie (sortie stock)', impact: -1 },
-  { value: 'retour_client', label: 'Retour client (entrée stock)', impact: 1 },
-  { value: 'retour_fournisseur', label: 'Retour fournisseur (sortie stock)', impact: -1 },
+  { value: 'CASSE', label: 'Perte — Casse / avarie (sortie stock)', impact: -1 },
+  { value: 'VOL', label: 'Perte — Manquant / vol (sortie stock)', impact: -1 },
+  { value: 'PEREMPTION', label: 'Perte — Péremption / lot abîmé (sortie stock)', impact: -1 },
+  { value: 'AUTRE', label: 'Perte — Autre motif (sortie stock)', impact: -1 },
+  { value: 'CLIENT', label: 'Retour client (entrée stock)', impact: 1 },
+  { value: 'FOURNISSEUR', label: 'Retour fournisseur (sortie stock)', impact: -1 },
 ];
 
 export const DEVIS_STATUTS = {

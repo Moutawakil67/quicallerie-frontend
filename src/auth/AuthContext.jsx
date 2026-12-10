@@ -1,6 +1,11 @@
 import { createContext, useCallback, useEffect, useState } from 'react';
 import * as authApi from '../features/auth/api';
-import { listAgences } from '../features/admin/api';
+import {
+  buildPlafondsParRole,
+  getParametres,
+  listAgences,
+} from '../features/admin/api';
+import { REMISE_PLAFOND_PAR_ROLE } from '../config/constants';
 import { ROLES, can } from '../lib/permissions';
 
 export const AuthContext = createContext(null);
@@ -27,6 +32,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => authApi.getSavedSession());
   const [agences, setAgences] = useState([]);
   const [agencesLoading, setAgencesLoading] = useState(false);
+  const [parametres, setParametres] = useState(null);
   const [activeAgenceId, setActiveAgenceId] = useState(() => {
     const saved = authApi.getSavedSession();
     return readStoredAgenceId() || saved?.agenceId || null;
@@ -68,13 +74,29 @@ export function AuthProvider({ children }) {
     }
   }, [user]);
 
+  const refreshParametres = useCallback(async (sessionUser = user) => {
+    if (!sessionUser) {
+      setParametres(null);
+      return null;
+    }
+    try {
+      const params = await getParametres();
+      setParametres(params);
+      return params;
+    } catch {
+      return null;
+    }
+  }, [user]);
+
   useEffect(() => {
     if (user) {
       refreshAgences(user);
+      refreshParametres(user);
     } else {
       setAgences([]);
+      setParametres(null);
     }
-  }, [user, refreshAgences]);
+  }, [user, refreshAgences, refreshParametres]);
 
   async function login(credentials) {
     const loggedUser = await authApi.login(credentials);
@@ -89,6 +111,7 @@ export function AuthProvider({ children }) {
     await authApi.logout();
     setUser(null);
     setAgences([]);
+    setParametres(null);
     setActiveAgenceId(null);
     writeStoredAgenceId(null);
   }
@@ -113,6 +136,10 @@ export function AuthProvider({ children }) {
       ? { id: effectiveAgenceId, nom: user.agenceNom, actif: true }
       : null);
 
+  const remisePlafonds = parametres
+    ? buildPlafondsParRole(parametres)
+    : REMISE_PLAFOND_PAR_ROLE;
+
   const value = {
     user,
     isAuthenticated: Boolean(user),
@@ -120,6 +147,9 @@ export function AuthProvider({ children }) {
     activeAgences,
     agencesLoading,
     refreshAgences,
+    parametres,
+    remisePlafonds,
+    refreshParametres,
     activeAgenceId: effectiveAgenceId,
     activeAgence,
     changeAgence,

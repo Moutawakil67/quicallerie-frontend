@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   enregistrerPaiementDette,
   getClientDetail,
@@ -7,8 +7,15 @@ import {
 import { resetMockDb } from '../../../lib/api/mockDb';
 
 describe('clients & dettes (R11, CDC §7.2)', () => {
+  const originalFetch = globalThis.fetch;
+
   beforeEach(() => {
     resetMockDb();
+  });
+
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+    vi.restoreAllMocks();
   });
 
   it('refuse un paiement superieur au reste du et met a jour le solde sinon (R11)', async () => {
@@ -35,11 +42,41 @@ describe('clients & dettes (R11, CDC §7.2)', () => {
     expect(fiche.resteDu).toBe(25000);
   });
 
-  it('retourne le classement top 10 avec les 3 composantes A, B, C', async () => {
+  it('retourne le classement top 10 depuis GET /api/clients/top10 avec A, B, C, montantTotal et frequence', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        data: [
+          {
+            client_id: 7,
+            nom: 'BTP Horizons',
+            telephone: '97001122',
+            type: 'ENTREPRENEUR',
+            montant_total: 1250000,
+            frequence: 8,
+            composante_a: 100,
+            composante_b: 80,
+            composante_c: 100,
+            score: 94,
+          },
+        ],
+      }),
+    });
+
     const top = await getTop10Clients(1);
-    expect(top.length).toBeGreaterThan(0);
-    expect(top[0]).toHaveProperty('critereA');
-    expect(top[0]).toHaveProperty('critereB');
-    expect(top[0]).toHaveProperty('critereC');
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      expect.stringMatching(/\/api\/clients\/top10\?agence_id=1$/),
+      expect.any(Object)
+    );
+    expect(top[0]).toMatchObject({
+      id: 7,
+      nom: 'BTP Horizons',
+      montantTotal: 1250000,
+      frequence: 8,
+      critereA: 100,
+      critereB: 80,
+      critereC: 100,
+      score: 94,
+    });
   });
 });

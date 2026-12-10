@@ -44,7 +44,7 @@ export function TopClientsPage() {
             <span>Top 10 Clients Fidélité</span>
           </h1>
           <p className="text-sm text-slate-600">
-            Score = 40 % Montant + 30 % Fréquence + 30 % Fiabilité •{' '}
+            Classement fidélité calculé par le serveur (12 derniers mois) •{' '}
             <strong>{isAdmin && national ? 'National (Toutes agences)' : activeAgence?.nom}</strong>
           </p>
         </div>
@@ -81,12 +81,13 @@ export function TopClientsPage() {
                 <div>
                   <p className="text-base font-extrabold text-brand-primary">{c.nom}</p>
                   <p className="text-xs text-slate-600">
-                    A: {c.critereA} • B: {c.critereB} • C: {c.critereC} ({c.nbVentes12Mois} ventes)
+                    A: {c.critereA} • B: {c.critereB} • C: {c.critereC} ({c.frequence}{' '}
+                    {c.frequence > 1 ? 'ventes' : 'vente'})
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <MoneyText amount={c.montant12Mois} />
+                <MoneyText amount={c.montantTotal} />
                 <Badge tone="success">{c.score} / 100</Badge>
               </div>
             </Link>

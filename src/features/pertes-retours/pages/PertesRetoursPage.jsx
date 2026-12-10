@@ -20,7 +20,7 @@ export function PertesRetoursPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const [type, setType] = useState('perte');
+  const [type, setType] = useState(PERTE_RETOUR_TYPES[0].value);
   const [produitId, setProduitId] = useState('');
   const [quantite, setQuantite] = useState('1');
   const [motif, setMotif] = useState('');
@@ -161,7 +161,7 @@ export function PertesRetoursPage() {
                     {item.produitNom}
                   </p>
                   <p className="text-xs text-slate-600">
-                    {typeInfo?.label} • {item.motif}
+                    {typeInfo?.label || item.type} • {item.motif}
                   </p>
                   <p className="text-xs text-slate-500">
                     Par {item.auteur} • {formatDateTime(item.createdAt)}
