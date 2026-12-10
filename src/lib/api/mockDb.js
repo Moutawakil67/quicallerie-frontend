@@ -1,7 +1,34 @@
-import { DEFAULT_AGENCIES, ROLES } from '../../config/constants';
+import { ROLES } from '../../config/constants';
 
 const STORAGE_KEY = 'quincaillerie_pro_mock_db_v3';
 let memoryStore = null;
+
+const MOCK_SEED_AGENCIES = [
+  {
+    id: 1,
+    nom: 'Dépôt Akpakpa (Principal)',
+    ville: 'Cotonou',
+    adresse: 'Zone Industrielle Akpakpa',
+    telephone: '+229 21 30 00 01',
+    actif: true,
+  },
+  {
+    id: 2,
+    nom: 'Agence Cadjèhoun',
+    ville: 'Cotonou',
+    adresse: 'Boulevard de la Marina, Cadjèhoun',
+    telephone: '+229 21 30 00 02',
+    actif: true,
+  },
+  {
+    id: 3,
+    nom: 'Dépôt Parakou',
+    ville: 'Parakou',
+    adresse: 'Route de Malanville, Parakou',
+    telephone: '+229 23 61 00 03',
+    actif: true,
+  },
+];
 
 function createSeedData() {
   const now = new Date();
@@ -13,7 +40,7 @@ function createSeedData() {
     new Date(now.getTime() - days * 24 * 3600 * 1000).toISOString().slice(0, 10);
 
   return {
-    agences: DEFAULT_AGENCIES,
+    agences: MOCK_SEED_AGENCIES.map((a) => ({ ...a })),
     parametres: {
       nomEntreprise: 'Quincaillerie Pro Bénin',
       ifu: '3202612345678',

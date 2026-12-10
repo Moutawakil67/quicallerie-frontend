@@ -4,7 +4,6 @@ import { Plus, Search, Pencil, Power, ArrowLeftRight } from 'lucide-react';
 import { useAuth } from '../../../auth/useAuth';
 import { listCategories, listProduits, toggleProduitActif } from '../api';
 import { normalizeError } from '../../../lib/api/errors';
-import { DEFAULT_AGENCIES } from '../../../config/constants';
 import { Button } from '../../../components/ui/Button';
 import { Input } from '../../../components/ui/Input';
 import { Select } from '../../../components/ui/Select';
@@ -16,7 +15,7 @@ import { StatusBadge } from '../../../components/shared/StatusBadge';
 import { DataState } from '../../../components/shared/DataState';
 
 export function ProduitsListPage() {
-  const { activeAgenceId, can } = useAuth();
+  const { agences, activeAgenceId, can } = useAuth();
   const canEdit = can('produits.editer');
   const canMove = can('stock.mouvement');
 
@@ -75,8 +74,8 @@ export function ProduitsListPage() {
   }
 
   function findOtherAgencyWithStock(produit) {
-    const other = DEFAULT_AGENCIES.find(
-      (a) => a.id !== activeAgenceId && Number(produit.stocks?.[a.id] ?? 0) > 0
+    const other = agences.find(
+      (a) => a.actif && a.id !== activeAgenceId && Number(produit.stocks?.[a.id] ?? 0) > 0
     );
     return other ? `${other.nom} (${produit.stocks[other.id]} ${produit.unite})` : null;
   }

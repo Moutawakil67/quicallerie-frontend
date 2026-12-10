@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Plus, Pencil, Power } from 'lucide-react';
 import { useAuth } from '../../../auth/useAuth';
-import { DEFAULT_AGENCIES, ROLE_LABELS, ROLES } from '../../../config/constants';
+import { ROLE_LABELS, ROLES } from '../../../config/constants';
 import {
   createUtilisateur,
+  listAgences,
   listUtilisateurs,
   toggleUtilisateurActif,
   updateUtilisateur,
@@ -24,12 +25,13 @@ const EMPTY_FORM = {
   email: '',
   motDePasse: '',
   role: ROLES.CAISSIER,
-  agenceId: '1',
+  agenceId: '',
 };
 
 export function UtilisateursPage() {
   const { user: currentUser } = useAuth();
   const [users, setUsers] = useState([]);
+  const [agences, setAgences] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [feedback, setFeedback] = useState(null);
@@ -47,7 +49,12 @@ export function UtilisateursPage() {
     setLoading(true);
     setError('');
     try {
-      setUsers(await listUtilisateurs());
+      const [usersList, agencesList] = await Promise.all([
+        listUtilisateurs(),
+        listAgences(),
+      ]);
+      setUsers(usersList);
+      setAgences(agencesList);
     } catch (err) {
       setError(normalizeError(err).message);
     } finally {
@@ -61,7 +68,11 @@ export function UtilisateursPage() {
 
   function openCreate() {
     setEditing(null);
-    setForm(EMPTY_FORM);
+    const firstActive = agences.find((a) => a.actif) || agences[0];
+    setForm({
+      ...EMPTY_FORM,
+      agenceId: firstActive ? String(firstActive.id) : '',
+    });
     setFieldErrors({});
     setFormOpen(true);
   }
@@ -73,7 +84,7 @@ export function UtilisateursPage() {
       email: u.email,
       motDePasse: '',
       role: u.role,
-      agenceId: String(u.agenceId),
+      agenceId: u.agenceId ? String(u.agenceId) : '',
     });
     setFieldErrors({});
     setFormOpen(true);
@@ -251,11 +262,14 @@ export function UtilisateursPage() {
             onChange={(e) => setForm({ ...form, agenceId: e.target.value })}
             error={fieldErrors.agenceId}
           >
-            {DEFAULT_AGENCIES.map((a) => (
-              <option key={a.id} value={a.id}>
-                {a.nom}
-              </option>
-            ))}
+            <option value="">Sélectionner une agence...</option>
+            {agences
+              .filter((a) => a.actif || a.id === Number(form.agenceId))
+              .map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.nom}{!a.actif ? ' (désactivée)' : ''}
+                </option>
+              ))}
           </Select>
 
           <div className="flex justify-end gap-2 pt-2">

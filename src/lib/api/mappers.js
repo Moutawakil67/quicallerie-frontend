@@ -6,10 +6,29 @@ export function unwrapList(res) {
 }
 
 export function unwrapItem(res) {
-  if (res && typeof res === 'object' && 'data' in res && !Array.isArray(res.data)) {
-    return res.data;
+  if (res && typeof res === 'object') {
+    if ('data' in res && res.data && typeof res.data === 'object' && !Array.isArray(res.data)) {
+      return res.data;
+    }
+    if ('agence' in res && res.agence && typeof res.agence === 'object' && !Array.isArray(res.agence)) {
+      return res.agence;
+    }
   }
   return res;
+}
+
+export function mapAgence(a) {
+  if (!a) return null;
+  return {
+    id: a.id,
+    nom: a.nom ?? '',
+    code: a.code ?? '',
+    ville: a.ville ?? '',
+    adresse: a.adresse ?? '',
+    telephone: a.telephone ?? '',
+    actif: Boolean(a.actif ?? true),
+    estPrincipal: Boolean(a.est_principal ?? a.estPrincipal ?? false),
+  };
 }
 
 export function mapProduit(p) {

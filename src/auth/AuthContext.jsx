@@ -1,43 +1,125 @@
-import { createContext, useState } from 'react';
+import { createContext, useCallback, useEffect, useState } from 'react';
 import * as authApi from '../features/auth/api';
+import { listAgences } from '../features/admin/api';
 import { ROLES, can } from '../lib/permissions';
-import { DEFAULT_AGENCIES } from '../config/constants';
 
 export const AuthContext = createContext(null);
 
+const ACTIVE_AGENCE_STORAGE_KEY = 'quincaillerie_active_agence_id';
+
+function readStoredAgenceId() {
+  if (typeof localStorage === 'undefined') return null;
+  const raw = localStorage.getItem(ACTIVE_AGENCE_STORAGE_KEY);
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+}
+
+function writeStoredAgenceId(agenceId) {
+  if (typeof localStorage === 'undefined') return;
+  if (agenceId) {
+    localStorage.setItem(ACTIVE_AGENCE_STORAGE_KEY, String(agenceId));
+  } else {
+    localStorage.removeItem(ACTIVE_AGENCE_STORAGE_KEY);
+  }
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => authApi.getSavedSession());
+  const [agences, setAgences] = useState([]);
+  const [agencesLoading, setAgencesLoading] = useState(false);
   const [activeAgenceId, setActiveAgenceId] = useState(() => {
     const saved = authApi.getSavedSession();
-    return saved?.agenceId || 1;
+    return readStoredAgenceId() || saved?.agenceId || null;
   });
+
+  const refreshAgences = useCallback(async (sessionUser = user) => {
+    if (!sessionUser) {
+      setAgences([]);
+      return [];
+    }
+    setAgencesLoading(true);
+    try {
+      const list = await listAgences();
+      setAgences(list);
+      const actives = list.filter((a) => a.actif);
+      const fallbackId = actives[0]?.id ?? list[0]?.id ?? null;
+
+      if (sessionUser.role === ROLES.ADMIN) {
+        setActiveAgenceId((prev) => {
+          const valid = actives.some((a) => a.id === Number(prev)) || list.some((a) => a.id === Number(prev));
+          const nextId = valid && prev ? Number(prev) : fallbackId;
+          writeStoredAgenceId(nextId);
+          return nextId;
+        });
+      } else {
+        const userAgId = sessionUser.agenceId ?? fallbackId;
+        setActiveAgenceId(userAgId);
+      }
+      return list;
+    } catch {
+      if (sessionUser.agenceId) {
+        const fallback = [{ id: sessionUser.agenceId, nom: sessionUser.agenceNom || 'Mon agence', actif: true }];
+        setAgences(fallback);
+        return fallback;
+      }
+      return [];
+    } finally {
+      setAgencesLoading(false);
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (user) {
+      refreshAgences(user);
+    } else {
+      setAgences([]);
+    }
+  }, [user, refreshAgences]);
 
   async function login(credentials) {
     const loggedUser = await authApi.login(credentials);
     setUser(loggedUser);
-    setActiveAgenceId(loggedUser.agenceId || 1);
+    const initialAgenceId = loggedUser.agenceId || readStoredAgenceId() || null;
+    setActiveAgenceId(initialAgenceId);
+    writeStoredAgenceId(initialAgenceId);
     return loggedUser;
   }
 
   async function logout() {
     await authApi.logout();
     setUser(null);
+    setAgences([]);
+    setActiveAgenceId(null);
+    writeStoredAgenceId(null);
   }
 
   function changeAgence(agenceId) {
     if (!user || user.role !== ROLES.ADMIN) return;
-    setActiveAgenceId(Number(agenceId));
+    const nextId = Number(agenceId);
+    if (!Number.isFinite(nextId) || nextId <= 0) return;
+    setActiveAgenceId(nextId);
+    writeStoredAgenceId(nextId);
   }
 
+  const activeAgences = agences.filter((a) => a.actif);
   const effectiveAgenceId =
-    user?.role === ROLES.ADMIN ? activeAgenceId : user?.agenceId || 1;
+    user?.role === ROLES.ADMIN
+      ? activeAgenceId ?? activeAgences[0]?.id ?? agences[0]?.id ?? null
+      : user?.agenceId ?? activeAgences[0]?.id ?? null;
 
   const activeAgence =
-    DEFAULT_AGENCIES.find((a) => a.id === effectiveAgenceId) || DEFAULT_AGENCIES[0];
+    agences.find((a) => a.id === effectiveAgenceId) ||
+    (user?.agenceNom && effectiveAgenceId
+      ? { id: effectiveAgenceId, nom: user.agenceNom, actif: true }
+      : null);
 
   const value = {
     user,
     isAuthenticated: Boolean(user),
+    agences,
+    activeAgences,
+    agencesLoading,
+    refreshAgences,
     activeAgenceId: effectiveAgenceId,
     activeAgence,
     changeAgence,

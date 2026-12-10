@@ -1,7 +1,7 @@
 import { ROLES } from '../../config/constants';
 import { USE_MOCK, apiFetch, mockDelay } from '../../lib/api/client';
 import { ApiError } from '../../lib/api/errors';
-import { unwrapItem, unwrapList } from '../../lib/api/mappers';
+import { unwrapItem, unwrapList, mapAgence } from '../../lib/api/mappers';
 import { nextId, readMockDb, writeMockDb } from '../../lib/api/mockDb';
 
 const ROLE_TO_ID = { admin: 1, responsable: 2, caissier: 3, magasinier: 4 };
@@ -163,21 +163,51 @@ export async function toggleUtilisateurActif(id, currentUserId) {
 }
 
 // --- Agences (Écrans 33a / 33b, R8) ---
+export function validateAgence(data) {
+  const errors = {};
+  if (!String(data?.nom || '').trim()) {
+    errors.nom = "Le nom de l'agence est obligatoire.";
+  }
+  if (!String(data?.ville || '').trim()) {
+    errors.ville = 'La ville est obligatoire.';
+  }
+  return errors;
+}
+
 export async function listAgences() {
-  if (!USE_MOCK) return unwrapList(await apiFetch('/api/agences'));
+  if (!USE_MOCK) return unwrapList(await apiFetch('/api/agences')).map(mapAgence);
   await mockDelay();
-  return readMockDb().agences || [];
+  return (readMockDb().agences || []).map(mapAgence);
+}
+
+export async function getAgence(id) {
+  if (!USE_MOCK) return mapAgence(unwrapItem(await apiFetch(`/api/agences/${id}`)));
+  await mockDelay();
+  const agence = (readMockDb().agences || []).find((a) => a.id === Number(id));
+  if (!agence) throw new ApiError('Agence introuvable.', { status: 404 });
+  return mapAgence(agence);
 }
 
 export async function createAgence(payload) {
-  if (!String(payload.nom || '').trim() || !String(payload.ville || '').trim()) {
-    throw new ApiError('Nom et ville obligatoires.', { status: 422 });
+  const fieldErrors = validateAgence(payload);
+  if (Object.keys(fieldErrors).length > 0) {
+    throw new ApiError('Nom et ville obligatoires.', { status: 422, fieldErrors });
   }
   if (!USE_MOCK) {
-    return unwrapItem(await apiFetch('/api/agences', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    }));
+    return mapAgence(
+      unwrapItem(
+        await apiFetch('/api/agences', {
+          method: 'POST',
+          body: JSON.stringify({
+            nom: payload.nom.trim(),
+            ville: payload.ville.trim(),
+            adresse: String(payload.adresse || '').trim() || null,
+            telephone: String(payload.telephone || '').trim() || null,
+            ...(payload.code ? { code: String(payload.code).trim() } : {}),
+          }),
+        })
+      )
+    );
   }
   await mockDelay();
   const db = readMockDb();
@@ -191,18 +221,29 @@ export async function createAgence(payload) {
   };
   db.agences.push(agence);
   writeMockDb(db);
-  return agence;
+  return mapAgence(agence);
 }
 
 export async function updateAgence(id, payload) {
-  if (!String(payload.nom || '').trim() || !String(payload.ville || '').trim()) {
-    throw new ApiError('Nom et ville obligatoires.', { status: 422 });
+  const fieldErrors = validateAgence(payload);
+  if (Object.keys(fieldErrors).length > 0) {
+    throw new ApiError('Nom et ville obligatoires.', { status: 422, fieldErrors });
   }
   if (!USE_MOCK) {
-    return unwrapItem(await apiFetch(`/api/agences/${id}`, {
-      method: 'PUT',
-      body: JSON.stringify(payload),
-    }));
+    return mapAgence(
+      unwrapItem(
+        await apiFetch(`/api/agences/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify({
+            nom: payload.nom.trim(),
+            ville: payload.ville.trim(),
+            adresse: String(payload.adresse || '').trim() || null,
+            telephone: String(payload.telephone || '').trim() || null,
+            ...(payload.code ? { code: String(payload.code).trim() } : {}),
+          }),
+        })
+      )
+    );
   }
   await mockDelay();
   const db = readMockDb();
@@ -213,18 +254,37 @@ export async function updateAgence(id, payload) {
   agence.adresse = String(payload.adresse || '').trim();
   agence.telephone = String(payload.telephone || '').trim();
   writeMockDb(db);
-  return agence;
+  return mapAgence(agence);
+}
+
+export async function desactiverAgence(id) {
+  if (!USE_MOCK) {
+    return mapAgence(
+      unwrapItem(await apiFetch(`/api/agences/${id}/desactiver`, { method: 'PATCH' }))
+    );
+  }
+  await mockDelay();
+  const db = readMockDb();
+  const agence = db.agences.find((a) => a.id === Number(id));
+  if (!agence) throw new ApiError('Agence introuvable.', { status: 404 });
+  agence.actif = false;
+  writeMockDb(db);
+  return mapAgence(agence);
 }
 
 export async function toggleAgenceActif(id) {
-  if (!USE_MOCK) return unwrapItem(await apiFetch(`/api/agences/${id}/toggle`, { method: 'PATCH' }));
+  if (!USE_MOCK) {
+    return mapAgence(
+      unwrapItem(await apiFetch(`/api/agences/${id}/toggle`, { method: 'PATCH' }))
+    );
+  }
   await mockDelay();
   const db = readMockDb();
   const agence = db.agences.find((a) => a.id === Number(id));
   if (!agence) throw new ApiError('Agence introuvable.', { status: 404 });
   agence.actif = !agence.actif;
   writeMockDb(db);
-  return agence;
+  return mapAgence(agence);
 }
 
 // --- Paramètres généraux (Écran 35) ---

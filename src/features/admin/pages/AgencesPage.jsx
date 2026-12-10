@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Plus, Pencil, Power } from 'lucide-react';
+import { useAuth } from '../../../auth/useAuth';
 import {
   createAgence,
+  desactiverAgence,
+  getAgence,
   listAgences,
   toggleAgenceActif,
   updateAgence,
+  validateAgence,
 } from '../api';
 import { normalizeError } from '../../../lib/api/errors';
 import { Button } from '../../../components/ui/Button';
@@ -17,6 +21,7 @@ import { DataState } from '../../../components/shared/DataState';
 const EMPTY = { nom: '', ville: '', adresse: '', telephone: '' };
 
 export function AgencesPage() {
+  const { refreshAgences } = useAuth();
   const [agences, setAgences] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -25,6 +30,7 @@ export function AgencesPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState(EMPTY);
+  const [fieldErrors, setFieldErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
 
   const [confirmTarget, setConfirmTarget] = useState(null);
@@ -49,24 +55,47 @@ export function AgencesPage() {
   function openCreate() {
     setEditing(null);
     setForm(EMPTY);
+    setFieldErrors({});
     setFormOpen(true);
   }
 
-  function openEdit(a) {
+  async function openEdit(a) {
     setEditing(a);
     setForm({
-      nom: a.nom,
-      ville: a.ville,
+      nom: a.nom || '',
+      ville: a.ville || '',
       adresse: a.adresse || '',
       telephone: a.telephone || '',
     });
+    setFieldErrors({});
     setFormOpen(true);
+    try {
+      const fresh = await getAgence(a.id);
+      if (fresh) {
+        setEditing(fresh);
+        setForm({
+          nom: fresh.nom || '',
+          ville: fresh.ville || '',
+          adresse: fresh.adresse || '',
+          telephone: fresh.telephone || '',
+        });
+      }
+    } catch {
+      // Garde les données de la liste si la fiche détaillée échoue
+    }
   }
 
   async function handleSave(e) {
     e.preventDefault();
+    const validation = validateAgence(form);
+    if (Object.keys(validation).length > 0) {
+      setFieldErrors(validation);
+      return;
+    }
+
     setSubmitting(true);
     setFeedback(null);
+    setFieldErrors({});
     try {
       if (editing) {
         await updateAgence(editing.id, form);
@@ -76,9 +105,11 @@ export function AgencesPage() {
         setFeedback({ type: 'success', text: 'Nouvelle agence créée.' });
       }
       setFormOpen(false);
-      await load();
+      await Promise.all([load(), refreshAgences()]);
     } catch (err) {
-      setFeedback({ type: 'error', text: normalizeError(err).message });
+      const norm = normalizeError(err);
+      setFieldErrors(norm.fieldErrors || {});
+      setFeedback({ type: 'error', text: norm.message });
     } finally {
       setSubmitting(false);
     }
@@ -87,14 +118,19 @@ export function AgencesPage() {
   async function handleConfirmToggle() {
     if (!confirmTarget) return;
     setToggling(true);
+    setFeedback(null);
     try {
-      const updated = await toggleAgenceActif(confirmTarget.id);
+      const updated = confirmTarget.actif
+        ? await desactiverAgence(confirmTarget.id)
+        : await toggleAgenceActif(confirmTarget.id);
+      const nom = updated?.nom || confirmTarget.nom;
+      const isActif = updated?.actif ?? !confirmTarget.actif;
       setFeedback({
         type: 'success',
-        text: `${updated.nom} ${updated.actif ? 'réactivée' : 'désactivée'} (R8).`,
+        text: `${nom} ${isActif ? 'réactivée' : 'désactivée'} (R8).`,
       });
       setConfirmTarget(null);
-      await load();
+      await Promise.all([load(), refreshAgences()]);
     } catch (err) {
       setFeedback({ type: 'error', text: normalizeError(err).message });
       setConfirmTarget(null);
@@ -184,22 +220,26 @@ export function AgencesPage() {
             required
             value={form.nom}
             onChange={(e) => setForm({ ...form, nom: e.target.value })}
+            error={fieldErrors.nom}
           />
           <Input
             label="Ville"
             required
             value={form.ville}
             onChange={(e) => setForm({ ...form, ville: e.target.value })}
+            error={fieldErrors.ville}
           />
           <Input
             label="Adresse"
             value={form.adresse}
             onChange={(e) => setForm({ ...form, adresse: e.target.value })}
+            error={fieldErrors.adresse}
           />
           <Input
             label="Téléphone comptoir"
             value={form.telephone}
             onChange={(e) => setForm({ ...form, telephone: e.target.value })}
+            error={fieldErrors.telephone}
           />
           <div className="flex justify-end gap-2 pt-2">
             <Button

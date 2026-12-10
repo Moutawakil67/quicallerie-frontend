@@ -3,8 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Send } from 'lucide-react';
 import { useAuth } from '../../../auth/useAuth';
 import { ROLES } from '../../../config/constants';
+import { listAgences } from '../../admin/api';
 import { listProduits } from '../../produits/api';
-import { getStockDisponible, readMockDb } from '../../../lib/api/mockDb';
 import { createTransfert } from '../api';
 import { normalizeError } from '../../../lib/api/errors';
 import { Button } from '../../../components/ui/Button';
@@ -21,7 +21,7 @@ export function TransfertCreatePage() {
   const [produits, setProduits] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const [sourceId, setSourceId] = useState(String(activeAgenceId));
+  const [sourceId, setSourceId] = useState(activeAgenceId ? String(activeAgenceId) : '');
   const [cibleId, setCibleId] = useState('');
   const [produitId, setProduitId] = useState('');
   const [quantite, setQuantite] = useState('10');
@@ -34,13 +34,25 @@ export function TransfertCreatePage() {
     async function load() {
       setLoading(true);
       try {
-        const db = readMockDb();
-        const activeAg = db.agences.filter((a) => a.actif);
+        const [allAgences, prods] = await Promise.all([
+          listAgences(),
+          listProduits(),
+        ]);
+        const activeAg = allAgences.filter((a) => a.actif);
         setAgences(activeAg);
-        const prods = await listProduits();
         setProduits(prods);
-        const other = activeAg.find((a) => a.id !== activeAgenceId) || activeAg[0];
-        if (other) setCibleId(String(other.id));
+
+        const defaultSrc =
+          activeAg.find((a) => a.id === Number(activeAgenceId)) || activeAg[0];
+        const srcVal = defaultSrc ? String(defaultSrc.id) : '';
+        setSourceId(srcVal);
+
+        const other = activeAg.find((a) => String(a.id) !== srcVal) || activeAg[0];
+        if (other && String(other.id) !== srcVal) {
+          setCibleId(String(other.id));
+        } else {
+          setCibleId('');
+        }
         if (prods.length > 0) setProduitId(String(prods[0].id));
       } catch (err) {
         setError(normalizeError(err).message);
@@ -51,9 +63,16 @@ export function TransfertCreatePage() {
     load();
   }, [activeAgenceId]);
 
-  const stockDispo = produitId
-    ? getStockDisponible(readMockDb(), Number(produitId), Number(sourceId))
-    : 0;
+  const selectedProduct = produits.find((p) => p.id === Number(produitId));
+  const stockDispo = Number(selectedProduct?.stocks?.[Number(sourceId)] ?? 0);
+
+  function handleSourceChange(nextSourceId) {
+    setSourceId(nextSourceId);
+    if (nextSourceId === cibleId) {
+      const other = agences.find((a) => String(a.id) !== nextSourceId);
+      setCibleId(other ? String(other.id) : '');
+    }
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -109,7 +128,7 @@ export function TransfertCreatePage() {
             label="Agence source"
             disabled={user?.role !== ROLES.ADMIN}
             value={sourceId}
-            onChange={(e) => setSourceId(e.target.value)}
+            onChange={(e) => handleSourceChange(e.target.value)}
           >
             {agences.map((a) => (
               <option key={a.id} value={a.id}>
@@ -124,6 +143,7 @@ export function TransfertCreatePage() {
             value={cibleId}
             onChange={(e) => setCibleId(e.target.value)}
           >
+            <option value="">Sélectionner une agence...</option>
             {agences
               .filter((a) => a.id !== Number(sourceId))
               .map((a) => (

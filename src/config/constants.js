@@ -102,30 +102,3 @@ export const DEPENSE_CATEGORIES = [
   { value: 'fournitures', label: 'Fournitures de bureau / boutique' },
   { value: 'autre', label: 'Autre charge exploitation' },
 ];
-
-export const DEFAULT_AGENCIES = [
-  {
-    id: 1,
-    nom: 'Dépôt Akpakpa (Principal)',
-    ville: 'Cotonou',
-    adresse: 'Zone Industrielle Akpakpa',
-    telephone: '+229 21 30 00 01',
-    actif: true,
-  },
-  {
-    id: 2,
-    nom: 'Agence Cadjèhoun',
-    ville: 'Cotonou',
-    adresse: 'Boulevard de la Marina, Cadjèhoun',
-    telephone: '+229 21 30 00 02',
-    actif: true,
-  },
-  {
-    id: 3,
-    nom: 'Dépôt Parakou',
-    ville: 'Parakou',
-    adresse: 'Route de Malanville, Parakou',
-    telephone: '+229 23 61 00 03',
-    actif: true,
-  },
-];

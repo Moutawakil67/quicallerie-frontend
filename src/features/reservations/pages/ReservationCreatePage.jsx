@@ -4,7 +4,6 @@ import { ArrowLeft, BookmarkCheck } from 'lucide-react';
 import { useAuth } from '../../../auth/useAuth';
 import { listClients } from '../../clients/api';
 import { listProduits } from '../../produits/api';
-import { getStockDisponible, readMockDb } from '../../../lib/api/mockDb';
 import { createReservation } from '../api';
 import { normalizeError } from '../../../lib/api/errors';
 import { Button } from '../../../components/ui/Button';
@@ -45,9 +44,8 @@ export function ReservationCreatePage() {
     load();
   }, []);
 
-  const stockDispo = produitId
-    ? getStockDisponible(readMockDb(), Number(produitId), activeAgenceId)
-    : 0;
+  const selectedProduit = produits.find((p) => p.id === Number(produitId));
+  const stockDispo = Number(selectedProduit?.stocks?.[activeAgenceId] ?? 0);
 
   async function handleSubmit(e) {
     e.preventDefault();
